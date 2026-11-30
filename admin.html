@@ -43,6 +43,7 @@
       <div class="border-t border-slate-100 overflow-x-auto">
         <div class="max-w-6xl mx-auto px-4 py-2 flex items-center gap-1.5 min-w-max">
           <button data-sec="secExams" class="adm-nav active px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:bg-slate-100">Exams & Qs</button>
+          <button data-sec="secRoutine" class="adm-nav px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:bg-slate-100">Full Routine</button>
           <button data-sec="secCountdown" class="adm-nav px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:bg-slate-100">Final Countdown</button>
           <button data-sec="secResources" class="adm-nav px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:bg-slate-100">Resources</button>
           <button data-sec="secAdmission" class="adm-nav px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:bg-slate-100">Admission Info</button>
@@ -76,7 +77,7 @@
                 <div><label class="text-[11px] text-slate-500">Neg</label><input id="chNeg" type="number" step="0.05" value="0.25" class="w-full px-2.5 py-1.5 text-sm rounded-lg border border-slate-300" /></div>
               </div>
               <div>
-                <label class="text-[11px] text-slate-500">Schedule Go-Live (Optional — leave blank for Instant Live)</label>
+                <label class="text-[11px] text-slate-500">Schedule Go-Live (Optional)</label>
                 <input id="chPublishAt" type="datetime-local" class="w-full px-3 py-2 text-sm rounded-lg border border-slate-300 mt-0.5" />
               </div>
               <label class="flex items-center gap-2 text-xs font-medium text-slate-700 pt-1">
@@ -108,7 +109,6 @@
                   <button id="deleteChapterBtn" class="text-xs font-semibold px-3 py-1.5 rounded-lg bg-rose-50 text-rose-600">Delete</button>
                 </div>
               </div>
-              <!-- Quick Schedule Updater -->
               <div class="flex flex-wrap items-center gap-2 pt-2 border-t border-slate-100">
                 <span class="text-xs font-semibold text-slate-500">Go-Live Time:</span>
                 <input id="editPublishAt" type="datetime-local" class="px-2.5 py-1 text-xs rounded-lg border border-slate-300" />
@@ -117,7 +117,6 @@
               </div>
             </div>
 
-            <!-- Bulk JSON -->
             <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
               <h3 class="font-bold text-slate-900 mb-2">Bulk Import Questions (JSON)</h3>
               <textarea id="bulkJsonInput" rows="4" placeholder='[{"text":"...","options":["A","B","C","D"],"correctIndex":0,"explanation":"..."}]'
@@ -128,7 +127,6 @@
               </div>
             </div>
 
-            <!-- Single Question -->
             <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
               <h3 id="qFormHeading" class="font-bold text-slate-900 mb-3">Add Single Question</h3>
               <form id="questionForm" class="space-y-3">
@@ -164,7 +162,26 @@
         </div>
       </section>
 
-      <!-- 2. FINAL EXAM COUNTDOWN SETTINGS -->
+      <!-- 2. FULL ROUTINE MANAGER -->
+      <section id="secRoutine" class="adm-sec hidden grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-4 bg-white rounded-2xl border border-slate-200 p-5 shadow-sm h-fit">
+          <h2 class="font-bold text-slate-900 mb-3">Add to Full Routine</h2>
+          <form id="routineForm" class="space-y-3">
+            <input id="rtDate" type="text" required placeholder="Date (e.g. 05 Dec 2026)" class="w-full px-3 py-2 text-sm rounded-lg border border-slate-300" />
+            <input id="rtTime" type="text" placeholder="Time (e.g. 8:00 PM)" class="w-full px-3 py-2 text-sm rounded-lg border border-slate-300" />
+            <input id="rtExamNo" type="text" required placeholder="Exam No (e.g. Exam 01)" class="w-full px-3 py-2 text-sm rounded-lg border border-slate-300" />
+            <input id="rtSubject" type="text" required placeholder="Subject (e.g. Physics 1st Paper)" class="w-full px-3 py-2 text-sm rounded-lg border border-slate-300" />
+            <textarea id="rtChapters" rows="2" required placeholder="Chapters Covered (e.g. Vector, Newtonian Mechanics)" class="w-full px-3 py-2 text-sm rounded-lg border border-slate-300"></textarea>
+            <button type="submit" class="w-full bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold py-2 rounded-lg">+ Add Routine Entry</button>
+          </form>
+        </div>
+        <div class="lg:col-span-8 bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+          <h2 class="font-bold text-slate-900 mb-3">Full Exam Routine</h2>
+          <div id="adminRoutineList" class="space-y-2.5"></div>
+        </div>
+      </section>
+
+      <!-- 3. FINAL EXAM COUNTDOWN -->
       <section id="secCountdown" class="adm-sec hidden max-w-lg bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
         <h2 class="text-lg font-bold text-slate-900 mb-1">Final Exam Countdown Settings</h2>
         <p class="text-xs text-slate-500 mb-4">Set the target date & time shown on the Student Dashboard.</p>
@@ -181,7 +198,7 @@
         </form>
       </section>
 
-      <!-- 3. RESOURCES -->
+      <!-- 4. RESOURCES -->
       <section id="secResources" class="adm-sec hidden grid grid-cols-1 lg:grid-cols-12 gap-6">
         <div class="lg:col-span-4 bg-white rounded-2xl border border-slate-200 p-5 shadow-sm h-fit">
           <h2 class="font-bold text-slate-900 mb-3">Add Study Resource</h2>
@@ -193,7 +210,7 @@
               <option value="MIST Demo Khata">MIST Demo Khata</option>
             </select>
             <input id="resTitle" type="text" required placeholder="Title" class="w-full px-3 py-2 text-sm rounded-lg border border-slate-300" />
-            <input id="resDesc" type="text" placeholder="Short description (Optional)" class="w-full px-3 py-2 text-sm rounded-lg border border-slate-300" />
+            <textarea id="resDesc" rows="3" placeholder="Details / Description" class="w-full px-3 py-2 text-sm rounded-lg border border-slate-300"></textarea>
             <input id="resLink" type="url" required placeholder="Google Drive / PDF Link" class="w-full px-3 py-2 text-sm rounded-lg border border-slate-300" />
             <button type="submit" class="w-full bg-blue-600 text-white text-sm font-semibold py-2 rounded-lg">+ Add Resource</button>
           </form>
@@ -204,7 +221,7 @@
         </div>
       </section>
 
-      <!-- 4. ADMISSION INFO -->
+      <!-- 5. ADMISSION INFO -->
       <section id="secAdmission" class="adm-sec hidden grid grid-cols-1 lg:grid-cols-12 gap-6">
         <div class="lg:col-span-4 bg-white rounded-2xl border border-slate-200 p-5 shadow-sm h-fit">
           <h2 class="font-bold text-slate-900 mb-3">Post Admission Info</h2>
@@ -222,13 +239,13 @@
         </div>
       </section>
 
-      <!-- 5. HELP INBOX -->
+      <!-- 6. HELP INBOX -->
       <section id="secHelp" class="adm-sec hidden bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
         <h2 class="font-bold text-slate-900 mb-4">Student Help & Complaint Inbox</h2>
         <div id="adminHelpList" class="space-y-3"></div>
       </section>
 
-      <!-- 6. RESULTS -->
+      <!-- 7. RESULTS -->
       <section id="secResults" class="adm-sec hidden space-y-4">
         <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm flex flex-wrap items-center justify-between gap-3">
           <div class="flex flex-wrap gap-2">
@@ -279,6 +296,7 @@
         document.querySelectorAll(".adm-sec").forEach((s) => s.classList.toggle("hidden", s.id !== btn.dataset.sec));
         document.querySelectorAll(".adm-nav").forEach((b) => b.classList.toggle("active", b === btn));
         if (btn.dataset.sec === "secExams") loadChapters();
+        if (btn.dataset.sec === "secRoutine") loadRoutinesAdmin();
         if (btn.dataset.sec === "secCountdown") loadCountdownAdmin();
         if (btn.dataset.sec === "secResources") loadResources();
         if (btn.dataset.sec === "secAdmission") loadAdmissionAdmin();
@@ -287,7 +305,7 @@
       });
     });
 
-    // 1. EXAMS & SCHEDULE
+    // 1. EXAMS
     async function loadChapters() {
       const snap = await getDocs(collection(db, "chapters"));
       const chapters = snap.docs.map((d) => ({ id: d.id, ...d.data() })).sort((a, b) => (b.createdAt?.seconds || 0) - (a.createdAt?.seconds || 0));
@@ -374,7 +392,6 @@
       loadChapters();
     });
 
-    // Image compression & Questions CRUD
     $("qImageFile").addEventListener("change", (e) => {
       const f = e.target.files[0]; if (!f) return;
       const r = new FileReader();
@@ -452,24 +469,41 @@
       } catch (err) { alert("Invalid JSON: " + err.message); }
     });
 
-    // 2. FINAL COUNTDOWN
+    // 2. FULL ROUTINE
+    $("routineForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      await addDoc(collection(db, "routines"), {
+        date: $("rtDate").value.trim(), time: $("rtTime").value.trim(),
+        examNo: $("rtExamNo").value.trim(), subject: $("rtSubject").value.trim(),
+        chapters: $("rtChapters").value.trim(), createdAt: serverTimestamp()
+      });
+      e.target.reset(); loadRoutinesAdmin();
+    });
+    async function loadRoutinesAdmin() {
+      const snap = await getDocs(collection(db, "routines"));
+      const items = snap.docs.map((d) => ({ id: d.id, ...d.data() })).sort((a, b) => (a.createdAt?.seconds || 0) - (b.createdAt?.seconds || 0));
+      $("adminRoutineList").innerHTML = items.length ? "" : `<p class="text-slate-400 text-sm">No routine entries yet.</p>`;
+      items.forEach((r) => {
+        const div = document.createElement("div");
+        div.className = "p-3.5 rounded-xl border border-slate-200 flex items-center justify-between gap-2";
+        div.innerHTML = `<div><span class="text-xs font-bold text-blue-600">${esc(r.examNo || "Exam")}</span> • <strong>${esc(r.date)}</strong> (${esc(r.time || "")})<p class="text-xs font-semibold text-slate-700 mt-0.5">${esc(r.subject || "")} — ${esc(r.chapters || r.title || "")}</p></div><button class="text-xs text-rose-600 shrink-0">Delete</button>`;
+        div.querySelector("button").addEventListener("click", async () => { await deleteDoc(doc(db, "routines", r.id)); loadRoutinesAdmin(); });
+        $("adminRoutineList").appendChild(div);
+      });
+    }
+
+    // 3. COUNTDOWN
     async function loadCountdownAdmin() {
       const snap = await getDoc(doc(db, "settings", "countdown"));
-      if (snap.exists()) {
-        $("cdTitleInput").value = snap.data().title || "";
-        $("cdDateInput").value = snap.data().targetDate || "";
-      }
+      if (snap.exists()) { $("cdTitleInput").value = snap.data().title || ""; $("cdDateInput").value = snap.data().targetDate || ""; }
     }
     $("countdownForm").addEventListener("submit", async (e) => {
       e.preventDefault();
-      await setDoc(doc(db, "settings", "countdown"), {
-        title: $("cdTitleInput").value.trim(),
-        targetDate: $("cdDateInput").value
-      });
+      await setDoc(doc(db, "settings", "countdown"), { title: $("cdTitleInput").value.trim(), targetDate: $("cdDateInput").value });
       alert("Final Exam Countdown updated!");
     });
 
-    // 3. RESOURCES
+    // 4. RESOURCES
     $("resourceForm").addEventListener("submit", async (e) => {
       e.preventDefault();
       await addDoc(collection(db, "resources"), { category: $("resCat").value, title: $("resTitle").value.trim(), description: $("resDesc").value.trim(), link: $("resLink").value.trim(), createdAt: serverTimestamp() });
@@ -487,7 +521,7 @@
       });
     }
 
-    // 4. ADMISSION INFO
+    // 5. ADMISSION INFO
     $("admissionForm").addEventListener("submit", async (e) => {
       e.preventDefault();
       await addDoc(collection(db, "admissionInfo"), { university: $("admUni").value.trim(), title: $("admTitle").value.trim(), details: $("admDetails").value.trim(), link: $("admLink").value.trim(), createdAt: serverTimestamp() });
@@ -505,7 +539,7 @@
       });
     }
 
-    // 5. HELP INBOX
+    // 6. HELP INBOX
     async function loadHelpAdmin() {
       const snap = await getDocs(collection(db, "helpTickets"));
       $("adminHelpList").innerHTML = "";
@@ -520,7 +554,7 @@
       });
     }
 
-    // 6. RESULTS
+    // 7. RESULTS
     async function loadResults() {
       const snap = await getDocs(collection(db, "results"));
       allResults = snap.docs.map((d) => ({ id: d.id, ...d.data() })).sort((a, b) => (b.submittedAt?.seconds || 0) - (a.submittedAt?.seconds || 0));
