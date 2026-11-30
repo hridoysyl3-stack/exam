@@ -43,9 +43,8 @@
       <div class="border-t border-slate-100 overflow-x-auto">
         <div class="max-w-6xl mx-auto px-4 py-2 flex items-center gap-1.5 min-w-max">
           <button data-sec="secExams" class="adm-nav active px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:bg-slate-100">Exams & Qs</button>
-          <button data-sec="secRoutine" class="adm-nav px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:bg-slate-100">Routine</button>
+          <button data-sec="secCountdown" class="adm-nav px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:bg-slate-100">Final Countdown</button>
           <button data-sec="secResources" class="adm-nav px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:bg-slate-100">Resources</button>
-          <button data-sec="secMentors" class="adm-nav px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:bg-slate-100">Mentors & Bookings</button>
           <button data-sec="secAdmission" class="adm-nav px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:bg-slate-100">Admission Info</button>
           <button data-sec="secHelp" class="adm-nav px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:bg-slate-100">Help Inbox</button>
           <button data-sec="secResults" class="adm-nav px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:bg-slate-100">Results</button>
@@ -61,6 +60,12 @@
           <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
             <h2 class="font-bold text-slate-900 mb-3">Create New Exam</h2>
             <form id="createChapterForm" class="space-y-2.5">
+              <select id="chCategory" class="w-full px-3 py-2 text-sm rounded-lg border border-slate-300">
+                <option value="Chapter-wise Exam">Chapter-wise Exam (1–10)</option>
+                <option value="Subject-wise Exam">Subject-wise Exam (11–14)</option>
+                <option value="Model Test">Model Test (15–20)</option>
+                <option value="Final Model Test">Final Model Test (21–25)</option>
+              </select>
               <input id="chExamNo" type="text" placeholder="Exam No (e.g. Exam 01)" class="w-full px-3 py-2 text-sm rounded-lg border border-slate-300" />
               <input id="chTitle" type="text" required placeholder="Exam Title (e.g. Circle)" class="w-full px-3 py-2 text-sm rounded-lg border border-slate-300" />
               <input id="chSubject" type="text" required placeholder="Subject (e.g. Math 1st Paper)" class="w-full px-3 py-2 text-sm rounded-lg border border-slate-300" />
@@ -68,11 +73,20 @@
               <div class="grid grid-cols-3 gap-2">
                 <div><label class="text-[11px] text-slate-500">Min</label><input id="chDuration" type="number" value="20" class="w-full px-2.5 py-1.5 text-sm rounded-lg border border-slate-300" /></div>
                 <div><label class="text-[11px] text-slate-500">Qs</label><input id="chExamCount" type="number" value="20" class="w-full px-2.5 py-1.5 text-sm rounded-lg border border-slate-300" /></div>
-                <div><label class="text-[11px] text-slate-500">Neg Mark</label><input id="chNeg" type="number" step="0.05" value="0.25" class="w-full px-2.5 py-1.5 text-sm rounded-lg border border-slate-300" /></div>
+                <div><label class="text-[11px] text-slate-500">Neg</label><input id="chNeg" type="number" step="0.05" value="0.25" class="w-full px-2.5 py-1.5 text-sm rounded-lg border border-slate-300" /></div>
               </div>
+              <div>
+                <label class="text-[11px] text-slate-500">Schedule Go-Live (Optional — leave blank for Instant Live)</label>
+                <input id="chPublishAt" type="datetime-local" class="w-full px-3 py-2 text-sm rounded-lg border border-slate-300 mt-0.5" />
+              </div>
+              <label class="flex items-center gap-2 text-xs font-medium text-slate-700 pt-1">
+                <input id="chIsToday" type="checkbox" class="accent-blue-600 w-4 h-4" />
+                Feature in "Today's Exam"
+              </label>
               <button type="submit" class="w-full bg-slate-900 hover:bg-blue-600 text-white text-sm font-semibold py-2 rounded-lg">+ Add Exam</button>
             </form>
           </div>
+
           <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
             <h2 class="font-bold text-slate-900 mb-3">All Exams</h2>
             <div id="adminChapterList" class="space-y-2 text-sm text-slate-500">Loading...</div>
@@ -80,16 +94,26 @@
         </div>
 
         <div class="lg:col-span-8">
-          <div id="noChapterSelected" class="bg-white rounded-2xl border border-slate-200 p-12 text-center text-slate-500">Select an exam from the left to manage questions.</div>
+          <div id="noChapterSelected" class="bg-white rounded-2xl border border-slate-200 p-12 text-center text-slate-500">Select an exam from the left to manage questions & schedule.</div>
           <div id="chapterManager" class="hidden space-y-5">
-            <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm flex flex-wrap items-center justify-between gap-3">
-              <div>
-                <h2 id="selectedChTitle" class="text-xl font-bold text-slate-900"></h2>
-                <p id="selectedChMeta" class="text-xs text-slate-500 mt-0.5"></p>
+            <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-3">
+                <div>
+                  <h2 id="selectedChTitle" class="text-xl font-bold text-slate-900"></h2>
+                  <p id="selectedChMeta" class="text-xs text-slate-500 mt-0.5"></p>
+                </div>
+                <div class="flex flex-wrap items-center gap-2">
+                  <button id="toggleTodayBtn" class="text-xs font-semibold px-3 py-1.5 rounded-lg border"></button>
+                  <button id="toggleActiveBtn" class="text-xs font-semibold px-3 py-1.5 rounded-lg border"></button>
+                  <button id="deleteChapterBtn" class="text-xs font-semibold px-3 py-1.5 rounded-lg bg-rose-50 text-rose-600">Delete</button>
+                </div>
               </div>
-              <div class="flex items-center gap-2">
-                <button id="toggleActiveBtn" class="text-xs font-semibold px-3 py-1.5 rounded-lg border"></button>
-                <button id="deleteChapterBtn" class="text-xs font-semibold px-3 py-1.5 rounded-lg bg-rose-50 text-rose-600">Delete</button>
+              <!-- Quick Schedule Updater -->
+              <div class="flex flex-wrap items-center gap-2 pt-2 border-t border-slate-100">
+                <span class="text-xs font-semibold text-slate-500">Go-Live Time:</span>
+                <input id="editPublishAt" type="datetime-local" class="px-2.5 py-1 text-xs rounded-lg border border-slate-300" />
+                <button id="saveScheduleBtn" class="text-xs font-semibold px-3 py-1.5 rounded-lg bg-blue-600 text-white">Save Schedule</button>
+                <button id="makeLiveNowBtn" class="text-xs font-semibold px-3 py-1.5 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200">Go Live Now</button>
               </div>
             </div>
 
@@ -140,22 +164,21 @@
         </div>
       </section>
 
-      <!-- 2. ROUTINE -->
-      <section id="secRoutine" class="adm-sec hidden grid grid-cols-1 lg:grid-cols-12 gap-6">
-        <div class="lg:col-span-4 bg-white rounded-2xl border border-slate-200 p-5 shadow-sm h-fit">
-          <h2 class="font-bold text-slate-900 mb-3">Add Routine Item</h2>
-          <form id="routineForm" class="space-y-3">
-            <select id="rtType" class="w-full px-3 py-2 text-sm rounded-lg border border-slate-300"><option value="Exam">Exam</option><option value="Class">Class</option><option value="Live Session">Live Session</option></select>
-            <input id="rtTitle" type="text" required placeholder="Title (e.g. Physics Exam 02)" class="w-full px-3 py-2 text-sm rounded-lg border border-slate-300" />
-            <input id="rtDate" type="text" required placeholder="Date (e.g. 05 Dec 2026)" class="w-full px-3 py-2 text-sm rounded-lg border border-slate-300" />
-            <input id="rtTime" type="text" required placeholder="Time (e.g. 8:00 PM)" class="w-full px-3 py-2 text-sm rounded-lg border border-slate-300" />
-            <button type="submit" class="w-full bg-blue-600 text-white text-sm font-semibold py-2 rounded-lg">+ Add Routine</button>
-          </form>
-        </div>
-        <div class="lg:col-span-8 bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
-          <h2 class="font-bold text-slate-900 mb-3">Current Routine</h2>
-          <div id="adminRoutineList" class="space-y-2.5"></div>
-        </div>
+      <!-- 2. FINAL EXAM COUNTDOWN SETTINGS -->
+      <section id="secCountdown" class="adm-sec hidden max-w-lg bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
+        <h2 class="text-lg font-bold text-slate-900 mb-1">Final Exam Countdown Settings</h2>
+        <p class="text-xs text-slate-500 mb-4">Set the target date & time shown on the Student Dashboard.</p>
+        <form id="countdownForm" class="space-y-4">
+          <div>
+            <label class="text-xs font-semibold text-slate-600">Exam Title</label>
+            <input id="cdTitleInput" type="text" required placeholder="e.g. MIST Admission Test 2027" class="w-full px-3.5 py-2 text-sm rounded-lg border border-slate-300 mt-1" />
+          </div>
+          <div>
+            <label class="text-xs font-semibold text-slate-600">Final Exam Date & Time</label>
+            <input id="cdDateInput" type="datetime-local" required class="w-full px-3.5 py-2 text-sm rounded-lg border border-slate-300 mt-1" />
+          </div>
+          <button type="submit" class="bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold px-5 py-2.5 rounded-lg">Save Countdown</button>
+        </form>
       </section>
 
       <!-- 3. RESOURCES -->
@@ -169,9 +192,9 @@
               <option value="Important Topic">Important Topic</option>
               <option value="MIST Demo Khata">MIST Demo Khata</option>
             </select>
-            <input id="resTitle" type="text" required placeholder="Title (e.g. MIST 2024 Physics Qs)" class="w-full px-3 py-2 text-sm rounded-lg border border-slate-300" />
+            <input id="resTitle" type="text" required placeholder="Title" class="w-full px-3 py-2 text-sm rounded-lg border border-slate-300" />
             <input id="resDesc" type="text" placeholder="Short description (Optional)" class="w-full px-3 py-2 text-sm rounded-lg border border-slate-300" />
-            <input id="resLink" type="url" required placeholder="Google Drive / PDF Link (https://...)" class="w-full px-3 py-2 text-sm rounded-lg border border-slate-300" />
+            <input id="resLink" type="url" required placeholder="Google Drive / PDF Link" class="w-full px-3 py-2 text-sm rounded-lg border border-slate-300" />
             <button type="submit" class="w-full bg-blue-600 text-white text-sm font-semibold py-2 rounded-lg">+ Add Resource</button>
           </form>
         </div>
@@ -181,45 +204,13 @@
         </div>
       </section>
 
-      <!-- 4. MENTORS, FAQs & BOOKINGS -->
-      <section id="secMentors" class="adm-sec hidden space-y-6">
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-          <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
-            <h2 class="font-bold text-slate-900 mb-3">Add Mentor Profile</h2>
-            <form id="mentorForm" class="space-y-2.5 mb-4">
-              <input id="mName" type="text" required placeholder="Mentor Name" class="w-full px-3 py-2 text-sm rounded-lg border border-slate-300" />
-              <input id="mDept" type="text" required placeholder="Dept & Batch (e.g. MIST NSE-10)" class="w-full px-3 py-2 text-sm rounded-lg border border-slate-300" />
-              <input id="mSlots" type="text" placeholder="Available Slots (e.g. Fri-Sat 8-10 PM)" class="w-full px-3 py-2 text-sm rounded-lg border border-slate-300" />
-              <input id="mBio" type="text" placeholder="Short Bio / Specialty" class="w-full px-3 py-2 text-sm rounded-lg border border-slate-300" />
-              <button type="submit" class="w-full bg-slate-900 text-white text-sm font-semibold py-2 rounded-lg">+ Add Mentor</button>
-            </form>
-            <div id="adminMentorList" class="space-y-2"></div>
-          </div>
-
-          <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
-            <h2 class="font-bold text-slate-900 mb-3">Add Mentor FAQ</h2>
-            <form id="faqForm" class="space-y-2.5 mb-4">
-              <input id="fQ" type="text" required placeholder="Question" class="w-full px-3 py-2 text-sm rounded-lg border border-slate-300" />
-              <textarea id="fA" rows="2" required placeholder="Answer" class="w-full px-3 py-2 text-sm rounded-lg border border-slate-300"></textarea>
-              <button type="submit" class="w-full bg-slate-900 text-white text-sm font-semibold py-2 rounded-lg">+ Add FAQ</button>
-            </form>
-            <div id="adminFaqList" class="space-y-2"></div>
-          </div>
-        </div>
-
-        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
-          <h2 class="font-bold text-slate-900 mb-3">1-on-1 Slot Booking Requests</h2>
-          <div id="adminBookingList" class="space-y-2.5"></div>
-        </div>
-      </section>
-
-      <!-- 5. ADMISSION INFO -->
+      <!-- 4. ADMISSION INFO -->
       <section id="secAdmission" class="adm-sec hidden grid grid-cols-1 lg:grid-cols-12 gap-6">
         <div class="lg:col-span-4 bg-white rounded-2xl border border-slate-200 p-5 shadow-sm h-fit">
           <h2 class="font-bold text-slate-900 mb-3">Post Admission Info</h2>
           <form id="admissionForm" class="space-y-3">
-            <input id="admUni" type="text" required value="MIST" placeholder="University (e.g. MIST)" class="w-full px-3 py-2 text-sm rounded-lg border border-slate-300" />
-            <input id="admTitle" type="text" required placeholder="Headline (e.g. MIST Admission Marks Distribution)" class="w-full px-3 py-2 text-sm rounded-lg border border-slate-300" />
+            <input id="admUni" type="text" required value="MIST" class="w-full px-3 py-2 text-sm rounded-lg border border-slate-300" />
+            <input id="admTitle" type="text" required placeholder="Headline" class="w-full px-3 py-2 text-sm rounded-lg border border-slate-300" />
             <textarea id="admDetails" rows="4" required placeholder="Full details..." class="w-full px-3 py-2 text-sm rounded-lg border border-slate-300"></textarea>
             <input id="admLink" type="url" placeholder="Official Link (Optional)" class="w-full px-3 py-2 text-sm rounded-lg border border-slate-300" />
             <button type="submit" class="w-full bg-blue-600 text-white text-sm font-semibold py-2 rounded-lg">+ Post Info</button>
@@ -231,13 +222,13 @@
         </div>
       </section>
 
-      <!-- 6. HELP INBOX -->
+      <!-- 5. HELP INBOX -->
       <section id="secHelp" class="adm-sec hidden bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
         <h2 class="font-bold text-slate-900 mb-4">Student Help & Complaint Inbox</h2>
         <div id="adminHelpList" class="space-y-3"></div>
       </section>
 
-      <!-- 7. RESULTS -->
+      <!-- 6. RESULTS -->
       <section id="secResults" class="adm-sec hidden space-y-4">
         <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm flex flex-wrap items-center justify-between gap-3">
           <div class="flex flex-wrap gap-2">
@@ -262,12 +253,11 @@
   <script type="module">
     import { db, ADMIN_PASSWORD } from "./firebase-config.js";
     import {
-      collection, getDocs, addDoc, updateDoc, deleteDoc, doc, serverTimestamp, writeBatch
+      collection, getDocs, getDoc, setDoc, addDoc, updateDoc, deleteDoc, doc, serverTimestamp, writeBatch
     } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
     const $ = (id) => document.getElementById(id);
     const esc = (s = "") => String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
-
     let selectedChapter = null, currentImageData = "", allResults = [];
 
     function renderMath(el) {
@@ -276,7 +266,6 @@
       }
     }
 
-    // Auth
     if (sessionStorage.getItem("atomize_admin") === "1") showDashboard();
     $("loginForm").addEventListener("submit", (e) => {
       e.preventDefault();
@@ -285,34 +274,35 @@
     });
     function showDashboard() { $("loginView").classList.add("hidden"); $("dashboardView").classList.remove("hidden"); loadChapters(); }
 
-    // Nav Tabs
     document.querySelectorAll(".adm-nav").forEach((btn) => {
       btn.addEventListener("click", () => {
         document.querySelectorAll(".adm-sec").forEach((s) => s.classList.toggle("hidden", s.id !== btn.dataset.sec));
         document.querySelectorAll(".adm-nav").forEach((b) => b.classList.toggle("active", b === btn));
         if (btn.dataset.sec === "secExams") loadChapters();
-        if (btn.dataset.sec === "secRoutine") loadRoutines();
+        if (btn.dataset.sec === "secCountdown") loadCountdownAdmin();
         if (btn.dataset.sec === "secResources") loadResources();
-        if (btn.dataset.sec === "secMentors") loadMentorsAdmin();
         if (btn.dataset.sec === "secAdmission") loadAdmissionAdmin();
         if (btn.dataset.sec === "secHelp") loadHelpAdmin();
         if (btn.dataset.sec === "secResults") loadResults();
       });
     });
 
-    // 1. EXAMS & QUESTIONS
+    // 1. EXAMS & SCHEDULE
     async function loadChapters() {
       const snap = await getDocs(collection(db, "chapters"));
       const chapters = snap.docs.map((d) => ({ id: d.id, ...d.data() })).sort((a, b) => (b.createdAt?.seconds || 0) - (a.createdAt?.seconds || 0));
       const list = $("adminChapterList");
       list.innerHTML = chapters.length ? "" : `<p class="text-slate-400">No exams yet.</p>`;
       chapters.forEach((ch) => {
+        const isFuture = ch.publishAt && new Date(ch.publishAt).getTime() > Date.now();
+        const badge = !ch.active ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-200 text-slate-600">OFF</span>`
+          : isFuture ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800">SCHEDULED</span>`
+          : `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700">LIVE</span>`;
         const btn = document.createElement("button");
         btn.className = `w-full text-left p-3 rounded-xl border transition ${selectedChapter?.id === ch.id ? "border-blue-600 bg-blue-50" : "border-slate-200 hover:bg-slate-50"}`;
         btn.innerHTML = `
-          <div class="flex items-center justify-between"><span class="font-semibold text-slate-900">${esc(ch.examNo ? ch.examNo + ": " : "")}${esc(ch.title)}</span>
-          <span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${ch.active ? "bg-emerald-100 text-emerald-700" : "bg-slate-200 text-slate-600"}">${ch.active ? "LIVE" : "OFF"}</span></div>
-          <p class="text-xs text-slate-500 mt-0.5">${esc(ch.subject)} • ${ch.examCount} Qs • ${ch.duration}m • Neg: ${ch.negMark || 0}</p>`;
+          <div class="flex items-center justify-between gap-1"><span class="font-semibold text-slate-900 truncate">${esc(ch.examNo ? ch.examNo + ": " : "")}${esc(ch.title)}</span>${badge}</div>
+          <p class="text-xs text-slate-500 mt-0.5">${esc(ch.category || "Chapter-wise Exam")} • ${esc(ch.subject)}</p>`;
         btn.addEventListener("click", () => selectChapter(ch));
         list.appendChild(btn);
       });
@@ -321,10 +311,11 @@
     $("createChapterForm").addEventListener("submit", async (e) => {
       e.preventDefault();
       await addDoc(collection(db, "chapters"), {
-        examNo: $("chExamNo").value.trim(), title: $("chTitle").value.trim(),
+        category: $("chCategory").value, examNo: $("chExamNo").value.trim(), title: $("chTitle").value.trim(),
         subject: $("chSubject").value.trim(), chaptersCovered: $("chCovered").value.trim(),
         duration: Number($("chDuration").value) || 20, examCount: Number($("chExamCount").value) || 20,
-        negMark: Number($("chNeg").value) || 0, active: true, createdAt: serverTimestamp()
+        negMark: Number($("chNeg").value) || 0, publishAt: $("chPublishAt").value || "",
+        isToday: $("chIsToday").checked, active: true, createdAt: serverTimestamp()
       });
       e.target.reset(); $("chDuration").value = 20; $("chExamCount").value = 20; $("chNeg").value = 0.25;
       loadChapters();
@@ -334,10 +325,17 @@
       selectedChapter = ch;
       $("noChapterSelected").classList.add("hidden"); $("chapterManager").classList.remove("hidden");
       $("selectedChTitle").textContent = (ch.examNo ? ch.examNo + " — " : "") + ch.title;
-      $("selectedChMeta").textContent = `${ch.subject} • ${ch.examCount} Qs • ${ch.duration}m • Neg: -${ch.negMark || 0}`;
+      $("selectedChMeta").textContent = `${ch.category || "Chapter-wise Exam"} • ${ch.subject} • ${ch.examCount} Qs • ${ch.duration}m • Neg: -${ch.negMark || 0}`;
+      $("editPublishAt").value = ch.publishAt || "";
+
       const tb = $("toggleActiveBtn");
-      tb.textContent = ch.active ? "LIVE (Click to Hide)" : "HIDDEN (Click to Live)";
+      tb.textContent = ch.active ? "Visible (Hide)" : "Hidden (Show)";
       tb.className = ch.active ? "text-xs font-semibold px-3 py-1.5 rounded-lg border border-emerald-300 bg-emerald-50 text-emerald-700" : "text-xs font-semibold px-3 py-1.5 rounded-lg border border-slate-300 bg-slate-100";
+
+      const td = $("toggleTodayBtn");
+      td.textContent = ch.isToday ? "★ Today's Exam" : "Set as Today's Exam";
+      td.className = ch.isToday ? "text-xs font-semibold px-3 py-1.5 rounded-lg border border-blue-300 bg-blue-50 text-blue-700" : "text-xs font-semibold px-3 py-1.5 rounded-lg border border-slate-300 text-slate-600";
+
       loadChapters(); loadQuestions(ch.id);
     }
 
@@ -347,7 +345,24 @@
       await updateDoc(doc(db, "chapters", selectedChapter.id), { active: selectedChapter.active });
       selectChapter(selectedChapter);
     });
-
+    $("toggleTodayBtn").addEventListener("click", async () => {
+      if (!selectedChapter) return;
+      selectedChapter.isToday = !selectedChapter.isToday;
+      await updateDoc(doc(db, "chapters", selectedChapter.id), { isToday: selectedChapter.isToday });
+      selectChapter(selectedChapter);
+    });
+    $("saveScheduleBtn").addEventListener("click", async () => {
+      if (!selectedChapter) return;
+      selectedChapter.publishAt = $("editPublishAt").value || "";
+      await updateDoc(doc(db, "chapters", selectedChapter.id), { publishAt: selectedChapter.publishAt });
+      alert("Schedule updated!"); selectChapter(selectedChapter);
+    });
+    $("makeLiveNowBtn").addEventListener("click", async () => {
+      if (!selectedChapter) return;
+      selectedChapter.publishAt = "";
+      await updateDoc(doc(db, "chapters", selectedChapter.id), { publishAt: "" });
+      alert("Exam is now LIVE!"); selectChapter(selectedChapter);
+    });
     $("deleteChapterBtn").addEventListener("click", async () => {
       if (!selectedChapter || !confirm("Delete exam & all its questions?")) return;
       const qSnap = await getDocs(collection(db, "chapters", selectedChapter.id, "questions"));
@@ -359,7 +374,7 @@
       loadChapters();
     });
 
-    // Image compression
+    // Image compression & Questions CRUD
     $("qImageFile").addEventListener("change", (e) => {
       const f = e.target.files[0]; if (!f) return;
       const r = new FileReader();
@@ -437,23 +452,22 @@
       } catch (err) { alert("Invalid JSON: " + err.message); }
     });
 
-    // 2. ROUTINE
-    $("routineForm").addEventListener("submit", async (e) => {
-      e.preventDefault();
-      await addDoc(collection(db, "routines"), { type: $("rtType").value, title: $("rtTitle").value.trim(), date: $("rtDate").value.trim(), time: $("rtTime").value.trim(), createdAt: serverTimestamp() });
-      e.target.reset(); loadRoutines();
-    });
-    async function loadRoutines() {
-      const snap = await getDocs(collection(db, "routines"));
-      $("adminRoutineList").innerHTML = "";
-      snap.docs.forEach((d) => {
-        const r = d.data(), div = document.createElement("div");
-        div.className = "p-3 rounded-xl border border-slate-200 flex items-center justify-between";
-        div.innerHTML = `<div><span class="text-xs font-bold text-blue-600">${esc(r.type)}</span> <strong class="ml-1">${esc(r.title)}</strong><p class="text-xs text-slate-500">${esc(r.date)} • ${esc(r.time)}</p></div><button class="text-xs text-rose-600">Delete</button>`;
-        div.querySelector("button").addEventListener("click", async () => { await deleteDoc(doc(db, "routines", d.id)); loadRoutines(); });
-        $("adminRoutineList").appendChild(div);
-      });
+    // 2. FINAL COUNTDOWN
+    async function loadCountdownAdmin() {
+      const snap = await getDoc(doc(db, "settings", "countdown"));
+      if (snap.exists()) {
+        $("cdTitleInput").value = snap.data().title || "";
+        $("cdDateInput").value = snap.data().targetDate || "";
+      }
     }
+    $("countdownForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      await setDoc(doc(db, "settings", "countdown"), {
+        title: $("cdTitleInput").value.trim(),
+        targetDate: $("cdDateInput").value
+      });
+      alert("Final Exam Countdown updated!");
+    });
 
     // 3. RESOURCES
     $("resourceForm").addEventListener("submit", async (e) => {
@@ -473,52 +487,7 @@
       });
     }
 
-    // 4. MENTORS, FAQs & BOOKINGS
-    $("mentorForm").addEventListener("submit", async (e) => {
-      e.preventDefault();
-      await addDoc(collection(db, "mentors"), { name: $("mName").value.trim(), dept: $("mDept").value.trim(), slots: $("mSlots").value.trim(), bio: $("mBio").value.trim() });
-      e.target.reset(); loadMentorsAdmin();
-    });
-    $("faqForm").addEventListener("submit", async (e) => {
-      e.preventDefault();
-      await addDoc(collection(db, "faqs"), { question: $("fQ").value.trim(), answer: $("fA").value.trim() });
-      e.target.reset(); loadMentorsAdmin();
-    });
-    async function loadMentorsAdmin() {
-      const mSnap = await getDocs(collection(db, "mentors"));
-      $("adminMentorList").innerHTML = "";
-      mSnap.docs.forEach((d) => {
-        const m = d.data(), div = document.createElement("div");
-        div.className = "p-2.5 rounded-lg border flex justify-between items-center text-sm";
-        div.innerHTML = `<span><strong>${esc(m.name)}</strong> (${esc(m.dept)})</span><button class="text-xs text-rose-600">Delete</button>`;
-        div.querySelector("button").addEventListener("click", async () => { await deleteDoc(doc(db, "mentors", d.id)); loadMentorsAdmin(); });
-        $("adminMentorList").appendChild(div);
-      });
-
-      const fSnap = await getDocs(collection(db, "faqs"));
-      $("adminFaqList").innerHTML = "";
-      fSnap.docs.forEach((d) => {
-        const f = d.data(), div = document.createElement("div");
-        div.className = "p-2.5 rounded-lg border flex justify-between items-center text-sm";
-        div.innerHTML = `<span class="truncate pr-2">${esc(f.question)}</span><button class="text-xs text-rose-600 shrink-0">Delete</button>`;
-        div.querySelector("button").addEventListener("click", async () => { await deleteDoc(doc(db, "faqs", d.id)); loadMentorsAdmin(); });
-        $("adminFaqList").appendChild(div);
-      });
-
-      const bSnap = await getDocs(collection(db, "bookings"));
-      $("adminBookingList").innerHTML = "";
-      bSnap.docs.forEach((d) => {
-        const b = d.data(), div = document.createElement("div");
-        div.className = "p-3 rounded-xl border flex flex-wrap justify-between items-center gap-2 text-sm";
-        div.innerHTML = `<div><strong>${esc(b.studentName)}</strong> (${esc(b.studentId)}) → <span class="text-blue-600 font-semibold">${esc(b.mentor)}</span><p class="text-xs text-slate-500">Slot: ${esc(b.slot)} • Topic: ${esc(b.topic)}</p></div>
-          <div class="flex gap-2"><button class="tog text-xs px-2.5 py-1 rounded border font-semibold ${b.status === "Done" ? "bg-emerald-50 text-emerald-700" : "bg-amber-50 text-amber-700"}">${esc(b.status)}</button><button class="del text-xs text-rose-600">Delete</button></div>`;
-        div.querySelector(".tog").addEventListener("click", async () => { await updateDoc(doc(db, "bookings", d.id), { status: b.status === "Done" ? "Pending" : "Done" }); loadMentorsAdmin(); });
-        div.querySelector(".del").addEventListener("click", async () => { await deleteDoc(doc(db, "bookings", d.id)); loadMentorsAdmin(); });
-        $("adminBookingList").appendChild(div);
-      });
-    }
-
-    // 5. ADMISSION INFO
+    // 4. ADMISSION INFO
     $("admissionForm").addEventListener("submit", async (e) => {
       e.preventDefault();
       await addDoc(collection(db, "admissionInfo"), { university: $("admUni").value.trim(), title: $("admTitle").value.trim(), details: $("admDetails").value.trim(), link: $("admLink").value.trim(), createdAt: serverTimestamp() });
@@ -536,7 +505,7 @@
       });
     }
 
-    // 6. HELP INBOX
+    // 5. HELP INBOX
     async function loadHelpAdmin() {
       const snap = await getDocs(collection(db, "helpTickets"));
       $("adminHelpList").innerHTML = "";
@@ -551,7 +520,7 @@
       });
     }
 
-    // 7. RESULTS
+    // 6. RESULTS
     async function loadResults() {
       const snap = await getDocs(collection(db, "results"));
       allResults = snap.docs.map((d) => ({ id: d.id, ...d.data() })).sort((a, b) => (b.submittedAt?.seconds || 0) - (a.submittedAt?.seconds || 0));
