@@ -691,31 +691,16 @@
     }
     $("refreshExamsBtn").addEventListener("click", loadExams);
 
-    // 3. FULL ROUTINE (Date-wise sorted + Past: Red, Today: Green, Upcoming: Blue + Hover)
-    function parseRoutineDate(str) {
-      if (!str) return null;
-      const s = String(str).trim();
-      if (/^\d{4}-\d{2}-\d{2}$/.test(s)) {
-        const [y, m, d] = s.split("-").map(Number);
-        return new Date(y, m - 1, d);
-      }
-      const parsed = new Date(s);
-      if (isNaN(parsed.getTime())) return null;
-      return new Date(parsed.getFullYear(), parsed.getMonth(), parsed.getDate());
-    }
-
+// 3. FULL ROUTINE (Auto-Synced from Exams + Date-wise + Past: Red, Today: Green, Upcoming: Blue)
     async function loadFullRoutine() {
       const list = $("fullRoutineList");
       list.innerHTML = `<p class="text-slate-400 text-center py-8">Loading full routine...</p>`;
-      const snap = await getDocs(collection(db, "routines"));
-      const items = snap.docs.map((d) => {
-        const data = d.data();
-        return { ...data, _dt: parseRoutineDate(data.date) };
-      });
+      const snap = await getDocs(query(collection(db, "chapters"), where("active", "==", true)));
+      const items = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
 
       items.sort((a, b) => {
-        const ta = a._dt ? a._dt.getTime() : Number.MAX_SAFE_INTEGER;
-        const tb = b._dt ? b._dt.getTime() : Number.MAX_SAFE_INTEGER;
+        const ta = a.publishAt ? new Date(a.publishAt).getTime() : Number.MAX_SAFE_INTEGER;
+        const tb = b.publishAt ? new Date(b.publishAt).getTime() : Number.MAX_SAFE_INTEGER;
         return ta - tb;
       });
 
@@ -726,48 +711,61 @@
 
       const now = new Date();
       const todayMs = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
+      list.innerHTML = "";
 
-      list.innerHTML = items.map((r) => {
-        const itemMs = r._dt ? r._dt.getTime() : null;
+      items.forEach((ch) => {
+        const dt = ch.publishAt ? new Date(ch.publishAt) : null;
+        const itemDayMs = dt && !isNaN(dt) ? new Date(dt.getFullYear(), dt.getMonth(), dt.getDate()).getTime() : null;
+
         let boxClass = "from-slate-900 to-blue-950";
         let subTextClass = "text-blue-200";
         let statusBadge = `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-blue-50 text-blue-700">Upcoming</span>`;
         let hoverBorder = "hover:border-blue-400";
 
-        if (itemMs !== null && itemMs < todayMs) {
+        if (itemDayMs !== null && itemDayMs < todayMs) {
           boxClass = "from-rose-600 to-red-700";
           subTextClass = "text-rose-100";
           statusBadge = `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-rose-50 text-rose-700">Completed</span>`;
           hoverBorder = "hover:border-rose-300";
-        } else if (itemMs !== null && itemMs === todayMs) {
+        } else if (itemDayMs !== null && itemDayMs === todayMs) {
           boxClass = "from-emerald-600 to-teal-700";
           subTextClass = "text-emerald-100";
           statusBadge = `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700">Today</span>`;
           hoverBorder = "hover:border-emerald-400";
+        } else if (itemDayMs === null) {
+          statusBadge = `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700">Live</span>`;
         }
 
-        const displayDate = r._dt
-          ? r._dt.toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" })
-          : r.date;
+        const displayDate = dt && !isNaN(dt)
+          ? dt.toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" })
+          : "Anytime";
+        const displayTime = dt && !isNaN(dt)
+          ? dt.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })
+          : "Open";
 
-        return `
-          <div class="bg-white rounded-3xl border border-slate-200 ${hoverBorder} hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 p-4 sm:p-5 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <div class="flex items-start gap-3.5">
-              <div class="bg-gradient-to-br ${boxClass} text-white rounded-2xl px-3.5 py-2.5 text-center shrink-0 min-w-[104px] shadow-sm">
-                <p class="text-xs font-extrabold">${esc(displayDate)}</p>
-                <p class="text-[10px] ${subTextClass} font-semibold mt-0.5">${esc(r.time || "")}</p>
-              </div>
-              <div>
-                <div class="flex flex-wrap items-center gap-2 mb-1">
-                  <span class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-800">${esc(r.examNo || "Exam")}</span>
-                  <span class="text-xs font-bold text-slate-500">${esc(r.subject || "")}</span>
-                  ${statusBadge}
-                </div>
-                <p class="text-sm sm:text-base font-extrabold text-slate-900">${esc(r.chapters || r.title || "")}</p>
-              </div>
+        const card = document.createElement("div");
+        card.className = `bg-white rounded-3xl border border-slate-200 ${hoverBorder} hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 p-4 sm:p-5 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4 cursor-pointer`;
+        card.innerHTML = `
+          <div class="flex items-start gap-3.5">
+            <div class="bg-gradient-to-br ${boxClass} text-white rounded-2xl px-3.5 py-2.5 text-center shrink-0 min-w-[104px] shadow-sm">
+              <p class="text-xs font-extrabold">${esc(displayDate)}</p>
+              <p class="text-[10px] ${subTextClass} font-semibold mt-0.5">${esc(displayTime)}</p>
             </div>
-          </div>`;
-      }).join("");
+            <div>
+              <div class="flex flex-wrap items-center gap-2 mb-1">
+                <span class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-800">${esc(ch.examNo || "Exam")}</span>
+                <span class="text-xs font-bold text-slate-500">${esc(ch.subject || "")}</span>
+                ${statusBadge}
+              </div>
+              <p class="text-sm sm:text-base font-extrabold text-slate-900">${esc(ch.title)}</p>
+              <p class="text-xs text-slate-500 mt-0.5">${esc(ch.chaptersCovered || ch.title)}</p>
+            </div>
+          </div>
+          <span class="text-xs font-bold text-blue-600 shrink-0 hidden sm:block">Details →</span>`;
+
+        card.addEventListener("click", () => openExamModal(ch));
+        list.appendChild(card);
+      });
     }
     $("refreshRoutineBtn").addEventListener("click", loadFullRoutine);
 
