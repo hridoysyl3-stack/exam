@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Panel — Atomize Classroom</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  <style>
+    body { font-family: 'Inter', 'Hind Siliguri', sans-serif; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 min-h-screen">
+
+  <!-- Login Screen -->
+  <div id="loginView" class="min-h-screen flex items-center justify-center p-4">
+    <div class="bg-white border border-slate-200 rounded-2xl shadow-sm p-8 w-full max-w-sm">
+      <div class="w-10 h-10 rounded-lg bg-blue-600 text-white font-bold flex items-center justify-center text-xl mb-4">A</div>
+      <h1 class="text-xl font-bold text-slate-900">Atomize Admin Panel</h1>
+      <p class="text-sm text-slate-500 mb-6">Teacher login required</p>
+      <form id="loginForm" class="space-y-4">
+        <input id="adminPassInput" type="password" required placeholder="Enter Admin Password"
+          class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-600" />
+        <button type="submit" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2.5 rounded-lg">
+          Login
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Main Dashboard -->
+  <div id="dashboardView" class="hidden">
+    <header class="bg-white border-b border-slate-200 sticky top-0 z-30">
+      <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <div class="w-8 h-8 rounded-lg bg-blue-600 text-white font-bold flex items-center justify-center">A</div>
+          <span class="font-bold text-slate-900">Atomize Admin</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <button id="tabChapters" class="px-3.5 py-1.5 rounded-lg text-sm font-semibold bg-blue-600 text-white">Chapters & Questions</button>
+          <button id="tabResults" class="px-3.5 py-1.5 rounded-lg text-sm font-semibold text-slate-600 hover:bg-slate-100">Student Results</button>
+          <a href="index.html" target="_blank" class="ml-2 text-xs font-medium px-3 py-1.5 rounded-lg border border-slate-300 hover:bg-slate-100">Student Site ↗</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="max-w-6xl mx-auto px-4 py-6">
+
+      <!-- TAB 1: Chapters & Questions -->
+      <section id="chaptersSection" class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+
+        <!-- Left: Chapter List + Create Chapter -->
+        <div class="lg:col-span-4 space-y-5">
+          <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+            <h2 class="font-bold text-slate-900 mb-3">Create New Chapter</h2>
+            <form id="createChapterForm" class="space-y-3">
+              <input id="chTitle" type="text" required placeholder="Chapter Title (e.g. Vector)"
+                class="w-full px-3 py-2 text-sm rounded-lg border border-slate-300" />
+              <input id="chSubject" type="text" required placeholder="Subject (e.g. Physics 1st)"
+                class="w-full px-3 py-2 text-sm rounded-lg border border-slate-300" />
+              <div class="grid grid-cols-2 gap-2">
+                <div>
+                  <label class="text-xs text-slate-500">Time (min)</label>
+                  <input id="chDuration" type="number" value="20" min="1" required
+                    class="w-full px-3 py-2 text-sm rounded-lg border border-slate-300" />
+                </div>
+                <div>
+                  <label class="text-xs text-slate-500">Exam Qs</label>
+                  <input id="chExamCount" type="number" value="20" min="1" required
+                    class="w-full px-3 py-2 text-sm rounded-lg border border-slate-300" />
+                </div>
+              </div>
+              <button type="submit" class="w-full bg-slate-900 hover:bg-blue-600 text-white text-sm font-semibold py-2 rounded-lg transition">
+                + Add Chapter
+              </button>
+            </form>
+          </div>
+
+          <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+            <h2 class="font-bold text-slate-900 mb-3">All Chapters</h2>
+            <div id="adminChapterList" class="space-y-2 text-sm text-slate-500">Loading...</div>
+          </div>
+        </div>
+
+        <!-- Right: Selected Chapter Questions -->
+        <div class="lg:col-span-8">
+          <div id="noChapterSelected" class="bg-white rounded-2xl border border-slate-200 p-12 text-center text-slate-500">
+            Select a chapter from the left to manage questions.
+          </div>
+
+          <div id="chapterManager" class="hidden space-y-5">
+            <!-- Chapter Header -->
+            <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <h2 id="selectedChTitle" class="text-xl font-bold text-slate-900"></h2>
+                <p id="selectedChMeta" class="text-xs text-slate-500 mt-0.5"></p>
+              </div>
+              <div class="flex items-center gap-2">
+                <button id="toggleActiveBtn" class="text-xs font-semibold px-3 py-1.5 rounded-lg border"></button>
+                <button id="deleteChapterBtn" class="text-xs font-semibold px-3 py-1.5 rounded-lg bg-rose-50 text-rose-600 hover:bg-rose-100">Delete Chapter</button>
+              </div>
+            </div>
+
+            <!-- Bulk JSON Import -->
+            <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+              <div class="flex items-center justify-between mb-2">
+                <h3 class="font-bold text-slate-900">Bulk Import Questions (JSON)</h3>
+                <button id="copySampleJsonBtn" class="text-xs text-blue-600 hover:underline font-medium">Copy Sample JSON</button>
+              </div>
+              <p class="text-xs text-slate-500 mb-3">Paste JSON array (supports LaTeX like <code>$F = ma$</code>) or upload a <code>.json</code> file.</p>
+              <textarea id="bulkJsonInput" rows="4" placeholder='[{"text":"...","options":["A","B","C","D"],"correctIndex":0,"explanation":"..."}]'
+                class="w-full p-3 text-xs font-mono rounded-lg border border-slate-300 mb-3"></textarea>
+              <div class="flex flex-wrap items-center justify-between gap-3">
+                <input id="jsonFileInput" type="file" accept=".json" class="text-xs text-slate-600" />
+                <button id="importJsonBtn" class="bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold px-4 py-2 rounded-lg">
+                  Import Questions
+                </button>
+              </div>
+            </div>
+
+            <!-- Single Question Add/Edit Form -->
+            <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+              <h3 id="qFormHeading" class="font-bold text-slate-900 mb-3">Add Single Question</h3>
+              <form id="questionForm" class="space-y-3">
+                <input type="hidden" id="editQId" />
+                <div>
+                  <label class="text-xs font-medium text-slate-600">Question Text (Use $...$ for math equations)</label>
+                  <textarea id="qText" rows="2" required placeholder="e.g. What is the value of $\int_0^1 x^2 dx$?"
+                    class="w-full px-3 py-2 text-sm rounded-lg border border-slate-300 mt-1"></textarea>
+                </div>
+
+                <!-- Live Math Preview -->
+                <div id="mathPreviewBox" class="hidden p-3 rounded-lg bg-slate-50 border border-slate-200 text-sm">
+                  <span class="text-xs font-bold text-slate-400 block mb-1">Live Preview:</span>
+                  <div id="mathPreviewContent"></div>
+                </div>
+
+                <!-- Diagram Upload -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 items-center bg-slate-50 p-3 rounded-xl border border-slate-200">
+                  <div>
+                    <label class="text-xs font-medium text-slate-600 block mb-1">Upload Diagram / Image (Optional)</label>
+                    <input id="qImageFile" type="file" accept="image/*" class="text-xs w-full" />
+                  </div>
+                  <div>
+                    <label class="text-xs font-medium text-slate-600 block mb-1">Or Image URL</label>
+                    <input id="qImageUrl" type="text" placeholder="https://..." class="w-full px-2.5 py-1.5 text-xs rounded-lg border border-slate-300" />
+                  </div>
+                  <div id="qImagePreviewWrap" class="hidden sm:col-span-2 flex items-center gap-3">
+                    <img id="qImagePreview" class="h-24 rounded border border-slate-300 object-contain bg-white" />
+                    <button type="button" id="clearImageBtn" class="text-xs text-rose-600 hover:underline">Remove Image</button>
+                  </div>
+                </div>
+
+                <!-- Options -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                  <input id="opt0" type="text" required placeholder="Option A" class="px-3 py-2 text-sm rounded-lg border border-slate-300" />
+                  <input id="opt1" type="text" required placeholder="Option B" class="px-3 py-2 text-sm rounded-lg border border-slate-300" />
+                  <input id="opt2" type="text" required placeholder="Option C" class="px-3 py-2 text-sm rounded-lg border border-slate-300" />
+                  <input id="opt3" type="text" required placeholder="Option D" class="px-3 py-2 text-sm rounded-lg border border-slate-300" />
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                  <div>
+                    <label class="text-xs font-medium text-slate-600">Correct Option</label>
+                    <select id="qCorrect" class="w-full px-3 py-2 text-sm rounded-lg border border-slate-300 mt-1">
+                      <option value="0">Option A</option>
+                      <option value="1">Option B</option>
+                      <option value="2">Option C</option>
+                      <option value="3">Option D</option>
+                    </select>
+                  </div>
+                  <div class="sm:col-span-2">
+                    <label class="text-xs font-medium text-slate-600">Explanation (Optional)</label>
+                    <input id="qExplanation" type="text" placeholder="Short explanation shown after exam"
+                      class="w-full px-3 py-2 text-sm rounded-lg border border-slate-300 mt-1" />
+                  </div>
+                </div>
+
+                <div class="flex items-center gap-2 pt-1">
+                  <button type="submit" class="bg-slate-900 hover:bg-blue-600 text-white text-sm font-semibold px-5 py-2 rounded-lg">
+                    Save Question
+                  </button>
+                  <button type="button" id="cancelEditBtn" class="hidden text-sm text-slate-600 px-3 py-2 hover:underline">Cancel Edit</button>
+                </div>
+              </form>
+            </div>
+
+            <!-- Question Bank List -->
+            <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+              <h3 class="font-bold text-slate-900 mb-4">Question Bank (<span id="qBankCount">0</span>)</h3>
+              <div id="adminQuestionList" class="space-y-3"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: Student Results -->
+      <section id="resultsSection" class="hidden space-y-5">
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm flex flex-wrap items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-3">
+            <select id="filterChapter" class="px-3 py-2 text-sm rounded-lg border border-slate-300">
+              <option value="ALL">All Chapters</option>
+            </select>
+            <input id="searchStudent" type="text" placeholder="Search Name or Phone/Roll..."
+              class="px-3 py-2 text-sm rounded-lg border border-slate-300 w-60" />
+          </div>
+          <div class="flex items-center gap-2">
+            <button id="refreshResultsBtn" class="text-sm px-3 py-2 rounded-lg border border-slate-300 hover:bg-slate-100">Refresh</button>
+            <button id="exportCsvBtn" class="bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold px-4 py-2 rounded-lg">
+              Export CSV
+            </button>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-x-auto">
+          <table class="w-full text-left text-sm">
+            <thead class="bg-slate-50 border-b border-slate-200 text-xs uppercase text-slate-500">
+              <tr>
+                <th class="px-4 py-3">Student</th>
+                <th class="px-4 py-3">Phone / Roll</th>
+                <th class="px-4 py-3">Chapter</th>
+                <th class="px-4 py-3">Score</th>
+                <th class="px-4 py-3">Time</th>
+                <th class="px-4 py-3">Date</th>
+                <th class="px-4 py-3 text-right">Action</th>
+              </tr>
+            </thead>
+            <tbody id="resultsTableBody" class="divide-y divide-slate-100"></tbody>
+          </table>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script type="module">
+    import { db, ADMIN_PASSWORD } from "./firebase-config.js";
+    import {
+      collection, getDocs, addDoc, updateDoc, deleteDoc, doc, serverTimestamp, writeBatch
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    const $ = (id) => document.getElementById(id);
+    const escapeHtml = (str = "") =>
+      String(str).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+
+    let chapters = [];
+    let selectedChapter = null;
+    let currentQuestions = [];
+    let allResults = [];
+    let currentImageData = "";
+
+    function renderMath(el) {
+      if (window.renderMathInElement && el) {
+        window.renderMathInElement(el, {
+          delimiters: [
+            { left: "$$", right: "$$", display: true },
+            { left: "$", right: "$", display: false }
+          ],
+          throwOnError: false
+        });
+      }
+    }
+
+    // Auth
+    if (sessionStorage.getItem("atomize_admin") === "1") showDashboard();
+
+    $("loginForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      if ($("adminPassInput").value === ADMIN_PASSWORD) {
+        sessionStorage.setItem("atomize_admin", "1");
+        showDashboard();
+      } else {
+        alert("Wrong password!");
+      }
+    });
+
+    function showDashboard() {
+      $("loginView").classList.add("hidden");
+      $("dashboardView").classList.remove("hidden");
+      loadChapters();
+    }
+
+    // Tabs
+    $("tabChapters").addEventListener("click", () => {
+      $("chaptersSection").classList.remove("hidden");
+      $("resultsSection").classList.add("hidden");
+      $("tabChapters").className = "px-3.5 py-1.5 rounded-lg text-sm font-semibold bg-blue-600 text-white";
+      $("tabResults").className = "px-3.5 py-1.5 rounded-lg text-sm font-semibold text-slate-600 hover:bg-slate-100";
+    });
+
+    $("tabResults").addEventListener("click", () => {
+      $("chaptersSection").classList.add("hidden");
+      $("resultsSection").classList.remove("hidden");
+      $("tabResults").className = "px-3.5 py-1.5 rounded-lg text-sm font-semibold bg-blue-600 text-white";
+      $("tabChapters").className = "px-3.5 py-1.5 rounded-lg text-sm font-semibold text-slate-600 hover:bg-slate-100";
+      loadResults();
+    });
+
+    // Chapters CRUD
+    async function loadChapters() {
+      const snap = await getDocs(collection(db, "chapters"));
+      chapters = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+      chapters.sort((a, b) => (b.createdAt?.seconds || 0) - (a.createdAt?.seconds || 0));
+
+      const list = $("adminChapterList");
+      list.innerHTML = "";
+      if (chapters.length === 0) {
+        list.innerHTML = `<p class="text-slate-400">No chapters yet.</p>`;
+      }
+
+      chapters.forEach((ch) => {
+        const isSel = selectedChapter?.id === ch.id;
+        const btn = document.createElement("button");
+        btn.className = `w-full text-left p-3 rounded-xl border transition ${
+          isSel ? "border-blue-600 bg-blue-50" : "border-slate-200 hover:bg-slate-50"
+        }`;
+        btn.innerHTML = `
+          <div class="flex items-center justify-between">
+            <span class="font-semibold text-slate-900">${escapeHtml(ch.title)}</span>
+            <span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${ch.active ? "bg-emerald-100 text-emerald-700" : "bg-slate-200 text-slate-600"}">
+              ${ch.active ? "LIVE" : "OFF"}
+            </span>
+          </div>
+          <p class="text-xs text-slate-500 mt-0.5">${escapeHtml(ch.subject)} • ${ch.examCount} Qs • ${ch.duration}m</p>
+        `;
+        btn.addEventListener("click", () => selectChapter(ch));
+        list.appendChild(btn);
+      });
+    }
+
+    $("createChapterForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      await addDoc(collection(db, "chapters"), {
+        title: $("chTitle").value.trim(),
+        subject: $("chSubject").value.trim(),
+        duration: Number($("chDuration").value) || 20,
+        examCount: Number($("chExamCount").value) || 20,
+        active: true,
+        createdAt: serverTimestamp()
+      });
+      e.target.reset();
+      $("chDuration").value = 20;
+      $("chExamCount").value = 20;
+      loadChapters();
+    });
+
+    async function selectChapter(ch) {
+      selectedChapter = ch;
+      $("noChapterSelected").classList.add("hidden");
+      $("chapterManager").classList.remove("hidden");
+      $("selectedChTitle").textContent = ch.title;
+      $("selectedChMeta").textContent = `${ch.subject} • ${ch.examCount} Qs per exam • ${ch.duration} mins`;
+
+      const toggleBtn = $("toggleActiveBtn");
+      toggleBtn.textContent = ch.active ? "Status: LIVE (Click to Hide)" : "Status: HIDDEN (Click to Live)";
+      toggleBtn.className = ch.active
+        ? "text-xs font-semibold px-3 py-1.5 rounded-lg border border-emerald-300 bg-emerald-50 text-emerald-700"
+        : "text-xs font-semibold px-3 py-1.5 rounded-lg border border-slate-300 bg-slate-100 text-slate-700";
+
+      loadChapters();
+      loadQuestions(ch.id);
+    }
+
+    $("toggleActiveBtn").addEventListener("click", async () => {
+      if (!selectedChapter) return;
+      const newStatus = !selectedChapter.active;
+      await updateDoc(doc(db, "chapters", selectedChapter.id), { active: newStatus });
+      selectedChapter.active = newStatus;
+      selectChapter(selectedChapter);
+    });
+
+    $("deleteChapterBtn").addEventListener("click", async () => {
+      if (!selectedChapter || !confirm(`Delete "${selectedChapter.title}" and all its questions?`)) return;
+      const qSnap = await getDocs(collection(db, "chapters", selectedChapter.id, "questions"));
+      const batch = writeBatch(db);
+      qSnap.docs.forEach((d) => batch.delete(d.ref));
+      batch.delete(doc(db, "chapters", selectedChapter.id));
+      await batch.commit();
+      selectedChapter = null;
+      $("chapterManager").classList.add("hidden");
+      $("noChapterSelected").classList.remove("hidden");
+      loadChapters();
+    });
+
+    // Live Math Preview
+    $("qText").addEventListener("input", (e) => {
+      const val = e.target.value.trim();
+      if (!val) {
+        $("mathPreviewBox").classList.add("hidden");
+        return;
+      }
+      $("mathPreviewBox").classList.remove("hidden");
+      $("mathPreviewContent").innerHTML = escapeHtml(val);
+      renderMath($("mathPreviewContent"));
+    });
+
+    // Image Upload with Auto-Compression (keeps Firestore free & fast)
+    $("qImageFile").addEventListener("change", (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        const img = new Image();
+        img.onload = () => {
+          const canvas = document.createElement("canvas");
+          const maxW = 800;
+          const scale = img.width > maxW ? maxW / img.width : 1;
+          canvas.width = img.width * scale;
+          canvas.height = img.height * scale;
+          canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
+          currentImageData = canvas.toDataURL("image/jpeg", 0.75);
+          showImagePreview(currentImageData);
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    });
+
+    $("qImageUrl").addEventListener("input", (e) => {
+      currentImageData = e.target.value.trim();
+      if (currentImageData) showImagePreview(currentImageData);
+      else $("qImagePreviewWrap").classList.add("hidden");
+    });
+
+    $("clearImageBtn").addEventListener("click", () => {
+      currentImageData = "";
+      $("qImageFile").value = "";
+      $("qImageUrl").value = "";
+      $("qImagePreviewWrap").classList.add("hidden");
+    });
+
+    function showImagePreview(src) {
+      $("qImagePreview").src = src;
+      $("qImagePreviewWrap").classList.remove("hidden");
+    }
+
+    // Load Questions
+    async function loadQuestions(chapterId) {
+      const snap = await getDocs(collection(db, "chapters", chapterId, "questions"));
+      currentQuestions = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+      $("qBankCount").textContent = currentQuestions.length;
+
+      const list = $("adminQuestionList");
+      list.innerHTML = "";
+      const labels = ["A", "B", "C", "D"];
+
+      currentQuestions.forEach((q, idx) => {
+        const div = document.createElement("div");
+        div.className = "p-4 rounded-xl border border-slate-200 bg-slate-50/50";
+        div.innerHTML = `
+          <div class="flex items-start justify-between gap-2 mb-2">
+            <div class="text-sm font-medium text-slate-900"><strong>#${idx + 1}.</strong> ${escapeHtml(q.text)}</div>
+            <div class="flex items-center gap-2 shrink-0">
+              <button class="edit-q text-xs text-blue-600 hover:underline font-medium">Edit</button>
+              <button class="del-q text-xs text-rose-600 hover:underline font-medium">Delete</button>
+            </div>
+          </div>
+          ${q.image ? `<img src="${q.image}" class="h-24 rounded border border-slate-200 my-2 object-contain bg-white" />` : ""}
+          <div class="grid grid-cols-2 gap-1.5 text-xs mt-2">
+            ${(q.options || []).map((o, i) => `
+              <div class="px-2 py-1 rounded ${i === Number(q.correctIndex) ? "bg-emerald-100 text-emerald-800 font-semibold" : "bg-white border border-slate-200 text-slate-600"}">
+                ${labels[i]}. ${escapeHtml(o)}
+              </div>
+            `).join("")}
+          </div>
+        `;
+        div.querySelector(".edit-q").addEventListener("click", () => startEditQuestion(q));
+        div.querySelector(".del-q").addEventListener("click", async () => {
+          if (!confirm("Delete this question?")) return;
+          await deleteDoc(doc(db, "chapters", chapterId, "questions", q.id));
+          loadQuestions(chapterId);
+        });
+        list.appendChild(div);
+      });
+      renderMath(list);
+    }
+
+    // Save Single Question
+    $("questionForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!selectedChapter) return;
+
+      const payload = {
+        text: $("qText").value.trim(),
+        options: [$("opt0").value.trim(), $("opt1").value.trim(), $("opt2").value.trim(), $("opt3").value.trim()],
+        correctIndex: Number($("qCorrect").value),
+        explanation: $("qExplanation").value.trim(),
+        image: currentImageData || ""
+      };
+
+      const editId = $("editQId").value;
+      if (editId) {
+        await updateDoc(doc(db, "chapters", selectedChapter.id, "questions", editId), payload);
+      } else {
+        payload.createdAt = serverTimestamp();
+        await addDoc(collection(db, "chapters", selectedChapter.id, "questions"), payload);
+      }
+
+      resetQuestionForm();
+      loadQuestions(selectedChapter.id);
+    });
+
+    function startEditQuestion(q) {
+      $("editQId").value = q.id;
+      $("qFormHeading").textContent = "Edit Question";
+      $("qText").value = q.text || "";
+      $("opt0").value = q.options?.[0] || "";
+      $("opt1").value = q.options?.[1] || "";
+      $("opt2").value = q.options?.[2] || "";
+      $("opt3").value = q.options?.[3] || "";
+      $("qCorrect").value = q.correctIndex ?? 0;
+      $("qExplanation").value = q.explanation || "";
+      currentImageData = q.image || "";
+      if (currentImageData) showImagePreview(currentImageData);
+      else $("qImagePreviewWrap").classList.add("hidden");
+      $("cancelEditBtn").classList.remove("hidden");
+      $("qText").scrollIntoView({ behavior: "smooth" });
+    }
+
+    function resetQuestionForm() {
+      $("questionForm").reset();
+      $("editQId").value = "";
+      $("qFormHeading").textContent = "Add Single Question";
+      $("cancelEditBtn").classList.add("hidden");
+      $("mathPreviewBox").classList.add("hidden");
+      $("qImagePreviewWrap").classList.add("hidden");
+      currentImageData = "";
+    }
+    $("cancelEditBtn").addEventListener("click", resetQuestionForm);
+
+    // Bulk JSON Import
+    $("copySampleJsonBtn").addEventListener("click", () => {
+      const sample = JSON.stringify([
+        {
+          text: "What is the SI unit of force? ($F = ma$)",
+          options: ["Joule", "Newton", "Watt", "Pascal"],
+          correctIndex: 1,
+          explanation: "Force is measured in Newton (N), where $1\\text{ N} = 1\\text{ kg}\\cdot\\text{m/s}^2$."
+        }
+      ], null, 2);
+      navigator.clipboard.writeText(sample);
+      alert("Sample JSON copied!");
+    });
+
+    $("jsonFileInput").addEventListener("change", (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => { $("bulkJsonInput").value = ev.target.result; };
+      reader.readAsText(file);
+    });
+
+    $("importJsonBtn").addEventListener("click", async () => {
+      if (!selectedChapter) return;
+      try {
+        const items = JSON.parse($("bulkJsonInput").value.trim());
+        if (!Array.isArray(items) || items.length === 0) throw new Error("Must be a non-empty JSON array.");
+
+        const batch = writeBatch(db);
+        const colRef = collection(db, "chapters", selectedChapter.id, "questions");
+        items.forEach((item) => {
+          const ref = doc(colRef);
+          batch.set(ref, {
+            text: String(item.text || ""),
+            options: Array.isArray(item.options) ? item.options.slice(0, 4).map(String) : ["", "", "", ""],
+            correctIndex: Number(item.correctIndex) || 0,
+            explanation: String(item.explanation || ""),
+            image: String(item.image || ""),
+            createdAt: serverTimestamp()
+          });
+        });
+
+        await batch.commit();
+        $("bulkJsonInput").value = "";
+        $("jsonFileInput").value = "";
+        alert(`Successfully imported ${items.length} questions!`);
+        loadQuestions(selectedChapter.id);
+      } catch (err) {
+        alert("Invalid JSON format: " + err.message);
+      }
+    });
+
+    // Results Tab
+    async function loadResults() {
+      const snap = await getDocs(collection(db, "results"));
+      allResults = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+      allResults.sort((a, b) => (b.submittedAt?.seconds || 0) - (a.submittedAt?.seconds || 0));
+
+      // Populate Chapter Filter
+      const filter = $("filterChapter");
+      const currentVal = filter.value;
+      const uniqueCh = [...new Set(allResults.map((r) => r.chapterTitle))];
+      filter.innerHTML = `<option value="ALL">All Chapters</option>` +
+        uniqueCh.map((t) => `<option value="${escapeHtml(t)}">${escapeHtml(t)}</option>`).join("");
+      filter.value = uniqueCh.includes(currentVal) ? currentVal : "ALL";
+
+      renderResultsTable();
+    }
+
+    function getFilteredResults() {
+      const ch = $("filterChapter").value;
+      const q = $("searchStudent").value.trim().toLowerCase();
+      return allResults.filter((r) => {
+        const matchCh = ch === "ALL" || r.chapterTitle === ch;
+        const matchQ = !q || (r.studentName || "").toLowerCase().includes(q) || (r.studentId || "").toLowerCase().includes(q);
+        return matchCh && matchQ;
+      });
+    }
+
+    function renderResultsTable() {
+      const rows = getFilteredResults();
+      const tbody = $("resultsTableBody");
+      tbody.innerHTML = "";
+
+      if (rows.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="7" class="px-4 py-8 text-center text-slate-400">No results found.</td></tr>`;
+        return;
+      }
+
+      rows.forEach((r) => {
+        const dt = r.submittedAt?.seconds ? new Date(r.submittedAt.seconds * 1000).toLocaleString() : "—";
+        const mins = Math.floor((r.timeTakenSec || 0) / 60);
+        const secs = (r.timeTakenSec || 0) % 60;
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td class="px-4 py-3 font-medium text-slate-900">${escapeHtml(r.studentName)}</td>
+          <td class="px-4 py-3 text-slate-600">${escapeHtml(r.studentId)}</td>
+          <td class="px-4 py-3 text-slate-700">${escapeHtml(r.chapterTitle)}</td>
+          <td class="px-4 py-3 font-bold text-blue-600">${r.score} / ${r.total}</td>
+          <td class="px-4 py-3 text-slate-500">${mins}m ${secs}s</td>
+          <td class="px-4 py-3 text-slate-500 text-xs">${dt}</td>
+          <td class="px-4 py-3 text-right">
+            <button class="del-res text-xs text-rose-600 hover:underline">Delete</button>
+          </td>
+        `;
+        tr.querySelector(".del-res").addEventListener("click", async () => {
+          if (!confirm("Delete this result record?")) return;
+          await deleteDoc(doc(db, "results", r.id));
+          loadResults();
+        });
+        tbody.appendChild(tr);
+      });
+    }
+
+    $("filterChapter").addEventListener("change", renderResultsTable);
+    $("searchStudent").addEventListener("input", renderResultsTable);
+    $("refreshResultsBtn").addEventListener("click", loadResults);
+
+    $("exportCsvBtn").addEventListener("click", () => {
+      const rows = getFilteredResults();
+      const header = ["Student Name", "Phone/Roll", "Chapter", "Score", "Total", "Correct", "Wrong", "Skipped", "Time(sec)", "Date"];
+      const csvLines = [header.join(",")];
+      rows.forEach((r) => {
+        const dt = r.submittedAt?.seconds ? new Date(r.submittedAt.seconds * 1000).toISOString() : "";
+        const line = [
+          `"${(r.studentName || "").replace(/"/g, '""')}"`,
+          `"${(r.studentId || "").replace(/"/g, '""')}"`,
+          `"${(r.chapterTitle || "").replace(/"/g, '""')}"`,
+          r.score, r.total, r.correctCount, r.wrongCount, r.skippedCount, r.timeTakenSec, `"${dt}"`
+        ];
+        csvLines.push(line.join(","));
+      });
+      const blob = new Blob([csvLines.join("\n")], { type: "text/csv;charset=utf-8;" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `atomize_results_${new Date().toISOString().slice(0, 10)}.csv`;
+      a.click();
+    });
+  </script>
+</body>
+</html>
