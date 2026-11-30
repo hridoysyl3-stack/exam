@@ -1,17 +1,17 @@
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import { getFirestore } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-// Niche tomar Firebase Console theke pawa config ta boshao
 const firebaseConfig = {
-  apiKey: "YOUR_API_KEY",
-  authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
-  projectId: "YOUR_PROJECT_ID",
-  storageBucket: "YOUR_PROJECT_ID.appspot.com",
-  messagingSenderId: "YOUR_MESSAGING_SENDER_ID",
-  appId: "YOUR_APP_ID"
+  apiKey: "AIzaSyBffbqMocDXlxOoR6ejmSvwXooC93bFsDw",
+  authDomain: "atomize-classroom.firebaseapp.com",
+  projectId: "atomize-classroom",
+  storageBucket: "atomize-classroom.firebasestorage.app",
+  messagingSenderId: "735497227626",
+  appId: "1:735497227626:web:461479d55c812184dbe913",
+  measurementId: "G-TTX1QBGXTE"
 };
 
-// Teacher/Admin Panel e dhukar password (icchamoto change koro)
+// Teacher/Admin Panel password (chaile ekhan theke change korte paro)
 export const ADMIN_PASSWORD = "atomize2026";
 
 const app = initializeApp(firebaseConfig);
