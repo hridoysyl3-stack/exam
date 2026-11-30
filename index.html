@@ -55,6 +55,7 @@
       <div class="max-w-5xl mx-auto px-4 py-2 flex items-center gap-1.5 min-w-max">
         <button data-tab="homeTab" class="nav-btn active px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold text-slate-600 hover:bg-slate-100 transition">Home</button>
         <button data-tab="examTab" class="nav-btn px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold text-slate-600 hover:bg-slate-100 transition">Exam</button>
+        <button data-tab="routineTab" class="nav-btn px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold text-slate-600 hover:bg-slate-100 transition">Full Routine</button>
         <button data-tab="resourceTab" class="nav-btn px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold text-slate-600 hover:bg-slate-100 transition">Resource</button>
         <button data-tab="admissionTab" class="nav-btn px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold text-slate-600 hover:bg-slate-100 transition">Admission Info</button>
         <button data-tab="helpTab" class="nav-btn px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold text-slate-600 hover:bg-slate-100 transition">Help</button>
@@ -94,7 +95,6 @@
 
         <!-- Unified Deep Blue Welcome + Countdown Hero -->
         <div class="bg-gradient-to-br from-slate-950 via-blue-950 to-indigo-950 rounded-3xl p-5 sm:p-7 text-white shadow-md border border-blue-900/40 space-y-5">
-          <!-- Top: Welcome Greeting -->
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div>
               <p class="text-[11px] font-bold uppercase tracking-widest text-blue-300 mb-1">Welcome Back</p>
@@ -106,10 +106,8 @@
             </button>
           </div>
 
-          <!-- Divider -->
           <div class="border-t border-white/10"></div>
 
-          <!-- Bottom: Final Exam Countdown -->
           <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
             <div>
               <p class="text-[11px] font-bold uppercase tracking-widest text-blue-300">Final Exam Countdown</p>
@@ -178,7 +176,7 @@
           <div class="lg:col-span-5 bg-white rounded-3xl border border-slate-200/90 p-5 sm:p-6 shadow-sm">
             <div class="flex items-center justify-between mb-4">
               <h3 class="font-extrabold text-slate-900 text-base">Upcoming Exams</h3>
-              <span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-blue-50 text-blue-700">Scheduled</span>
+              <button id="viewFullRoutineBtn" class="text-[11px] font-bold text-blue-600 hover:underline">Full Routine →</button>
             </div>
             <div id="upcomingExamList" class="relative pl-4 border-l-2 border-slate-200 space-y-3.5 text-sm text-slate-500">
               Loading upcoming exams...
@@ -206,7 +204,6 @@
           <button id="refreshExamsBtn" class="text-xs font-bold px-3.5 py-2 rounded-xl bg-white border border-slate-200 hover:bg-slate-100 text-slate-700 shrink-0">Refresh</button>
         </div>
 
-        <!-- Today's Exam -->
         <div id="todaysExamSection" class="hidden space-y-3">
           <div class="flex items-center gap-2">
             <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
@@ -218,11 +215,23 @@
         <div id="categorizedExamsContainer" class="space-y-7"></div>
       </section>
 
-      <!-- TAB 3: RESOURCE -->
+      <!-- TAB 3: FULL ROUTINE -->
+      <section id="routineTab" class="portal-tab hidden space-y-5">
+        <div class="flex items-center justify-between gap-2">
+          <div>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">Full Exam Routine</h2>
+            <p class="text-xs sm:text-sm text-slate-500">Complete schedule of exams, dates, subjects, and chapters covered.</p>
+          </div>
+          <button id="refreshRoutineBtn" class="text-xs font-bold px-3.5 py-2 rounded-xl bg-white border border-slate-200 hover:bg-slate-100 text-slate-700 shrink-0">Refresh</button>
+        </div>
+        <div id="fullRoutineList" class="space-y-3"></div>
+      </section>
+
+      <!-- TAB 4: RESOURCE -->
       <section id="resourceTab" class="portal-tab hidden space-y-5">
         <div>
           <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">Study Resources</h2>
-          <p class="text-xs sm:text-sm text-slate-500">Suggestions, previous year questions, important topics, and MIST demo khata.</p>
+          <p class="text-xs sm:text-sm text-slate-500">Tap any resource card to view full details and download link.</p>
         </div>
         <div class="flex flex-wrap gap-2" id="resourceFilters">
           <button data-cat="ALL" class="res-filter bg-slate-900 text-white text-xs font-bold px-4 py-2 rounded-full">All</button>
@@ -234,16 +243,16 @@
         <div id="resourceGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
       </section>
 
-      <!-- TAB 4: ADMISSION INFO -->
+      <!-- TAB 5: ADMISSION INFO -->
       <section id="admissionTab" class="portal-tab hidden space-y-5">
         <div>
           <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">Admission Information</h2>
-          <p class="text-xs sm:text-sm text-slate-500">MIST and university admission circulars, eligibility, and key dates.</p>
+          <p class="text-xs sm:text-sm text-slate-500">Tap any notice to read complete admission details and official links.</p>
         </div>
-        <div id="admissionList" class="space-y-4"></div>
+        <div id="admissionList" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
       </section>
 
-      <!-- TAB 5: HELP -->
+      <!-- TAB 6: HELP -->
       <section id="helpTab" class="portal-tab hidden space-y-6">
         <div class="bg-white rounded-3xl border border-slate-200 p-5 sm:p-6 shadow-sm">
           <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 mb-1">Help & Support / অভিযোগ</h2>
@@ -312,6 +321,31 @@
           <div class="flex items-center gap-3 pt-1">
             <button id="cancelModalBtn" class="flex-1 py-3 rounded-xl border border-slate-200 text-sm font-bold text-slate-600 hover:bg-slate-100 transition">Close</button>
             <button id="confirmStartExamBtn" class="flex-[2] py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-bold shadow-sm transition">Start Exam Now →</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- UNIVERSAL INFO MODAL (For Resource & Admission Info Details) -->
+    <div id="infoModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
+      <div class="bg-white rounded-t-3xl sm:rounded-3xl shadow-2xl max-w-lg w-full overflow-hidden border border-slate-200 max-h-[88vh] flex flex-col">
+        <div class="bg-gradient-to-br from-slate-950 via-blue-950 to-indigo-950 p-5 sm:p-6 text-white relative shrink-0">
+          <button id="closeInfoModalBtn" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-lg">&times;</button>
+          <span id="infoModalBadge" class="inline-block text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-blue-500/30 text-blue-200 border border-blue-400/30 mb-2"></span>
+          <h3 id="infoModalTitle" class="text-xl sm:text-2xl font-extrabold leading-snug pr-6"></h3>
+        </div>
+
+        <div class="p-5 sm:p-6 space-y-4 overflow-y-auto">
+          <div class="bg-slate-50 rounded-2xl p-4 border border-slate-200">
+            <p class="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1.5">Details</p>
+            <p id="infoModalBody" class="text-sm text-slate-700 whitespace-pre-line leading-relaxed"></p>
+          </div>
+
+          <div class="flex items-center gap-3 pt-1">
+            <button id="cancelInfoModalBtn" class="flex-1 py-3 rounded-xl border border-slate-200 text-sm font-bold text-slate-600 hover:bg-slate-100 transition">Close</button>
+            <a id="infoModalLink" href="#" target="_blank" class="hidden flex-[2] text-center py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-bold shadow-sm transition">
+              Open Link ↗
+            </a>
           </div>
         </div>
       </div>
@@ -442,14 +476,35 @@
       }
     }
 
+    // Universal Info Modal (Resource & Admission Info)
+    function openInfoModal({ badge, title, body, link, linkText }) {
+      $("infoModalBadge").textContent = badge || "Details";
+      $("infoModalTitle").textContent = title || "";
+      $("infoModalBody").textContent = body || "No additional description provided.";
+      const linkBtn = $("infoModalLink");
+      if (link) {
+        linkBtn.href = link;
+        linkBtn.textContent = linkText || "Open Link ↗";
+        linkBtn.classList.remove("hidden");
+      } else {
+        linkBtn.classList.add("hidden");
+      }
+      $("infoModal").classList.remove("hidden");
+    }
+    const closeInfoModal = () => $("infoModal").classList.add("hidden");
+    $("closeInfoModalBtn").addEventListener("click", closeInfoModal);
+    $("cancelInfoModalBtn").addEventListener("click", closeInfoModal);
+
     document.querySelectorAll(".nav-btn").forEach((btn) => btn.addEventListener("click", () => switchTab(btn.dataset.tab)));
     $("heroExamBtn").addEventListener("click", () => switchTab("examTab"));
+    $("viewFullRoutineBtn").addEventListener("click", () => switchTab("routineTab"));
 
     function switchTab(tabId) {
       document.querySelectorAll(".portal-tab").forEach((t) => t.classList.toggle("hidden", t.id !== tabId));
       document.querySelectorAll(".nav-btn").forEach((b) => b.classList.toggle("active", b.dataset.tab === tabId));
       if (tabId === "homeTab") loadHome();
       if (tabId === "examTab") loadExams();
+      if (tabId === "routineTab") loadFullRoutine();
       if (tabId === "resourceTab") loadResources();
       if (tabId === "admissionTab") loadAdmissionInfo();
       if (tabId === "helpTab") loadMyTickets();
@@ -471,7 +526,7 @@
       updateHeader(); showMainScreen("entry");
     });
 
-    // FINAL EXAM COUNTDOWN
+    // COUNTDOWN
     async function loadCountdown() {
       try {
         const snap = await getDoc(doc(db, "settings", "countdown"));
@@ -487,17 +542,12 @@
         clearInterval(countdownInterval);
         const tick = () => {
           const diff = Math.max(0, targetMs - Date.now());
-          const d = Math.floor(diff / (1000 * 60 * 60 * 24));
-          const h = Math.floor((diff / (1000 * 60 * 60)) % 24);
-          const m = Math.floor((diff / (1000 * 60)) % 60);
-          const s = Math.floor((diff / 1000) % 60);
-          $("cdDays").textContent = String(d).padStart(2, "0");
-          $("cdHours").textContent = String(h).padStart(2, "0");
-          $("cdMins").textContent = String(m).padStart(2, "0");
-          $("cdSecs").textContent = String(s).padStart(2, "0");
+          $("cdDays").textContent = String(Math.floor(diff / (1000 * 60 * 60 * 24))).padStart(2, "0");
+          $("cdHours").textContent = String(Math.floor((diff / (1000 * 60 * 60)) % 24)).padStart(2, "0");
+          $("cdMins").textContent = String(Math.floor((diff / (1000 * 60)) % 60)).padStart(2, "0");
+          $("cdSecs").textContent = String(Math.floor((diff / 1000) % 60)).padStart(2, "0");
         };
-        tick();
-        countdownInterval = setInterval(tick, 1000);
+        tick(); countdownInterval = setInterval(tick, 1000);
       } catch (e) { console.error(e); }
     }
 
@@ -642,6 +692,39 @@
     }
     $("refreshExamsBtn").addEventListener("click", loadExams);
 
+    // 3. FULL ROUTINE
+    async function loadFullRoutine() {
+      const list = $("fullRoutineList");
+      list.innerHTML = `<p class="text-slate-400 text-center py-8">Loading full routine...</p>`;
+      const snap = await getDocs(collection(db, "routines"));
+      const items = snap.docs.map((d) => d.data()).sort((a, b) => (a.createdAt?.seconds || 0) - (b.createdAt?.seconds || 0));
+
+      if (!items.length) {
+        list.innerHTML = `<p class="text-center text-slate-400 py-10 bg-white rounded-3xl border border-slate-200 text-sm">Full exam routine will be published soon.</p>`;
+        return;
+      }
+
+      list.innerHTML = items.map((r) => `
+        <div class="bg-white rounded-3xl border border-slate-200 p-4 sm:p-5 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="flex items-start gap-3.5">
+            <div class="bg-gradient-to-br from-slate-900 to-blue-950 text-white rounded-2xl px-3.5 py-2.5 text-center shrink-0 min-w-[92px]">
+              <p class="text-xs font-extrabold">${esc(r.date)}</p>
+              <p class="text-[10px] text-blue-200 font-semibold mt-0.5">${esc(r.time || "")}</p>
+            </div>
+            <div>
+              <div class="flex flex-wrap items-center gap-2 mb-1">
+                <span class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-blue-50 text-blue-700">${esc(r.examNo || "Exam")}</span>
+                <span class="text-xs font-bold text-slate-500">${esc(r.subject || "")}</span>
+              </div>
+              <p class="text-sm sm:text-base font-extrabold text-slate-900">${esc(r.chapters || r.title || "")}</p>
+            </div>
+          </div>
+        </div>
+      `).join("");
+    }
+    $("refreshRoutineBtn").addEventListener("click", loadFullRoutine);
+
+    // EXAM MODAL & ENGINE
     function openExamModal(ch) {
       modalChapter = ch;
       const future = isExamScheduledFuture(ch);
@@ -662,13 +745,11 @@
       if (future) {
         notice.textContent = `This exam is scheduled to go live on ${new Date(ch.publishAt).toLocaleString()}.`;
         notice.classList.remove("hidden");
-        startBtn.disabled = true;
-        startBtn.textContent = "Locked (Upcoming)";
+        startBtn.disabled = true; startBtn.textContent = "Locked (Upcoming)";
         startBtn.className = "flex-[2] py-3 rounded-xl bg-slate-200 text-slate-500 text-sm font-bold cursor-not-allowed";
       } else {
         notice.classList.add("hidden");
-        startBtn.disabled = false;
-        startBtn.textContent = "Start Exam Now →";
+        startBtn.disabled = false; startBtn.textContent = "Start Exam Now →";
         startBtn.className = "flex-[2] py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-bold shadow-sm transition";
       }
       $("examModal").classList.remove("hidden");
@@ -682,7 +763,6 @@
       closeModal(); startExam(modalChapter);
     });
 
-    // START EXAM
     async function startExam(chapter) {
       currentChapter = chapter; userAnswers = {};
       const qSnap = await getDocs(collection(db, "chapters", chapter.id, "questions"));
@@ -844,7 +924,7 @@
     $("retakeBtn").addEventListener("click", () => { if (currentChapter) startExam(currentChapter); });
     $("backToPortalBtn").addEventListener("click", () => { showMainScreen("portal"); switchTab("homeTab"); });
 
-    // 3. RESOURCES
+    // 4. RESOURCES (Clickable Cards → Modal)
     async function loadResources() {
       const snap = await getDocs(collection(db, "resources"));
       allResources = snap.docs.map((d) => d.data());
@@ -852,15 +932,31 @@
     }
     function renderResources(cat) {
       const items = cat === "ALL" ? allResources : allResources.filter((r) => r.category === cat);
-      $("resourceGrid").innerHTML = items.length
-        ? items.map((r) => `
-          <div class="bg-white rounded-3xl border border-slate-200 p-5 shadow-sm flex flex-col justify-between">
-            <div><span class="text-xs font-bold px-2.5 py-1 rounded-full bg-blue-50 text-blue-700">${esc(r.category)}</span>
-            <h3 class="font-extrabold text-slate-900 mt-3 mb-1">${esc(r.title)}</h3>
-            <p class="text-xs text-slate-500 mb-4">${esc(r.description || "")}</p></div>
-            <a href="${esc(r.link)}" target="_blank" class="inline-block text-center w-full bg-slate-900 hover:bg-blue-600 text-white text-xs font-bold py-2.5 rounded-xl transition">Open / Download ↗</a>
-          </div>`).join("")
-        : `<p class="col-span-2 text-center text-slate-400 py-10 bg-white rounded-3xl border border-slate-200">No resources in this category yet.</p>`;
+      const grid = $("resourceGrid");
+      grid.innerHTML = "";
+      if (!items.length) {
+        grid.innerHTML = `<p class="col-span-2 text-center text-slate-400 py-10 bg-white rounded-3xl border border-slate-200 text-sm">No resources in this category yet.</p>`;
+        return;
+      }
+      items.forEach((r) => {
+        const card = document.createElement("div");
+        card.className = "group bg-white rounded-3xl border border-slate-200 p-5 shadow-sm hover:border-blue-500 hover:shadow-md transition cursor-pointer flex flex-col justify-between";
+        card.innerHTML = `
+          <div>
+            <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-blue-50 text-blue-700">${esc(r.category)}</span>
+            <h3 class="font-extrabold text-slate-900 group-hover:text-blue-600 transition mt-3 mb-1 text-base sm:text-lg">${esc(r.title)}</h3>
+            <p class="text-xs text-slate-500 line-clamp-2 mb-4">${esc(r.description || "Click to view details and open resource.")}</p>
+          </div>
+          <div class="pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-bold text-blue-600">
+            <span>View Details</span><span>→</span>
+          </div>`;
+        card.addEventListener("click", () => openInfoModal({
+          badge: r.category, title: r.title,
+          body: r.description || "Click the button below to open or download this study resource.",
+          link: r.link, linkText: "Open / Download Resource ↗"
+        }));
+        grid.appendChild(card);
+      });
     }
     document.querySelectorAll(".res-filter").forEach((btn) => {
       btn.addEventListener("click", () => {
@@ -870,22 +966,37 @@
       });
     });
 
-    // 4. ADMISSION INFO
+    // 5. ADMISSION INFO (Clickable Cards → Modal)
     async function loadAdmissionInfo() {
       const snap = await getDocs(collection(db, "admissionInfo"));
       const items = snap.docs.map((d) => d.data());
-      $("admissionList").innerHTML = items.length
-        ? items.map((a) => `
-          <div class="bg-white rounded-3xl border border-slate-200 p-5 sm:p-6 shadow-sm">
+      const grid = $("admissionList");
+      grid.innerHTML = "";
+      if (!items.length) {
+        grid.innerHTML = `<p class="col-span-2 text-center text-slate-400 py-10 bg-white rounded-3xl border border-slate-200 text-sm">No admission info posted yet.</p>`;
+        return;
+      }
+      items.forEach((a) => {
+        const card = document.createElement("div");
+        card.className = "group bg-white rounded-3xl border border-slate-200 p-5 shadow-sm hover:border-blue-500 hover:shadow-md transition cursor-pointer flex flex-col justify-between";
+        card.innerHTML = `
+          <div>
             <span class="text-xs font-bold px-3 py-1 rounded-full bg-emerald-50 text-emerald-700">${esc(a.university || "MIST")}</span>
-            <h3 class="text-base sm:text-lg font-extrabold text-slate-900 mt-3 mb-2">${esc(a.title)}</h3>
-            <p class="text-xs sm:text-sm text-slate-600 whitespace-pre-line mb-3">${esc(a.details)}</p>
-            ${a.link ? `<a href="${esc(a.link)}" target="_blank" class="text-sm font-bold text-blue-600 hover:underline">View Official Notice ↗</a>` : ""}
-          </div>`).join("")
-        : `<p class="text-center text-slate-400 py-10 bg-white rounded-3xl border border-slate-200">No admission info posted yet.</p>`;
+            <h3 class="text-base sm:text-lg font-extrabold text-slate-900 group-hover:text-blue-600 transition mt-3 mb-1.5">${esc(a.title)}</h3>
+            <p class="text-xs text-slate-500 line-clamp-2 mb-4">${esc(a.details || "")}</p>
+          </div>
+          <div class="pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-bold text-blue-600">
+            <span>Read Full Notice</span><span>→</span>
+          </div>`;
+        card.addEventListener("click", () => openInfoModal({
+          badge: a.university || "MIST", title: a.title, body: a.details,
+          link: a.link, linkText: "View Official Notice ↗"
+        }));
+        grid.appendChild(card);
+      });
     }
 
-    // 5. HELP
+    // 6. HELP
     $("helpForm").addEventListener("submit", async (e) => {
       e.preventDefault();
       await addDoc(collection(db, "helpTickets"), {
