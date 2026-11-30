@@ -11,88 +11,77 @@
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
   <style>
     body { font-family: 'Inter', 'Hind Siliguri', sans-serif; }
+    .adm-nav.active { background-color: #2563eb; color: #fff; }
   </style>
 </head>
 <body class="bg-slate-50 text-slate-900 min-h-screen">
 
-  <!-- Login Screen -->
+  <!-- Login -->
   <div id="loginView" class="min-h-screen flex items-center justify-center p-4">
     <div class="bg-white border border-slate-200 rounded-2xl shadow-sm p-8 w-full max-w-sm">
       <div class="w-10 h-10 rounded-lg bg-blue-600 text-white font-bold flex items-center justify-center text-xl mb-4">A</div>
       <h1 class="text-xl font-bold text-slate-900">Atomize Admin Panel</h1>
       <p class="text-sm text-slate-500 mb-6">Teacher login required</p>
       <form id="loginForm" class="space-y-4">
-        <input id="adminPassInput" type="password" required placeholder="Enter Admin Password"
+        <input id="adminPassInput" type="password" required placeholder="Admin Password"
           class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-600" />
-        <button type="submit" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2.5 rounded-lg">
-          Login
-        </button>
+        <button type="submit" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2.5 rounded-lg">Login</button>
       </form>
     </div>
   </div>
 
-  <!-- Main Dashboard -->
+  <!-- Dashboard -->
   <div id="dashboardView" class="hidden">
     <header class="bg-white border-b border-slate-200 sticky top-0 z-30">
-      <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
-        <div class="flex items-center gap-3">
+      <div class="max-w-6xl mx-auto px-4 h-14 flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
           <div class="w-8 h-8 rounded-lg bg-blue-600 text-white font-bold flex items-center justify-center">A</div>
           <span class="font-bold text-slate-900">Atomize Admin</span>
         </div>
-        <div class="flex items-center gap-2">
-          <button id="tabChapters" class="px-3.5 py-1.5 rounded-lg text-sm font-semibold bg-blue-600 text-white">Chapters & Questions</button>
-          <button id="tabResults" class="px-3.5 py-1.5 rounded-lg text-sm font-semibold text-slate-600 hover:bg-slate-100">Student Results</button>
-          <a href="index.html" target="_blank" class="ml-2 text-xs font-medium px-3 py-1.5 rounded-lg border border-slate-300 hover:bg-slate-100">Student Site ↗</a>
+        <a href="index.html" target="_blank" class="text-xs font-semibold px-3 py-1.5 rounded-lg border border-slate-300 hover:bg-slate-100">Student Portal ↗</a>
+      </div>
+      <div class="border-t border-slate-100 overflow-x-auto">
+        <div class="max-w-6xl mx-auto px-4 py-2 flex items-center gap-1.5 min-w-max">
+          <button data-sec="secExams" class="adm-nav active px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:bg-slate-100">Exams & Qs</button>
+          <button data-sec="secRoutine" class="adm-nav px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:bg-slate-100">Routine</button>
+          <button data-sec="secResources" class="adm-nav px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:bg-slate-100">Resources</button>
+          <button data-sec="secMentors" class="adm-nav px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:bg-slate-100">Mentors & Bookings</button>
+          <button data-sec="secAdmission" class="adm-nav px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:bg-slate-100">Admission Info</button>
+          <button data-sec="secHelp" class="adm-nav px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:bg-slate-100">Help Inbox</button>
+          <button data-sec="secResults" class="adm-nav px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:bg-slate-100">Results</button>
         </div>
       </div>
     </header>
 
     <main class="max-w-6xl mx-auto px-4 py-6">
 
-      <!-- TAB 1: Chapters & Questions -->
-      <section id="chaptersSection" class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-
-        <!-- Left: Chapter List + Create Chapter -->
+      <!-- 1. EXAMS & QUESTIONS -->
+      <section id="secExams" class="adm-sec grid grid-cols-1 lg:grid-cols-12 gap-6">
         <div class="lg:col-span-4 space-y-5">
           <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
-            <h2 class="font-bold text-slate-900 mb-3">Create New Chapter</h2>
-            <form id="createChapterForm" class="space-y-3">
-              <input id="chTitle" type="text" required placeholder="Chapter Title (e.g. Vector)"
-                class="w-full px-3 py-2 text-sm rounded-lg border border-slate-300" />
-              <input id="chSubject" type="text" required placeholder="Subject (e.g. Physics 1st)"
-                class="w-full px-3 py-2 text-sm rounded-lg border border-slate-300" />
-              <div class="grid grid-cols-2 gap-2">
-                <div>
-                  <label class="text-xs text-slate-500">Time (min)</label>
-                  <input id="chDuration" type="number" value="20" min="1" required
-                    class="w-full px-3 py-2 text-sm rounded-lg border border-slate-300" />
-                </div>
-                <div>
-                  <label class="text-xs text-slate-500">Exam Qs</label>
-                  <input id="chExamCount" type="number" value="20" min="1" required
-                    class="w-full px-3 py-2 text-sm rounded-lg border border-slate-300" />
-                </div>
+            <h2 class="font-bold text-slate-900 mb-3">Create New Exam</h2>
+            <form id="createChapterForm" class="space-y-2.5">
+              <input id="chExamNo" type="text" placeholder="Exam No (e.g. Exam 01)" class="w-full px-3 py-2 text-sm rounded-lg border border-slate-300" />
+              <input id="chTitle" type="text" required placeholder="Exam Title (e.g. Circle)" class="w-full px-3 py-2 text-sm rounded-lg border border-slate-300" />
+              <input id="chSubject" type="text" required placeholder="Subject (e.g. Math 1st Paper)" class="w-full px-3 py-2 text-sm rounded-lg border border-slate-300" />
+              <input id="chCovered" type="text" placeholder="Chapters Covered (e.g. Ch 4: Circle)" class="w-full px-3 py-2 text-sm rounded-lg border border-slate-300" />
+              <div class="grid grid-cols-3 gap-2">
+                <div><label class="text-[11px] text-slate-500">Min</label><input id="chDuration" type="number" value="20" class="w-full px-2.5 py-1.5 text-sm rounded-lg border border-slate-300" /></div>
+                <div><label class="text-[11px] text-slate-500">Qs</label><input id="chExamCount" type="number" value="20" class="w-full px-2.5 py-1.5 text-sm rounded-lg border border-slate-300" /></div>
+                <div><label class="text-[11px] text-slate-500">Neg Mark</label><input id="chNeg" type="number" step="0.05" value="0.25" class="w-full px-2.5 py-1.5 text-sm rounded-lg border border-slate-300" /></div>
               </div>
-              <button type="submit" class="w-full bg-slate-900 hover:bg-blue-600 text-white text-sm font-semibold py-2 rounded-lg transition">
-                + Add Chapter
-              </button>
+              <button type="submit" class="w-full bg-slate-900 hover:bg-blue-600 text-white text-sm font-semibold py-2 rounded-lg">+ Add Exam</button>
             </form>
           </div>
-
           <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
-            <h2 class="font-bold text-slate-900 mb-3">All Chapters</h2>
+            <h2 class="font-bold text-slate-900 mb-3">All Exams</h2>
             <div id="adminChapterList" class="space-y-2 text-sm text-slate-500">Loading...</div>
           </div>
         </div>
 
-        <!-- Right: Selected Chapter Questions -->
         <div class="lg:col-span-8">
-          <div id="noChapterSelected" class="bg-white rounded-2xl border border-slate-200 p-12 text-center text-slate-500">
-            Select a chapter from the left to manage questions.
-          </div>
-
+          <div id="noChapterSelected" class="bg-white rounded-2xl border border-slate-200 p-12 text-center text-slate-500">Select an exam from the left to manage questions.</div>
           <div id="chapterManager" class="hidden space-y-5">
-            <!-- Chapter Header -->
             <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm flex flex-wrap items-center justify-between gap-3">
               <div>
                 <h2 id="selectedChTitle" class="text-xl font-bold text-slate-900"></h2>
@@ -100,133 +89,167 @@
               </div>
               <div class="flex items-center gap-2">
                 <button id="toggleActiveBtn" class="text-xs font-semibold px-3 py-1.5 rounded-lg border"></button>
-                <button id="deleteChapterBtn" class="text-xs font-semibold px-3 py-1.5 rounded-lg bg-rose-50 text-rose-600 hover:bg-rose-100">Delete Chapter</button>
+                <button id="deleteChapterBtn" class="text-xs font-semibold px-3 py-1.5 rounded-lg bg-rose-50 text-rose-600">Delete</button>
               </div>
             </div>
 
-            <!-- Bulk JSON Import -->
+            <!-- Bulk JSON -->
             <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
-              <div class="flex items-center justify-between mb-2">
-                <h3 class="font-bold text-slate-900">Bulk Import Questions (JSON)</h3>
-                <button id="copySampleJsonBtn" class="text-xs text-blue-600 hover:underline font-medium">Copy Sample JSON</button>
-              </div>
-              <p class="text-xs text-slate-500 mb-3">Paste JSON array (supports LaTeX like <code>$F = ma$</code>) or upload a <code>.json</code> file.</p>
+              <h3 class="font-bold text-slate-900 mb-2">Bulk Import Questions (JSON)</h3>
               <textarea id="bulkJsonInput" rows="4" placeholder='[{"text":"...","options":["A","B","C","D"],"correctIndex":0,"explanation":"..."}]'
                 class="w-full p-3 text-xs font-mono rounded-lg border border-slate-300 mb-3"></textarea>
-              <div class="flex flex-wrap items-center justify-between gap-3">
-                <input id="jsonFileInput" type="file" accept=".json" class="text-xs text-slate-600" />
-                <button id="importJsonBtn" class="bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold px-4 py-2 rounded-lg">
-                  Import Questions
-                </button>
+              <div class="flex items-center justify-between">
+                <input id="jsonFileInput" type="file" accept=".json" class="text-xs" />
+                <button id="importJsonBtn" class="bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold px-4 py-2 rounded-lg">Import JSON</button>
               </div>
             </div>
 
-            <!-- Single Question Add/Edit Form -->
+            <!-- Single Question -->
             <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
               <h3 id="qFormHeading" class="font-bold text-slate-900 mb-3">Add Single Question</h3>
               <form id="questionForm" class="space-y-3">
                 <input type="hidden" id="editQId" />
-                <div>
-                  <label class="text-xs font-medium text-slate-600">Question Text (Use $...$ for math equations)</label>
-                  <textarea id="qText" rows="2" required placeholder="e.g. What is the value of $\int_0^1 x^2 dx$?"
-                    class="w-full px-3 py-2 text-sm rounded-lg border border-slate-300 mt-1"></textarea>
+                <textarea id="qText" rows="2" required placeholder="Question text (use $...$ for math)" class="w-full px-3 py-2 text-sm rounded-lg border border-slate-300"></textarea>
+                <div class="flex flex-wrap items-center gap-3 bg-slate-50 p-3 rounded-xl border border-slate-200">
+                  <input id="qImageFile" type="file" accept="image/*" class="text-xs" />
+                  <input id="qImageUrl" type="text" placeholder="Or Image URL" class="flex-1 px-2.5 py-1.5 text-xs rounded-lg border border-slate-300" />
+                  <div id="qImagePreviewWrap" class="hidden flex items-center gap-2"><img id="qImagePreview" class="h-16 rounded border bg-white" /><button type="button" id="clearImageBtn" class="text-xs text-rose-600">Remove</button></div>
                 </div>
-
-                <!-- Live Math Preview -->
-                <div id="mathPreviewBox" class="hidden p-3 rounded-lg bg-slate-50 border border-slate-200 text-sm">
-                  <span class="text-xs font-bold text-slate-400 block mb-1">Live Preview:</span>
-                  <div id="mathPreviewContent"></div>
-                </div>
-
-                <!-- Diagram Upload -->
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 items-center bg-slate-50 p-3 rounded-xl border border-slate-200">
-                  <div>
-                    <label class="text-xs font-medium text-slate-600 block mb-1">Upload Diagram / Image (Optional)</label>
-                    <input id="qImageFile" type="file" accept="image/*" class="text-xs w-full" />
-                  </div>
-                  <div>
-                    <label class="text-xs font-medium text-slate-600 block mb-1">Or Image URL</label>
-                    <input id="qImageUrl" type="text" placeholder="https://..." class="w-full px-2.5 py-1.5 text-xs rounded-lg border border-slate-300" />
-                  </div>
-                  <div id="qImagePreviewWrap" class="hidden sm:col-span-2 flex items-center gap-3">
-                    <img id="qImagePreview" class="h-24 rounded border border-slate-300 object-contain bg-white" />
-                    <button type="button" id="clearImageBtn" class="text-xs text-rose-600 hover:underline">Remove Image</button>
-                  </div>
-                </div>
-
-                <!-- Options -->
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
                   <input id="opt0" type="text" required placeholder="Option A" class="px-3 py-2 text-sm rounded-lg border border-slate-300" />
                   <input id="opt1" type="text" required placeholder="Option B" class="px-3 py-2 text-sm rounded-lg border border-slate-300" />
                   <input id="opt2" type="text" required placeholder="Option C" class="px-3 py-2 text-sm rounded-lg border border-slate-300" />
                   <input id="opt3" type="text" required placeholder="Option D" class="px-3 py-2 text-sm rounded-lg border border-slate-300" />
                 </div>
-
-                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                  <div>
-                    <label class="text-xs font-medium text-slate-600">Correct Option</label>
-                    <select id="qCorrect" class="w-full px-3 py-2 text-sm rounded-lg border border-slate-300 mt-1">
-                      <option value="0">Option A</option>
-                      <option value="1">Option B</option>
-                      <option value="2">Option C</option>
-                      <option value="3">Option D</option>
-                    </select>
-                  </div>
-                  <div class="sm:col-span-2">
-                    <label class="text-xs font-medium text-slate-600">Explanation (Optional)</label>
-                    <input id="qExplanation" type="text" placeholder="Short explanation shown after exam"
-                      class="w-full px-3 py-2 text-sm rounded-lg border border-slate-300 mt-1" />
-                  </div>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                  <select id="qCorrect" class="px-3 py-2 text-sm rounded-lg border border-slate-300"><option value="0">Correct: A</option><option value="1">Correct: B</option><option value="2">Correct: C</option><option value="3">Correct: D</option></select>
+                  <input id="qExplanation" type="text" placeholder="Explanation (Optional)" class="sm:col-span-2 px-3 py-2 text-sm rounded-lg border border-slate-300" />
                 </div>
-
-                <div class="flex items-center gap-2 pt-1">
-                  <button type="submit" class="bg-slate-900 hover:bg-blue-600 text-white text-sm font-semibold px-5 py-2 rounded-lg">
-                    Save Question
-                  </button>
-                  <button type="button" id="cancelEditBtn" class="hidden text-sm text-slate-600 px-3 py-2 hover:underline">Cancel Edit</button>
+                <div class="flex gap-2">
+                  <button type="submit" class="bg-slate-900 hover:bg-blue-600 text-white text-sm font-semibold px-4 py-2 rounded-lg">Save Question</button>
+                  <button type="button" id="cancelEditBtn" class="hidden text-sm text-slate-600 px-3">Cancel</button>
                 </div>
               </form>
             </div>
 
-            <!-- Question Bank List -->
             <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
-              <h3 class="font-bold text-slate-900 mb-4">Question Bank (<span id="qBankCount">0</span>)</h3>
+              <h3 class="font-bold text-slate-900 mb-3">Question Bank (<span id="qBankCount">0</span>)</h3>
               <div id="adminQuestionList" class="space-y-3"></div>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- TAB 2: Student Results -->
-      <section id="resultsSection" class="hidden space-y-5">
-        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm flex flex-wrap items-center justify-between gap-3">
-          <div class="flex flex-wrap items-center gap-3">
-            <select id="filterChapter" class="px-3 py-2 text-sm rounded-lg border border-slate-300">
-              <option value="ALL">All Chapters</option>
+      <!-- 2. ROUTINE -->
+      <section id="secRoutine" class="adm-sec hidden grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-4 bg-white rounded-2xl border border-slate-200 p-5 shadow-sm h-fit">
+          <h2 class="font-bold text-slate-900 mb-3">Add Routine Item</h2>
+          <form id="routineForm" class="space-y-3">
+            <select id="rtType" class="w-full px-3 py-2 text-sm rounded-lg border border-slate-300"><option value="Exam">Exam</option><option value="Class">Class</option><option value="Live Session">Live Session</option></select>
+            <input id="rtTitle" type="text" required placeholder="Title (e.g. Physics Exam 02)" class="w-full px-3 py-2 text-sm rounded-lg border border-slate-300" />
+            <input id="rtDate" type="text" required placeholder="Date (e.g. 05 Dec 2026)" class="w-full px-3 py-2 text-sm rounded-lg border border-slate-300" />
+            <input id="rtTime" type="text" required placeholder="Time (e.g. 8:00 PM)" class="w-full px-3 py-2 text-sm rounded-lg border border-slate-300" />
+            <button type="submit" class="w-full bg-blue-600 text-white text-sm font-semibold py-2 rounded-lg">+ Add Routine</button>
+          </form>
+        </div>
+        <div class="lg:col-span-8 bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+          <h2 class="font-bold text-slate-900 mb-3">Current Routine</h2>
+          <div id="adminRoutineList" class="space-y-2.5"></div>
+        </div>
+      </section>
+
+      <!-- 3. RESOURCES -->
+      <section id="secResources" class="adm-sec hidden grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-4 bg-white rounded-2xl border border-slate-200 p-5 shadow-sm h-fit">
+          <h2 class="font-bold text-slate-900 mb-3">Add Study Resource</h2>
+          <form id="resourceForm" class="space-y-3">
+            <select id="resCat" class="w-full px-3 py-2 text-sm rounded-lg border border-slate-300">
+              <option value="Suggestion">Suggestion</option>
+              <option value="Previous Year">Previous Year Qs</option>
+              <option value="Important Topic">Important Topic</option>
+              <option value="MIST Demo Khata">MIST Demo Khata</option>
             </select>
-            <input id="searchStudent" type="text" placeholder="Search Name or Phone/Roll..."
-              class="px-3 py-2 text-sm rounded-lg border border-slate-300 w-60" />
+            <input id="resTitle" type="text" required placeholder="Title (e.g. MIST 2024 Physics Qs)" class="w-full px-3 py-2 text-sm rounded-lg border border-slate-300" />
+            <input id="resDesc" type="text" placeholder="Short description (Optional)" class="w-full px-3 py-2 text-sm rounded-lg border border-slate-300" />
+            <input id="resLink" type="url" required placeholder="Google Drive / PDF Link (https://...)" class="w-full px-3 py-2 text-sm rounded-lg border border-slate-300" />
+            <button type="submit" class="w-full bg-blue-600 text-white text-sm font-semibold py-2 rounded-lg">+ Add Resource</button>
+          </form>
+        </div>
+        <div class="lg:col-span-8 bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+          <h2 class="font-bold text-slate-900 mb-3">All Resources</h2>
+          <div id="adminResourceList" class="space-y-2.5"></div>
+        </div>
+      </section>
+
+      <!-- 4. MENTORS, FAQs & BOOKINGS -->
+      <section id="secMentors" class="adm-sec hidden space-y-6">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+            <h2 class="font-bold text-slate-900 mb-3">Add Mentor Profile</h2>
+            <form id="mentorForm" class="space-y-2.5 mb-4">
+              <input id="mName" type="text" required placeholder="Mentor Name" class="w-full px-3 py-2 text-sm rounded-lg border border-slate-300" />
+              <input id="mDept" type="text" required placeholder="Dept & Batch (e.g. MIST NSE-10)" class="w-full px-3 py-2 text-sm rounded-lg border border-slate-300" />
+              <input id="mSlots" type="text" placeholder="Available Slots (e.g. Fri-Sat 8-10 PM)" class="w-full px-3 py-2 text-sm rounded-lg border border-slate-300" />
+              <input id="mBio" type="text" placeholder="Short Bio / Specialty" class="w-full px-3 py-2 text-sm rounded-lg border border-slate-300" />
+              <button type="submit" class="w-full bg-slate-900 text-white text-sm font-semibold py-2 rounded-lg">+ Add Mentor</button>
+            </form>
+            <div id="adminMentorList" class="space-y-2"></div>
           </div>
-          <div class="flex items-center gap-2">
-            <button id="refreshResultsBtn" class="text-sm px-3 py-2 rounded-lg border border-slate-300 hover:bg-slate-100">Refresh</button>
-            <button id="exportCsvBtn" class="bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold px-4 py-2 rounded-lg">
-              Export CSV
-            </button>
+
+          <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+            <h2 class="font-bold text-slate-900 mb-3">Add Mentor FAQ</h2>
+            <form id="faqForm" class="space-y-2.5 mb-4">
+              <input id="fQ" type="text" required placeholder="Question" class="w-full px-3 py-2 text-sm rounded-lg border border-slate-300" />
+              <textarea id="fA" rows="2" required placeholder="Answer" class="w-full px-3 py-2 text-sm rounded-lg border border-slate-300"></textarea>
+              <button type="submit" class="w-full bg-slate-900 text-white text-sm font-semibold py-2 rounded-lg">+ Add FAQ</button>
+            </form>
+            <div id="adminFaqList" class="space-y-2"></div>
           </div>
         </div>
 
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+          <h2 class="font-bold text-slate-900 mb-3">1-on-1 Slot Booking Requests</h2>
+          <div id="adminBookingList" class="space-y-2.5"></div>
+        </div>
+      </section>
+
+      <!-- 5. ADMISSION INFO -->
+      <section id="secAdmission" class="adm-sec hidden grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-4 bg-white rounded-2xl border border-slate-200 p-5 shadow-sm h-fit">
+          <h2 class="font-bold text-slate-900 mb-3">Post Admission Info</h2>
+          <form id="admissionForm" class="space-y-3">
+            <input id="admUni" type="text" required value="MIST" placeholder="University (e.g. MIST)" class="w-full px-3 py-2 text-sm rounded-lg border border-slate-300" />
+            <input id="admTitle" type="text" required placeholder="Headline (e.g. MIST Admission Marks Distribution)" class="w-full px-3 py-2 text-sm rounded-lg border border-slate-300" />
+            <textarea id="admDetails" rows="4" required placeholder="Full details..." class="w-full px-3 py-2 text-sm rounded-lg border border-slate-300"></textarea>
+            <input id="admLink" type="url" placeholder="Official Link (Optional)" class="w-full px-3 py-2 text-sm rounded-lg border border-slate-300" />
+            <button type="submit" class="w-full bg-blue-600 text-white text-sm font-semibold py-2 rounded-lg">+ Post Info</button>
+          </form>
+        </div>
+        <div class="lg:col-span-8 bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+          <h2 class="font-bold text-slate-900 mb-3">Published Admission Info</h2>
+          <div id="adminAdmissionList" class="space-y-3"></div>
+        </div>
+      </section>
+
+      <!-- 6. HELP INBOX -->
+      <section id="secHelp" class="adm-sec hidden bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+        <h2 class="font-bold text-slate-900 mb-4">Student Help & Complaint Inbox</h2>
+        <div id="adminHelpList" class="space-y-3"></div>
+      </section>
+
+      <!-- 7. RESULTS -->
+      <section id="secResults" class="adm-sec hidden space-y-4">
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm flex flex-wrap items-center justify-between gap-3">
+          <div class="flex flex-wrap gap-2">
+            <select id="filterChapter" class="px-3 py-2 text-sm rounded-lg border border-slate-300"><option value="ALL">All Exams</option></select>
+            <input id="searchStudent" type="text" placeholder="Search Name / Phone..." class="px-3 py-2 text-sm rounded-lg border border-slate-300 w-56" />
+          </div>
+          <button id="exportCsvBtn" class="bg-emerald-600 text-white text-sm font-semibold px-4 py-2 rounded-lg">Export CSV</button>
+        </div>
         <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-x-auto">
           <table class="w-full text-left text-sm">
             <thead class="bg-slate-50 border-b border-slate-200 text-xs uppercase text-slate-500">
-              <tr>
-                <th class="px-4 py-3">Student</th>
-                <th class="px-4 py-3">Phone / Roll</th>
-                <th class="px-4 py-3">Chapter</th>
-                <th class="px-4 py-3">Score</th>
-                <th class="px-4 py-3">Time</th>
-                <th class="px-4 py-3">Date</th>
-                <th class="px-4 py-3 text-right">Action</th>
-              </tr>
+              <tr><th class="px-4 py-3">Student</th><th class="px-4 py-3">ID</th><th class="px-4 py-3">Exam</th><th class="px-4 py-3">Score</th><th class="px-4 py-3">Time</th><th class="px-4 py-3">Date</th><th class="px-4 py-3 text-right">Action</th></tr>
             </thead>
             <tbody id="resultsTableBody" class="divide-y divide-slate-100"></tbody>
           </table>
@@ -243,89 +266,53 @@
     } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
     const $ = (id) => document.getElementById(id);
-    const escapeHtml = (str = "") =>
-      String(str).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    const esc = (s = "") => String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
 
-    let chapters = [];
-    let selectedChapter = null;
-    let currentQuestions = [];
-    let allResults = [];
-    let currentImageData = "";
+    let selectedChapter = null, currentImageData = "", allResults = [];
 
     function renderMath(el) {
       if (window.renderMathInElement && el) {
-        window.renderMathInElement(el, {
-          delimiters: [
-            { left: "$$", right: "$$", display: true },
-            { left: "$", right: "$", display: false }
-          ],
-          throwOnError: false
-        });
+        window.renderMathInElement(el, { delimiters: [{ left: "$$", right: "$$", display: true }, { left: "$", right: "$", display: false }], throwOnError: false });
       }
     }
 
     // Auth
     if (sessionStorage.getItem("atomize_admin") === "1") showDashboard();
-
     $("loginForm").addEventListener("submit", (e) => {
       e.preventDefault();
-      if ($("adminPassInput").value === ADMIN_PASSWORD) {
-        sessionStorage.setItem("atomize_admin", "1");
-        showDashboard();
-      } else {
-        alert("Wrong password!");
-      }
+      if ($("adminPassInput").value === ADMIN_PASSWORD) { sessionStorage.setItem("atomize_admin", "1"); showDashboard(); }
+      else alert("Wrong password!");
+    });
+    function showDashboard() { $("loginView").classList.add("hidden"); $("dashboardView").classList.remove("hidden"); loadChapters(); }
+
+    // Nav Tabs
+    document.querySelectorAll(".adm-nav").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".adm-sec").forEach((s) => s.classList.toggle("hidden", s.id !== btn.dataset.sec));
+        document.querySelectorAll(".adm-nav").forEach((b) => b.classList.toggle("active", b === btn));
+        if (btn.dataset.sec === "secExams") loadChapters();
+        if (btn.dataset.sec === "secRoutine") loadRoutines();
+        if (btn.dataset.sec === "secResources") loadResources();
+        if (btn.dataset.sec === "secMentors") loadMentorsAdmin();
+        if (btn.dataset.sec === "secAdmission") loadAdmissionAdmin();
+        if (btn.dataset.sec === "secHelp") loadHelpAdmin();
+        if (btn.dataset.sec === "secResults") loadResults();
+      });
     });
 
-    function showDashboard() {
-      $("loginView").classList.add("hidden");
-      $("dashboardView").classList.remove("hidden");
-      loadChapters();
-    }
-
-    // Tabs
-    $("tabChapters").addEventListener("click", () => {
-      $("chaptersSection").classList.remove("hidden");
-      $("resultsSection").classList.add("hidden");
-      $("tabChapters").className = "px-3.5 py-1.5 rounded-lg text-sm font-semibold bg-blue-600 text-white";
-      $("tabResults").className = "px-3.5 py-1.5 rounded-lg text-sm font-semibold text-slate-600 hover:bg-slate-100";
-    });
-
-    $("tabResults").addEventListener("click", () => {
-      $("chaptersSection").classList.add("hidden");
-      $("resultsSection").classList.remove("hidden");
-      $("tabResults").className = "px-3.5 py-1.5 rounded-lg text-sm font-semibold bg-blue-600 text-white";
-      $("tabChapters").className = "px-3.5 py-1.5 rounded-lg text-sm font-semibold text-slate-600 hover:bg-slate-100";
-      loadResults();
-    });
-
-    // Chapters CRUD
+    // 1. EXAMS & QUESTIONS
     async function loadChapters() {
       const snap = await getDocs(collection(db, "chapters"));
-      chapters = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
-      chapters.sort((a, b) => (b.createdAt?.seconds || 0) - (a.createdAt?.seconds || 0));
-
+      const chapters = snap.docs.map((d) => ({ id: d.id, ...d.data() })).sort((a, b) => (b.createdAt?.seconds || 0) - (a.createdAt?.seconds || 0));
       const list = $("adminChapterList");
-      list.innerHTML = "";
-      if (chapters.length === 0) {
-        list.innerHTML = `<p class="text-slate-400">No chapters yet.</p>`;
-      }
-
+      list.innerHTML = chapters.length ? "" : `<p class="text-slate-400">No exams yet.</p>`;
       chapters.forEach((ch) => {
-        const isSel = selectedChapter?.id === ch.id;
         const btn = document.createElement("button");
-        btn.className = `w-full text-left p-3 rounded-xl border transition ${
-          isSel ? "border-blue-600 bg-blue-50" : "border-slate-200 hover:bg-slate-50"
-        }`;
+        btn.className = `w-full text-left p-3 rounded-xl border transition ${selectedChapter?.id === ch.id ? "border-blue-600 bg-blue-50" : "border-slate-200 hover:bg-slate-50"}`;
         btn.innerHTML = `
-          <div class="flex items-center justify-between">
-            <span class="font-semibold text-slate-900">${escapeHtml(ch.title)}</span>
-            <span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${ch.active ? "bg-emerald-100 text-emerald-700" : "bg-slate-200 text-slate-600"}">
-              ${ch.active ? "LIVE" : "OFF"}
-            </span>
-          </div>
-          <p class="text-xs text-slate-500 mt-0.5">${escapeHtml(ch.subject)} • ${ch.examCount} Qs • ${ch.duration}m</p>
-        `;
+          <div class="flex items-center justify-between"><span class="font-semibold text-slate-900">${esc(ch.examNo ? ch.examNo + ": " : "")}${esc(ch.title)}</span>
+          <span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${ch.active ? "bg-emerald-100 text-emerald-700" : "bg-slate-200 text-slate-600"}">${ch.active ? "LIVE" : "OFF"}</span></div>
+          <p class="text-xs text-slate-500 mt-0.5">${esc(ch.subject)} • ${ch.examCount} Qs • ${ch.duration}m • Neg: ${ch.negMark || 0}</p>`;
         btn.addEventListener("click", () => selectChapter(ch));
         list.appendChild(btn);
       });
@@ -334,340 +321,265 @@
     $("createChapterForm").addEventListener("submit", async (e) => {
       e.preventDefault();
       await addDoc(collection(db, "chapters"), {
-        title: $("chTitle").value.trim(),
-        subject: $("chSubject").value.trim(),
-        duration: Number($("chDuration").value) || 20,
-        examCount: Number($("chExamCount").value) || 20,
-        active: true,
-        createdAt: serverTimestamp()
+        examNo: $("chExamNo").value.trim(), title: $("chTitle").value.trim(),
+        subject: $("chSubject").value.trim(), chaptersCovered: $("chCovered").value.trim(),
+        duration: Number($("chDuration").value) || 20, examCount: Number($("chExamCount").value) || 20,
+        negMark: Number($("chNeg").value) || 0, active: true, createdAt: serverTimestamp()
       });
-      e.target.reset();
-      $("chDuration").value = 20;
-      $("chExamCount").value = 20;
+      e.target.reset(); $("chDuration").value = 20; $("chExamCount").value = 20; $("chNeg").value = 0.25;
       loadChapters();
     });
 
-    async function selectChapter(ch) {
+    function selectChapter(ch) {
       selectedChapter = ch;
-      $("noChapterSelected").classList.add("hidden");
-      $("chapterManager").classList.remove("hidden");
-      $("selectedChTitle").textContent = ch.title;
-      $("selectedChMeta").textContent = `${ch.subject} • ${ch.examCount} Qs per exam • ${ch.duration} mins`;
-
-      const toggleBtn = $("toggleActiveBtn");
-      toggleBtn.textContent = ch.active ? "Status: LIVE (Click to Hide)" : "Status: HIDDEN (Click to Live)";
-      toggleBtn.className = ch.active
-        ? "text-xs font-semibold px-3 py-1.5 rounded-lg border border-emerald-300 bg-emerald-50 text-emerald-700"
-        : "text-xs font-semibold px-3 py-1.5 rounded-lg border border-slate-300 bg-slate-100 text-slate-700";
-
-      loadChapters();
-      loadQuestions(ch.id);
+      $("noChapterSelected").classList.add("hidden"); $("chapterManager").classList.remove("hidden");
+      $("selectedChTitle").textContent = (ch.examNo ? ch.examNo + " — " : "") + ch.title;
+      $("selectedChMeta").textContent = `${ch.subject} • ${ch.examCount} Qs • ${ch.duration}m • Neg: -${ch.negMark || 0}`;
+      const tb = $("toggleActiveBtn");
+      tb.textContent = ch.active ? "LIVE (Click to Hide)" : "HIDDEN (Click to Live)";
+      tb.className = ch.active ? "text-xs font-semibold px-3 py-1.5 rounded-lg border border-emerald-300 bg-emerald-50 text-emerald-700" : "text-xs font-semibold px-3 py-1.5 rounded-lg border border-slate-300 bg-slate-100";
+      loadChapters(); loadQuestions(ch.id);
     }
 
     $("toggleActiveBtn").addEventListener("click", async () => {
       if (!selectedChapter) return;
-      const newStatus = !selectedChapter.active;
-      await updateDoc(doc(db, "chapters", selectedChapter.id), { active: newStatus });
-      selectedChapter.active = newStatus;
+      selectedChapter.active = !selectedChapter.active;
+      await updateDoc(doc(db, "chapters", selectedChapter.id), { active: selectedChapter.active });
       selectChapter(selectedChapter);
     });
 
     $("deleteChapterBtn").addEventListener("click", async () => {
-      if (!selectedChapter || !confirm(`Delete "${selectedChapter.title}" and all its questions?`)) return;
+      if (!selectedChapter || !confirm("Delete exam & all its questions?")) return;
       const qSnap = await getDocs(collection(db, "chapters", selectedChapter.id, "questions"));
       const batch = writeBatch(db);
       qSnap.docs.forEach((d) => batch.delete(d.ref));
       batch.delete(doc(db, "chapters", selectedChapter.id));
       await batch.commit();
-      selectedChapter = null;
-      $("chapterManager").classList.add("hidden");
-      $("noChapterSelected").classList.remove("hidden");
+      selectedChapter = null; $("chapterManager").classList.add("hidden"); $("noChapterSelected").classList.remove("hidden");
       loadChapters();
     });
 
-    // Live Math Preview
-    $("qText").addEventListener("input", (e) => {
-      const val = e.target.value.trim();
-      if (!val) {
-        $("mathPreviewBox").classList.add("hidden");
-        return;
-      }
-      $("mathPreviewBox").classList.remove("hidden");
-      $("mathPreviewContent").innerHTML = escapeHtml(val);
-      renderMath($("mathPreviewContent"));
-    });
-
-    // Image Upload with Auto-Compression (keeps Firestore free & fast)
+    // Image compression
     $("qImageFile").addEventListener("change", (e) => {
-      const file = e.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = (ev) => {
+      const f = e.target.files[0]; if (!f) return;
+      const r = new FileReader();
+      r.onload = (ev) => {
         const img = new Image();
         img.onload = () => {
-          const canvas = document.createElement("canvas");
-          const maxW = 800;
-          const scale = img.width > maxW ? maxW / img.width : 1;
-          canvas.width = img.width * scale;
-          canvas.height = img.height * scale;
-          canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
-          currentImageData = canvas.toDataURL("image/jpeg", 0.75);
-          showImagePreview(currentImageData);
-        };
-        img.src = ev.target.result;
-      };
-      reader.readAsDataURL(file);
+          const c = document.createElement("canvas"), scale = img.width > 800 ? 800 / img.width : 1;
+          c.width = img.width * scale; c.height = img.height * scale;
+          c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+          currentImageData = c.toDataURL("image/jpeg", 0.75);
+          $("qImagePreview").src = currentImageData; $("qImagePreviewWrap").classList.remove("hidden");
+        }; img.src = ev.target.result;
+      }; r.readAsDataURL(f);
     });
-
     $("qImageUrl").addEventListener("input", (e) => {
       currentImageData = e.target.value.trim();
-      if (currentImageData) showImagePreview(currentImageData);
+      if (currentImageData) { $("qImagePreview").src = currentImageData; $("qImagePreviewWrap").classList.remove("hidden"); }
       else $("qImagePreviewWrap").classList.add("hidden");
     });
+    $("clearImageBtn").addEventListener("click", () => { currentImageData = ""; $("qImageFile").value = ""; $("qImageUrl").value = ""; $("qImagePreviewWrap").classList.add("hidden"); });
 
-    $("clearImageBtn").addEventListener("click", () => {
-      currentImageData = "";
-      $("qImageFile").value = "";
-      $("qImageUrl").value = "";
-      $("qImagePreviewWrap").classList.add("hidden");
-    });
-
-    function showImagePreview(src) {
-      $("qImagePreview").src = src;
-      $("qImagePreviewWrap").classList.remove("hidden");
-    }
-
-    // Load Questions
-    async function loadQuestions(chapterId) {
-      const snap = await getDocs(collection(db, "chapters", chapterId, "questions"));
-      currentQuestions = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
-      $("qBankCount").textContent = currentQuestions.length;
-
-      const list = $("adminQuestionList");
-      list.innerHTML = "";
+    async function loadQuestions(cid) {
+      const snap = await getDocs(collection(db, "chapters", cid, "questions"));
+      const qs = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+      $("qBankCount").textContent = qs.length;
+      const list = $("adminQuestionList"); list.innerHTML = "";
       const labels = ["A", "B", "C", "D"];
-
-      currentQuestions.forEach((q, idx) => {
+      qs.forEach((q, idx) => {
         const div = document.createElement("div");
         div.className = "p-4 rounded-xl border border-slate-200 bg-slate-50/50";
         div.innerHTML = `
-          <div class="flex items-start justify-between gap-2 mb-2">
-            <div class="text-sm font-medium text-slate-900"><strong>#${idx + 1}.</strong> ${escapeHtml(q.text)}</div>
-            <div class="flex items-center gap-2 shrink-0">
-              <button class="edit-q text-xs text-blue-600 hover:underline font-medium">Edit</button>
-              <button class="del-q text-xs text-rose-600 hover:underline font-medium">Delete</button>
-            </div>
-          </div>
-          ${q.image ? `<img src="${q.image}" class="h-24 rounded border border-slate-200 my-2 object-contain bg-white" />` : ""}
-          <div class="grid grid-cols-2 gap-1.5 text-xs mt-2">
-            ${(q.options || []).map((o, i) => `
-              <div class="px-2 py-1 rounded ${i === Number(q.correctIndex) ? "bg-emerald-100 text-emerald-800 font-semibold" : "bg-white border border-slate-200 text-slate-600"}">
-                ${labels[i]}. ${escapeHtml(o)}
-              </div>
-            `).join("")}
-          </div>
-        `;
-        div.querySelector(".edit-q").addEventListener("click", () => startEditQuestion(q));
-        div.querySelector(".del-q").addEventListener("click", async () => {
-          if (!confirm("Delete this question?")) return;
-          await deleteDoc(doc(db, "chapters", chapterId, "questions", q.id));
-          loadQuestions(chapterId);
+          <div class="flex justify-between gap-2 mb-2"><div class="text-sm font-medium"><strong>#${idx + 1}.</strong> ${esc(q.text)}</div>
+          <div class="flex gap-2 shrink-0"><button class="edit-q text-xs text-blue-600">Edit</button><button class="del-q text-xs text-rose-600">Delete</button></div></div>
+          ${q.image ? `<img src="${q.image}" class="h-20 rounded border my-2 bg-white" />` : ""}
+          <div class="grid grid-cols-2 gap-1.5 text-xs">${(q.options || []).map((o, i) => `<div class="px-2 py-1 rounded ${i === Number(q.correctIndex) ? "bg-emerald-100 text-emerald-800 font-semibold" : "bg-white border"}">${labels[i]}. ${esc(o)}</div>`).join("")}</div>`;
+        div.querySelector(".edit-q").addEventListener("click", () => {
+          $("editQId").value = q.id; $("qFormHeading").textContent = "Edit Question"; $("qText").value = q.text || "";
+          ["opt0","opt1","opt2","opt3"].forEach((id, i) => ($(id).value = q.options?.[i] || ""));
+          $("qCorrect").value = q.correctIndex ?? 0; $("qExplanation").value = q.explanation || "";
+          currentImageData = q.image || "";
+          if (currentImageData) { $("qImagePreview").src = currentImageData; $("qImagePreviewWrap").classList.remove("hidden"); } else $("qImagePreviewWrap").classList.add("hidden");
+          $("cancelEditBtn").classList.remove("hidden"); $("qText").scrollIntoView({ behavior: "smooth" });
         });
+        div.querySelector(".del-q").addEventListener("click", async () => { if (confirm("Delete?")) { await deleteDoc(doc(db, "chapters", cid, "questions", q.id)); loadQuestions(cid); } });
         list.appendChild(div);
       });
       renderMath(list);
     }
 
-    // Save Single Question
     $("questionForm").addEventListener("submit", async (e) => {
-      e.preventDefault();
-      if (!selectedChapter) return;
-
+      e.preventDefault(); if (!selectedChapter) return;
       const payload = {
-        text: $("qText").value.trim(),
-        options: [$("opt0").value.trim(), $("opt1").value.trim(), $("opt2").value.trim(), $("opt3").value.trim()],
-        correctIndex: Number($("qCorrect").value),
-        explanation: $("qExplanation").value.trim(),
-        image: currentImageData || ""
+        text: $("qText").value.trim(), options: [$("opt0").value.trim(), $("opt1").value.trim(), $("opt2").value.trim(), $("opt3").value.trim()],
+        correctIndex: Number($("qCorrect").value), explanation: $("qExplanation").value.trim(), image: currentImageData || ""
       };
-
       const editId = $("editQId").value;
-      if (editId) {
-        await updateDoc(doc(db, "chapters", selectedChapter.id, "questions", editId), payload);
-      } else {
-        payload.createdAt = serverTimestamp();
-        await addDoc(collection(db, "chapters", selectedChapter.id, "questions"), payload);
-      }
-
-      resetQuestionForm();
+      if (editId) await updateDoc(doc(db, "chapters", selectedChapter.id, "questions", editId), payload);
+      else { payload.createdAt = serverTimestamp(); await addDoc(collection(db, "chapters", selectedChapter.id, "questions"), payload); }
+      $("questionForm").reset(); $("editQId").value = ""; $("qFormHeading").textContent = "Add Single Question"; $("cancelEditBtn").classList.add("hidden"); $("qImagePreviewWrap").classList.add("hidden"); currentImageData = "";
       loadQuestions(selectedChapter.id);
     });
+    $("cancelEditBtn").addEventListener("click", () => { $("questionForm").reset(); $("editQId").value = ""; $("qFormHeading").textContent = "Add Single Question"; $("cancelEditBtn").classList.add("hidden"); });
 
-    function startEditQuestion(q) {
-      $("editQId").value = q.id;
-      $("qFormHeading").textContent = "Edit Question";
-      $("qText").value = q.text || "";
-      $("opt0").value = q.options?.[0] || "";
-      $("opt1").value = q.options?.[1] || "";
-      $("opt2").value = q.options?.[2] || "";
-      $("opt3").value = q.options?.[3] || "";
-      $("qCorrect").value = q.correctIndex ?? 0;
-      $("qExplanation").value = q.explanation || "";
-      currentImageData = q.image || "";
-      if (currentImageData) showImagePreview(currentImageData);
-      else $("qImagePreviewWrap").classList.add("hidden");
-      $("cancelEditBtn").classList.remove("hidden");
-      $("qText").scrollIntoView({ behavior: "smooth" });
-    }
-
-    function resetQuestionForm() {
-      $("questionForm").reset();
-      $("editQId").value = "";
-      $("qFormHeading").textContent = "Add Single Question";
-      $("cancelEditBtn").classList.add("hidden");
-      $("mathPreviewBox").classList.add("hidden");
-      $("qImagePreviewWrap").classList.add("hidden");
-      currentImageData = "";
-    }
-    $("cancelEditBtn").addEventListener("click", resetQuestionForm);
-
-    // Bulk JSON Import
-    $("copySampleJsonBtn").addEventListener("click", () => {
-      const sample = JSON.stringify([
-        {
-          text: "What is the SI unit of force? ($F = ma$)",
-          options: ["Joule", "Newton", "Watt", "Pascal"],
-          correctIndex: 1,
-          explanation: "Force is measured in Newton (N), where $1\\text{ N} = 1\\text{ kg}\\cdot\\text{m/s}^2$."
-        }
-      ], null, 2);
-      navigator.clipboard.writeText(sample);
-      alert("Sample JSON copied!");
-    });
-
-    $("jsonFileInput").addEventListener("change", (e) => {
-      const file = e.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = (ev) => { $("bulkJsonInput").value = ev.target.result; };
-      reader.readAsText(file);
-    });
-
+    $("jsonFileInput").addEventListener("change", (e) => { const f = e.target.files[0]; if (!f) return; const r = new FileReader(); r.onload = (ev) => ($("bulkJsonInput").value = ev.target.result); r.readAsText(f); });
     $("importJsonBtn").addEventListener("click", async () => {
       if (!selectedChapter) return;
       try {
         const items = JSON.parse($("bulkJsonInput").value.trim());
-        if (!Array.isArray(items) || items.length === 0) throw new Error("Must be a non-empty JSON array.");
-
-        const batch = writeBatch(db);
-        const colRef = collection(db, "chapters", selectedChapter.id, "questions");
-        items.forEach((item) => {
-          const ref = doc(colRef);
-          batch.set(ref, {
-            text: String(item.text || ""),
-            options: Array.isArray(item.options) ? item.options.slice(0, 4).map(String) : ["", "", "", ""],
-            correctIndex: Number(item.correctIndex) || 0,
-            explanation: String(item.explanation || ""),
-            image: String(item.image || ""),
-            createdAt: serverTimestamp()
-          });
-        });
-
-        await batch.commit();
-        $("bulkJsonInput").value = "";
-        $("jsonFileInput").value = "";
-        alert(`Successfully imported ${items.length} questions!`);
-        loadQuestions(selectedChapter.id);
-      } catch (err) {
-        alert("Invalid JSON format: " + err.message);
-      }
+        const batch = writeBatch(db), colRef = collection(db, "chapters", selectedChapter.id, "questions");
+        items.forEach((item) => batch.set(doc(colRef), {
+          text: String(item.text || ""), options: (item.options || ["","","",""]).slice(0, 4).map(String),
+          correctIndex: Number(item.correctIndex) || 0, explanation: String(item.explanation || ""), image: String(item.image || ""), createdAt: serverTimestamp()
+        }));
+        await batch.commit(); $("bulkJsonInput").value = ""; alert(`Imported ${items.length} questions!`); loadQuestions(selectedChapter.id);
+      } catch (err) { alert("Invalid JSON: " + err.message); }
     });
 
-    // Results Tab
-    async function loadResults() {
-      const snap = await getDocs(collection(db, "results"));
-      allResults = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
-      allResults.sort((a, b) => (b.submittedAt?.seconds || 0) - (a.submittedAt?.seconds || 0));
-
-      // Populate Chapter Filter
-      const filter = $("filterChapter");
-      const currentVal = filter.value;
-      const uniqueCh = [...new Set(allResults.map((r) => r.chapterTitle))];
-      filter.innerHTML = `<option value="ALL">All Chapters</option>` +
-        uniqueCh.map((t) => `<option value="${escapeHtml(t)}">${escapeHtml(t)}</option>`).join("");
-      filter.value = uniqueCh.includes(currentVal) ? currentVal : "ALL";
-
-      renderResultsTable();
-    }
-
-    function getFilteredResults() {
-      const ch = $("filterChapter").value;
-      const q = $("searchStudent").value.trim().toLowerCase();
-      return allResults.filter((r) => {
-        const matchCh = ch === "ALL" || r.chapterTitle === ch;
-        const matchQ = !q || (r.studentName || "").toLowerCase().includes(q) || (r.studentId || "").toLowerCase().includes(q);
-        return matchCh && matchQ;
+    // 2. ROUTINE
+    $("routineForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      await addDoc(collection(db, "routines"), { type: $("rtType").value, title: $("rtTitle").value.trim(), date: $("rtDate").value.trim(), time: $("rtTime").value.trim(), createdAt: serverTimestamp() });
+      e.target.reset(); loadRoutines();
+    });
+    async function loadRoutines() {
+      const snap = await getDocs(collection(db, "routines"));
+      $("adminRoutineList").innerHTML = "";
+      snap.docs.forEach((d) => {
+        const r = d.data(), div = document.createElement("div");
+        div.className = "p-3 rounded-xl border border-slate-200 flex items-center justify-between";
+        div.innerHTML = `<div><span class="text-xs font-bold text-blue-600">${esc(r.type)}</span> <strong class="ml-1">${esc(r.title)}</strong><p class="text-xs text-slate-500">${esc(r.date)} • ${esc(r.time)}</p></div><button class="text-xs text-rose-600">Delete</button>`;
+        div.querySelector("button").addEventListener("click", async () => { await deleteDoc(doc(db, "routines", d.id)); loadRoutines(); });
+        $("adminRoutineList").appendChild(div);
       });
     }
 
-    function renderResultsTable() {
-      const rows = getFilteredResults();
-      const tbody = $("resultsTableBody");
-      tbody.innerHTML = "";
+    // 3. RESOURCES
+    $("resourceForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      await addDoc(collection(db, "resources"), { category: $("resCat").value, title: $("resTitle").value.trim(), description: $("resDesc").value.trim(), link: $("resLink").value.trim(), createdAt: serverTimestamp() });
+      e.target.reset(); loadResources();
+    });
+    async function loadResources() {
+      const snap = await getDocs(collection(db, "resources"));
+      $("adminResourceList").innerHTML = "";
+      snap.docs.forEach((d) => {
+        const r = d.data(), div = document.createElement("div");
+        div.className = "p-3 rounded-xl border border-slate-200 flex items-center justify-between gap-2";
+        div.innerHTML = `<div><span class="text-xs font-bold text-blue-600">${esc(r.category)}</span> <strong class="ml-1">${esc(r.title)}</strong><p class="text-xs text-slate-500 truncate max-w-md">${esc(r.link)}</p></div><button class="text-xs text-rose-600">Delete</button>`;
+        div.querySelector("button").addEventListener("click", async () => { await deleteDoc(doc(db, "resources", d.id)); loadResources(); });
+        $("adminResourceList").appendChild(div);
+      });
+    }
 
-      if (rows.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="7" class="px-4 py-8 text-center text-slate-400">No results found.</td></tr>`;
-        return;
-      }
+    // 4. MENTORS, FAQs & BOOKINGS
+    $("mentorForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      await addDoc(collection(db, "mentors"), { name: $("mName").value.trim(), dept: $("mDept").value.trim(), slots: $("mSlots").value.trim(), bio: $("mBio").value.trim() });
+      e.target.reset(); loadMentorsAdmin();
+    });
+    $("faqForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      await addDoc(collection(db, "faqs"), { question: $("fQ").value.trim(), answer: $("fA").value.trim() });
+      e.target.reset(); loadMentorsAdmin();
+    });
+    async function loadMentorsAdmin() {
+      const mSnap = await getDocs(collection(db, "mentors"));
+      $("adminMentorList").innerHTML = "";
+      mSnap.docs.forEach((d) => {
+        const m = d.data(), div = document.createElement("div");
+        div.className = "p-2.5 rounded-lg border flex justify-between items-center text-sm";
+        div.innerHTML = `<span><strong>${esc(m.name)}</strong> (${esc(m.dept)})</span><button class="text-xs text-rose-600">Delete</button>`;
+        div.querySelector("button").addEventListener("click", async () => { await deleteDoc(doc(db, "mentors", d.id)); loadMentorsAdmin(); });
+        $("adminMentorList").appendChild(div);
+      });
 
-      rows.forEach((r) => {
-        const dt = r.submittedAt?.seconds ? new Date(r.submittedAt.seconds * 1000).toLocaleString() : "—";
-        const mins = Math.floor((r.timeTakenSec || 0) / 60);
-        const secs = (r.timeTakenSec || 0) % 60;
+      const fSnap = await getDocs(collection(db, "faqs"));
+      $("adminFaqList").innerHTML = "";
+      fSnap.docs.forEach((d) => {
+        const f = d.data(), div = document.createElement("div");
+        div.className = "p-2.5 rounded-lg border flex justify-between items-center text-sm";
+        div.innerHTML = `<span class="truncate pr-2">${esc(f.question)}</span><button class="text-xs text-rose-600 shrink-0">Delete</button>`;
+        div.querySelector("button").addEventListener("click", async () => { await deleteDoc(doc(db, "faqs", d.id)); loadMentorsAdmin(); });
+        $("adminFaqList").appendChild(div);
+      });
+
+      const bSnap = await getDocs(collection(db, "bookings"));
+      $("adminBookingList").innerHTML = "";
+      bSnap.docs.forEach((d) => {
+        const b = d.data(), div = document.createElement("div");
+        div.className = "p-3 rounded-xl border flex flex-wrap justify-between items-center gap-2 text-sm";
+        div.innerHTML = `<div><strong>${esc(b.studentName)}</strong> (${esc(b.studentId)}) → <span class="text-blue-600 font-semibold">${esc(b.mentor)}</span><p class="text-xs text-slate-500">Slot: ${esc(b.slot)} • Topic: ${esc(b.topic)}</p></div>
+          <div class="flex gap-2"><button class="tog text-xs px-2.5 py-1 rounded border font-semibold ${b.status === "Done" ? "bg-emerald-50 text-emerald-700" : "bg-amber-50 text-amber-700"}">${esc(b.status)}</button><button class="del text-xs text-rose-600">Delete</button></div>`;
+        div.querySelector(".tog").addEventListener("click", async () => { await updateDoc(doc(db, "bookings", d.id), { status: b.status === "Done" ? "Pending" : "Done" }); loadMentorsAdmin(); });
+        div.querySelector(".del").addEventListener("click", async () => { await deleteDoc(doc(db, "bookings", d.id)); loadMentorsAdmin(); });
+        $("adminBookingList").appendChild(div);
+      });
+    }
+
+    // 5. ADMISSION INFO
+    $("admissionForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      await addDoc(collection(db, "admissionInfo"), { university: $("admUni").value.trim(), title: $("admTitle").value.trim(), details: $("admDetails").value.trim(), link: $("admLink").value.trim(), createdAt: serverTimestamp() });
+      e.target.reset(); $("admUni").value = "MIST"; loadAdmissionAdmin();
+    });
+    async function loadAdmissionAdmin() {
+      const snap = await getDocs(collection(db, "admissionInfo"));
+      $("adminAdmissionList").innerHTML = "";
+      snap.docs.forEach((d) => {
+        const a = d.data(), div = document.createElement("div");
+        div.className = "p-3 rounded-xl border flex justify-between items-start gap-2";
+        div.innerHTML = `<div><span class="text-xs font-bold text-emerald-700">${esc(a.university)}</span> <strong class="ml-1">${esc(a.title)}</strong><p class="text-xs text-slate-500 mt-1 line-clamp-2">${esc(a.details)}</p></div><button class="text-xs text-rose-600 shrink-0">Delete</button>`;
+        div.querySelector("button").addEventListener("click", async () => { await deleteDoc(doc(db, "admissionInfo", d.id)); loadAdmissionAdmin(); });
+        $("adminAdmissionList").appendChild(div);
+      });
+    }
+
+    // 6. HELP INBOX
+    async function loadHelpAdmin() {
+      const snap = await getDocs(collection(db, "helpTickets"));
+      $("adminHelpList").innerHTML = "";
+      snap.docs.forEach((d) => {
+        const t = d.data(), div = document.createElement("div");
+        div.className = "p-4 rounded-xl border flex flex-wrap justify-between items-start gap-2 text-sm";
+        div.innerHTML = `<div><span class="text-xs font-bold text-blue-600">${esc(t.type)}</span> • <strong>${esc(t.studentName)}</strong> (${esc(t.studentId)})<p class="text-slate-700 mt-1">${esc(t.message)}</p></div>
+          <div class="flex gap-2"><button class="tog text-xs px-2.5 py-1 rounded border font-semibold ${t.status === "Resolved" ? "bg-emerald-50 text-emerald-700" : "bg-amber-50 text-amber-700"}">${esc(t.status)}</button><button class="del text-xs text-rose-600">Delete</button></div>`;
+        div.querySelector(".tog").addEventListener("click", async () => { await updateDoc(doc(db, "helpTickets", d.id), { status: t.status === "Resolved" ? "Pending" : "Resolved" }); loadHelpAdmin(); });
+        div.querySelector(".del").addEventListener("click", async () => { await deleteDoc(doc(db, "helpTickets", d.id)); loadHelpAdmin(); });
+        $("adminHelpList").appendChild(div);
+      });
+    }
+
+    // 7. RESULTS
+    async function loadResults() {
+      const snap = await getDocs(collection(db, "results"));
+      allResults = snap.docs.map((d) => ({ id: d.id, ...d.data() })).sort((a, b) => (b.submittedAt?.seconds || 0) - (a.submittedAt?.seconds || 0));
+      const uniqueCh = [...new Set(allResults.map((r) => r.chapterTitle))];
+      $("filterChapter").innerHTML = `<option value="ALL">All Exams</option>` + uniqueCh.map((t) => `<option value="${esc(t)}">${esc(t)}</option>`).join("");
+      renderResults();
+    }
+    function getFiltered() {
+      const ch = $("filterChapter").value, q = $("searchStudent").value.trim().toLowerCase();
+      return allResults.filter((r) => (ch === "ALL" || r.chapterTitle === ch) && (!q || (r.studentName || "").toLowerCase().includes(q) || (r.studentId || "").toLowerCase().includes(q)));
+    }
+    function renderResults() {
+      const tbody = $("resultsTableBody"); tbody.innerHTML = "";
+      getFiltered().forEach((r) => {
         const tr = document.createElement("tr");
-        tr.innerHTML = `
-          <td class="px-4 py-3 font-medium text-slate-900">${escapeHtml(r.studentName)}</td>
-          <td class="px-4 py-3 text-slate-600">${escapeHtml(r.studentId)}</td>
-          <td class="px-4 py-3 text-slate-700">${escapeHtml(r.chapterTitle)}</td>
-          <td class="px-4 py-3 font-bold text-blue-600">${r.score} / ${r.total}</td>
-          <td class="px-4 py-3 text-slate-500">${mins}m ${secs}s</td>
-          <td class="px-4 py-3 text-slate-500 text-xs">${dt}</td>
-          <td class="px-4 py-3 text-right">
-            <button class="del-res text-xs text-rose-600 hover:underline">Delete</button>
-          </td>
-        `;
-        tr.querySelector(".del-res").addEventListener("click", async () => {
-          if (!confirm("Delete this result record?")) return;
-          await deleteDoc(doc(db, "results", r.id));
-          loadResults();
-        });
+        tr.innerHTML = `<td class="px-4 py-3 font-medium">${esc(r.studentName)}</td><td class="px-4 py-3 text-slate-600">${esc(r.studentId)}</td><td class="px-4 py-3">${esc(r.chapterTitle)}</td><td class="px-4 py-3 font-bold text-blue-600">${r.score}/${r.total}</td><td class="px-4 py-3 text-slate-500">${Math.floor((r.timeTakenSec||0)/60)}m ${(r.timeTakenSec||0)%60}s</td><td class="px-4 py-3 text-xs text-slate-500">${r.submittedAt?.seconds ? new Date(r.submittedAt.seconds*1000).toLocaleDateString() : "—"}</td><td class="px-4 py-3 text-right"><button class="text-xs text-rose-600">Delete</button></td>`;
+        tr.querySelector("button").addEventListener("click", async () => { await deleteDoc(doc(db, "results", r.id)); loadResults(); });
         tbody.appendChild(tr);
       });
     }
-
-    $("filterChapter").addEventListener("change", renderResultsTable);
-    $("searchStudent").addEventListener("input", renderResultsTable);
-    $("refreshResultsBtn").addEventListener("click", loadResults);
-
+    $("filterChapter").addEventListener("change", renderResults);
+    $("searchStudent").addEventListener("input", renderResults);
     $("exportCsvBtn").addEventListener("click", () => {
-      const rows = getFilteredResults();
-      const header = ["Student Name", "Phone/Roll", "Chapter", "Score", "Total", "Correct", "Wrong", "Skipped", "Time(sec)", "Date"];
-      const csvLines = [header.join(",")];
-      rows.forEach((r) => {
-        const dt = r.submittedAt?.seconds ? new Date(r.submittedAt.seconds * 1000).toISOString() : "";
-        const line = [
-          `"${(r.studentName || "").replace(/"/g, '""')}"`,
-          `"${(r.studentId || "").replace(/"/g, '""')}"`,
-          `"${(r.chapterTitle || "").replace(/"/g, '""')}"`,
-          r.score, r.total, r.correctCount, r.wrongCount, r.skippedCount, r.timeTakenSec, `"${dt}"`
-        ];
-        csvLines.push(line.join(","));
-      });
-      const blob = new Blob([csvLines.join("\n")], { type: "text/csv;charset=utf-8;" });
+      const lines = ["Student,ID,Exam,Score,Total,Time(s)"];
+      getFiltered().forEach((r) => lines.push(`"${r.studentName}","${r.studentId}","${r.chapterTitle}",${r.score},${r.total},${r.timeTakenSec||0}`));
       const a = document.createElement("a");
-      a.href = URL.createObjectURL(blob);
-      a.download = `atomize_results_${new Date().toISOString().slice(0, 10)}.csv`;
-      a.click();
+      a.href = URL.createObjectURL(new Blob([lines.join("\n")], { type: "text/csv" }));
+      a.download = `atomize_results.csv`; a.click();
     });
   </script>
 </body>
