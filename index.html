@@ -5,49 +5,60 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Atomize Classroom — Admission Portal</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
   <style>
     body { font-family: 'Inter', 'Hind Siliguri', sans-serif; }
     .katex { font-size: 1.05em; }
-    .nav-btn.active { background-color: #2563eb; color: #ffffff; }
+    .nav-btn.active {
+      background-color: #0f172a;
+      color: #ffffff;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.15);
+    }
+    .ring-progress {
+      transition: stroke-dashoffset 0.8s ease-out;
+      transform: rotate(-90deg);
+      transform-origin: 50% 50%;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
   </style>
 </head>
-<body class="bg-slate-50 text-slate-900 min-h-screen flex flex-col">
+<body class="bg-slate-50 text-slate-900 min-h-screen flex flex-col antialiased">
 
   <!-- Top Navbar -->
-  <header class="bg-white border-b border-slate-200 sticky top-0 z-30">
-    <div class="max-w-5xl mx-auto px-4 h-16 flex items-center justify-between gap-2">
+  <header class="bg-white/90 backdrop-blur-md border-b border-slate-200/80 sticky top-0 z-30">
+    <div class="max-w-5xl mx-auto px-4 h-16 flex items-center justify-between gap-3">
       <div class="flex items-center gap-2.5 shrink-0">
-        <div class="w-9 h-9 rounded-lg bg-blue-600 text-white font-bold flex items-center justify-center text-lg">A</div>
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-blue-600 to-indigo-600 text-white font-extrabold flex items-center justify-center text-lg shadow-sm">A</div>
         <div>
-          <h1 class="font-bold text-slate-900 leading-tight text-sm sm:text-base">Atomize Classroom</h1>
-          <p class="text-[11px] text-slate-500">MIST Admission Portal</p>
+          <h1 class="font-extrabold text-slate-900 leading-tight text-sm sm:text-base tracking-tight">Atomize Classroom</h1>
+          <p class="text-[11px] font-medium text-slate-500">MIST Admission Portal</p>
         </div>
       </div>
 
       <div id="studentBadge" class="hidden items-center gap-2.5">
         <div class="text-right hidden sm:block">
-          <p id="navStudentName" class="text-sm font-semibold text-slate-800 leading-tight"></p>
-          <p id="navStudentId" class="text-xs text-slate-500"></p>
+          <p id="navStudentName" class="text-sm font-bold text-slate-800 leading-tight"></p>
+          <p id="navStudentId" class="text-[11px] font-medium text-slate-500"></p>
         </div>
-        <button id="logoutBtn" class="text-xs font-medium px-3 py-1.5 rounded-lg border border-slate-300 hover:bg-slate-100 text-slate-700">
+        <button id="logoutBtn" class="text-xs font-semibold px-3 py-1.5 rounded-xl border border-slate-200 hover:bg-slate-100 text-slate-600 transition">
           Switch
         </button>
       </div>
     </div>
 
-    <!-- Portal Navigation Tabs -->
-    <nav id="portalNav" class="hidden border-t border-slate-100 bg-white overflow-x-auto">
-      <div class="max-w-5xl mx-auto px-4 py-2 flex items-center gap-1.5 min-w-max">
-        <button data-tab="homeTab" class="nav-btn active px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:bg-slate-100 transition">Home</button>
-        <button data-tab="examTab" class="nav-btn px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:bg-slate-100 transition">Exam</button>
-        <button data-tab="resourceTab" class="nav-btn px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:bg-slate-100 transition">Resource</button>
-        <button data-tab="mentorTab" class="nav-btn px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:bg-slate-100 transition">Mentor</button>
-        <button data-tab="admissionTab" class="nav-btn px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:bg-slate-100 transition">Admission Info</button>
-        <button data-tab="helpTab" class="nav-btn px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:bg-slate-100 transition">Help</button>
+    <!-- Clean Pill Navigation -->
+    <nav id="portalNav" class="hidden border-t border-slate-100 bg-white overflow-x-auto no-scrollbar">
+      <div class="max-w-5xl mx-auto px-4 py-2.5 flex items-center gap-1.5 min-w-max">
+        <button data-tab="homeTab" class="nav-btn active px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold text-slate-600 hover:bg-slate-100 transition">🏠 Home</button>
+        <button data-tab="examTab" class="nav-btn px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold text-slate-600 hover:bg-slate-100 transition">📝 Exam</button>
+        <button data-tab="resourceTab" class="nav-btn px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold text-slate-600 hover:bg-slate-100 transition">📚 Resource</button>
+        <button data-tab="mentorTab" class="nav-btn px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold text-slate-600 hover:bg-slate-100 transition">🎓 Mentor</button>
+        <button data-tab="admissionTab" class="nav-btn px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold text-slate-600 hover:bg-slate-100 transition">🏛️ Admission Info</button>
+        <button data-tab="helpTab" class="nav-btn px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold text-slate-600 hover:bg-slate-100 transition">💬 Help</button>
       </div>
     </nav>
   </header>
@@ -55,21 +66,22 @@
   <main class="max-w-5xl w-full mx-auto px-4 py-6 flex-1">
 
     <!-- ENTRY VIEW -->
-    <section id="entryView" class="max-w-md mx-auto bg-white rounded-2xl shadow-sm border border-slate-200 p-6 sm:p-8 mt-6">
-      <h2 class="text-2xl font-bold text-slate-900 mb-1">Welcome to Atomize</h2>
+    <section id="entryView" class="max-w-md mx-auto bg-white rounded-3xl shadow-sm border border-slate-200 p-7 sm:p-9 mt-8">
+      <div class="w-12 h-12 rounded-2xl bg-blue-50 text-blue-600 font-extrabold flex items-center justify-center text-2xl mb-4">A</div>
+      <h2 class="text-2xl font-extrabold text-slate-900 mb-1">Welcome to Atomize</h2>
       <p class="text-sm text-slate-500 mb-6">Enter your name and phone number or roll to access exams, resources, and mentorship.</p>
       <form id="entryForm" class="space-y-4">
         <div>
-          <label class="block text-sm font-medium text-slate-700 mb-1">Full Name</label>
+          <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Full Name</label>
           <input id="inputName" type="text" required placeholder="e.g. Tanvir Ahmed"
-            class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-600" />
+            class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-600 transition" />
         </div>
         <div>
-          <label class="block text-sm font-medium text-slate-700 mb-1">Phone Number or Roll</label>
+          <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Phone Number or Roll</label>
           <input id="inputId" type="text" required placeholder="e.g. 017XXXXXXXX or 1024"
-            class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-600" />
+            class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-600 transition" />
         </div>
-        <button type="submit" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2.5 rounded-lg transition">
+        <button type="submit" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 rounded-xl shadow-sm transition">
           Enter Portal →
         </button>
       </form>
@@ -78,34 +90,78 @@
     <!-- PORTAL SHELL (6 Tabs) -->
     <div id="portalShell" class="hidden">
 
-      <!-- TAB 1: HOME (My Progress + Routine) -->
+      <!-- TAB 1: HOME (Unique Progress + Timeline Routine) -->
       <section id="homeTab" class="portal-tab space-y-6">
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-          <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
-            <p class="text-xs font-medium text-slate-500">Exams Completed</p>
-            <p id="statExams" class="text-3xl font-extrabold text-slate-900 mt-1">0</p>
+
+        <!-- Welcome Banner -->
+        <div class="bg-gradient-to-r from-slate-900 via-blue-950 to-slate-900 rounded-3xl p-6 sm:p-7 text-white flex flex-wrap items-center justify-between gap-4 shadow-sm">
+          <div>
+            <p class="text-xs font-semibold uppercase tracking-widest text-blue-300 mb-1">Student Dashboard</p>
+            <h2 class="text-2xl sm:text-3xl font-extrabold">Hello, <span id="heroStudentName">Student</span> 👋</h2>
+            <p class="text-sm text-slate-300 mt-1">Track your accuracy, follow your routine, and stay ahead.</p>
           </div>
-          <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
-            <p class="text-xs font-medium text-slate-500">Average Score</p>
-            <p id="statAvg" class="text-3xl font-extrabold text-blue-600 mt-1">0%</p>
-          </div>
-          <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
-            <p class="text-xs font-medium text-slate-500">Highest Score</p>
-            <p id="statBest" class="text-3xl font-extrabold text-emerald-600 mt-1">—</p>
+          <button id="heroExamBtn" class="bg-blue-600 hover:bg-blue-500 text-white text-sm font-bold px-5 py-2.5 rounded-xl shadow-sm transition">
+            Start an Exam →
+          </button>
+        </div>
+
+        <!-- Unique Progress Overview Card -->
+        <div class="bg-white rounded-3xl border border-slate-200/90 p-6 shadow-sm">
+          <div class="flex flex-col sm:flex-row items-center gap-6">
+            <!-- Circular SVG Progress Ring -->
+            <div class="relative w-32 h-32 shrink-0 flex items-center justify-center">
+              <svg class="w-32 h-32" viewBox="0 0 120 120">
+                <circle cx="60" cy="60" r="50" fill="none" stroke="#f1f5f9" stroke-width="11" />
+                <circle id="progressRing" cx="60" cy="60" r="50" fill="none" stroke="#2563eb" stroke-width="11"
+                  stroke-linecap="round" stroke-dasharray="314.16" stroke-dashoffset="314.16" class="ring-progress" />
+              </svg>
+              <div class="absolute inset-0 flex flex-col items-center justify-center">
+                <span id="statAvg" class="text-2xl font-extrabold text-slate-900">0%</span>
+                <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Avg Score</span>
+              </div>
+            </div>
+
+            <!-- Stats & Motivation -->
+            <div class="flex-1 w-full">
+              <h3 class="text-lg font-extrabold text-slate-900 mb-1">My Performance</h3>
+              <p id="perfStatusText" class="text-xs text-slate-500 mb-4">Complete exams to unlock your performance insights.</p>
+              <div class="grid grid-cols-3 gap-3">
+                <div class="bg-slate-50 border border-slate-200/80 rounded-2xl p-3.5 text-center sm:text-left">
+                  <p class="text-[11px] font-semibold text-slate-500">Exams Taken</p>
+                  <p id="statExams" class="text-xl font-extrabold text-slate-900 mt-0.5">0</p>
+                </div>
+                <div class="bg-emerald-50/70 border border-emerald-200/80 rounded-2xl p-3.5 text-center sm:text-left">
+                  <p class="text-[11px] font-semibold text-emerald-700">Best Score</p>
+                  <p id="statBest" class="text-xl font-extrabold text-emerald-700 mt-0.5">—</p>
+                </div>
+                <div class="bg-blue-50/70 border border-blue-200/80 rounded-2xl p-3.5 text-center sm:text-left">
+                  <p class="text-[11px] font-semibold text-blue-700">Total Correct</p>
+                  <p id="statTotalCorrect" class="text-xl font-extrabold text-blue-700 mt-0.5">0</p>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-          <!-- Routine -->
-          <div class="lg:col-span-5 bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
-            <h3 class="font-bold text-slate-900 mb-4">Upcoming Routine</h3>
-            <div id="routineList" class="space-y-3 text-sm text-slate-500">Loading routine...</div>
+          <!-- Unique Vertical Timeline Routine -->
+          <div class="lg:col-span-5 bg-white rounded-3xl border border-slate-200/90 p-6 shadow-sm">
+            <div class="flex items-center justify-between mb-5">
+              <h3 class="font-extrabold text-slate-900 text-base">Upcoming Routine</h3>
+              <span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-blue-50 text-blue-700">Schedule</span>
+            </div>
+            <div id="routineList" class="relative pl-4 border-l-2 border-slate-200 space-y-5 text-sm text-slate-500">
+              Loading routine...
+            </div>
           </div>
 
-          <!-- My Progress History -->
-          <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
-            <h3 class="font-bold text-slate-900 mb-4">My Recent Progress</h3>
-            <div id="progressList" class="space-y-2.5 text-sm text-slate-500">Loading history...</div>
+          <!-- Visual Progress History Bars -->
+          <div class="lg:col-span-7 bg-white rounded-3xl border border-slate-200/90 p-6 shadow-sm">
+            <div class="flex items-center justify-between mb-5">
+              <h3 class="font-extrabold text-slate-900 text-base">Recent Exam Progress</h3>
+              <span class="text-[11px] font-semibold text-slate-400">Latest Attempts</span>
+            </div>
+            <div id="progressList" class="space-y-4 text-sm text-slate-500">Loading history...</div>
           </div>
         </div>
       </section>
@@ -114,10 +170,10 @@
       <section id="examTab" class="portal-tab hidden space-y-5">
         <div class="flex items-center justify-between">
           <div>
-            <h2 class="text-2xl font-bold text-slate-900">Exams</h2>
-            <p class="text-sm text-slate-500">Click any exam to view syllabus, time, and negative marking details.</p>
+            <h2 class="text-2xl font-extrabold text-slate-900">Exams</h2>
+            <p class="text-sm text-slate-500">Select an exam to view syllabus, marking rules, and start.</p>
           </div>
-          <button id="refreshExamsBtn" class="text-sm text-blue-600 hover:underline font-medium">Refresh</button>
+          <button id="refreshExamsBtn" class="text-xs font-bold px-3.5 py-2 rounded-xl bg-white border border-slate-200 hover:bg-slate-100 text-slate-700">↻ Refresh</button>
         </div>
         <div id="examGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
       </section>
@@ -125,15 +181,15 @@
       <!-- TAB 3: RESOURCE -->
       <section id="resourceTab" class="portal-tab hidden space-y-5">
         <div>
-          <h2 class="text-2xl font-bold text-slate-900">Study Resources</h2>
+          <h2 class="text-2xl font-extrabold text-slate-900">Study Resources</h2>
           <p class="text-sm text-slate-500">Suggestions, previous year questions, important topics, and MIST demo khata.</p>
         </div>
         <div class="flex flex-wrap gap-2" id="resourceFilters">
-          <button data-cat="ALL" class="res-filter bg-blue-600 text-white text-xs font-semibold px-3.5 py-1.5 rounded-full">All</button>
-          <button data-cat="Suggestion" class="res-filter bg-white border border-slate-200 text-slate-700 text-xs font-semibold px-3.5 py-1.5 rounded-full">Suggestion</button>
-          <button data-cat="Previous Year" class="res-filter bg-white border border-slate-200 text-slate-700 text-xs font-semibold px-3.5 py-1.5 rounded-full">Previous Year Qs</button>
-          <button data-cat="Important Topic" class="res-filter bg-white border border-slate-200 text-slate-700 text-xs font-semibold px-3.5 py-1.5 rounded-full">Important Topics</button>
-          <button data-cat="MIST Demo Khata" class="res-filter bg-white border border-slate-200 text-slate-700 text-xs font-semibold px-3.5 py-1.5 rounded-full">MIST Demo Khata</button>
+          <button data-cat="ALL" class="res-filter bg-slate-900 text-white text-xs font-bold px-4 py-2 rounded-full">All</button>
+          <button data-cat="Suggestion" class="res-filter bg-white border border-slate-200 text-slate-700 text-xs font-bold px-4 py-2 rounded-full">Suggestion</button>
+          <button data-cat="Previous Year" class="res-filter bg-white border border-slate-200 text-slate-700 text-xs font-bold px-4 py-2 rounded-full">Previous Year Qs</button>
+          <button data-cat="Important Topic" class="res-filter bg-white border border-slate-200 text-slate-700 text-xs font-bold px-4 py-2 rounded-full">Important Topics</button>
+          <button data-cat="MIST Demo Khata" class="res-filter bg-white border border-slate-200 text-slate-700 text-xs font-bold px-4 py-2 rounded-full">MIST Demo Khata</button>
         </div>
         <div id="resourceGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
       </section>
@@ -141,41 +197,36 @@
       <!-- TAB 4: MENTOR -->
       <section id="mentorTab" class="portal-tab hidden space-y-6">
         <div>
-          <h2 class="text-2xl font-bold text-slate-900">Mentorship & 1-on-1 Booking</h2>
+          <h2 class="text-2xl font-extrabold text-slate-900">Mentorship & 1-on-1 Booking</h2>
           <p class="text-sm text-slate-500">Connect with MIST mentors for guidance, strategy, and doubt clearing.</p>
         </div>
-
         <div id="mentorGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
 
-        <!-- 1-on-1 Slot Booking Form -->
-        <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
-          <h3 class="text-lg font-bold text-slate-900 mb-4">Book a 1-on-1 Mentor Slot</h3>
+        <div class="bg-white rounded-3xl border border-slate-200 p-6 shadow-sm">
+          <h3 class="text-lg font-extrabold text-slate-900 mb-4">Book a 1-on-1 Mentor Slot</h3>
           <form id="bookingForm" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label class="text-xs font-medium text-slate-600">Select Mentor</label>
-              <select id="bookMentor" required class="w-full px-3 py-2 text-sm rounded-lg border border-slate-300 mt-1"></select>
+              <label class="text-xs font-bold text-slate-500">Select Mentor</label>
+              <select id="bookMentor" required class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-200 bg-slate-50 mt-1"></select>
             </div>
             <div>
-              <label class="text-xs font-medium text-slate-600">Preferred Date & Time</label>
+              <label class="text-xs font-bold text-slate-500">Preferred Date & Time</label>
               <input id="bookSlot" type="text" required placeholder="e.g. Friday, 8:00 PM"
-                class="w-full px-3 py-2 text-sm rounded-lg border border-slate-300 mt-1" />
+                class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-200 bg-slate-50 mt-1" />
             </div>
             <div class="sm:col-span-2">
-              <label class="text-xs font-medium text-slate-600">What do you want to discuss?</label>
+              <label class="text-xs font-bold text-slate-500">Discussion Topic</label>
               <input id="bookTopic" type="text" required placeholder="e.g. Physics prep strategy / Time management"
-                class="w-full px-3 py-2 text-sm rounded-lg border border-slate-300 mt-1" />
+                class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-200 bg-slate-50 mt-1" />
             </div>
             <div class="sm:col-span-2">
-              <button type="submit" class="bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold px-5 py-2.5 rounded-lg">
-                Request Slot
-              </button>
+              <button type="submit" class="bg-blue-600 hover:bg-blue-700 text-white text-sm font-bold px-6 py-2.5 rounded-xl">Request Slot</button>
             </div>
           </form>
         </div>
 
-        <!-- FAQs -->
-        <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
-          <h3 class="text-lg font-bold text-slate-900 mb-4">Frequently Asked Questions (FAQ)</h3>
+        <div class="bg-white rounded-3xl border border-slate-200 p-6 shadow-sm">
+          <h3 class="text-lg font-extrabold text-slate-900 mb-4">Frequently Asked Questions</h3>
           <div id="faqList" class="space-y-3"></div>
         </div>
       </section>
@@ -183,7 +234,7 @@
       <!-- TAB 5: ADMISSION INFO -->
       <section id="admissionTab" class="portal-tab hidden space-y-5">
         <div>
-          <h2 class="text-2xl font-bold text-slate-900">Admission Information</h2>
+          <h2 class="text-2xl font-extrabold text-slate-900">Admission Information</h2>
           <p class="text-sm text-slate-500">MIST and university admission circulars, eligibility, and key dates.</p>
         </div>
         <div id="admissionList" class="space-y-4"></div>
@@ -191,13 +242,13 @@
 
       <!-- TAB 6: HELP -->
       <section id="helpTab" class="portal-tab hidden space-y-6">
-        <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
-          <h2 class="text-xl font-bold text-slate-900 mb-1">Help & Support / অভিযোগ</h2>
+        <div class="bg-white rounded-3xl border border-slate-200 p-6 shadow-sm">
+          <h2 class="text-xl font-extrabold text-slate-900 mb-1">Help & Support / অভিযোগ</h2>
           <p class="text-sm text-slate-500 mb-4">Kono technical problem, question error, ba ovijog thakle ekhane janaw.</p>
           <form id="helpForm" class="space-y-3">
             <div>
-              <label class="text-xs font-medium text-slate-600">Category</label>
-              <select id="helpType" class="w-full sm:w-64 px-3 py-2 text-sm rounded-lg border border-slate-300 mt-1 block">
+              <label class="text-xs font-bold text-slate-500">Category</label>
+              <select id="helpType" class="w-full sm:w-64 px-3.5 py-2.5 text-sm rounded-xl border border-slate-200 bg-slate-50 mt-1 block">
                 <option value="Technical Issue">Technical Issue</option>
                 <option value="Question / Answer Error">Question / Answer Error</option>
                 <option value="Complaint / Ovijog">Complaint / অভিযোগ</option>
@@ -205,65 +256,98 @@
               </select>
             </div>
             <div>
-              <label class="text-xs font-medium text-slate-600">Details</label>
+              <label class="text-xs font-bold text-slate-500">Details</label>
               <textarea id="helpMessage" rows="3" required placeholder="Write your problem or message clearly..."
-                class="w-full px-3 py-2 text-sm rounded-lg border border-slate-300 mt-1"></textarea>
+                class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-200 bg-slate-50 mt-1"></textarea>
             </div>
-            <button type="submit" class="bg-slate-900 hover:bg-blue-600 text-white text-sm font-semibold px-5 py-2.5 rounded-lg">
-              Submit Request
-            </button>
+            <button type="submit" class="bg-slate-900 hover:bg-blue-600 text-white text-sm font-bold px-6 py-2.5 rounded-xl">Submit Request</button>
           </form>
         </div>
-
-        <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
-          <h3 class="font-bold text-slate-900 mb-3">My Submitted Requests</h3>
+        <div class="bg-white rounded-3xl border border-slate-200 p-6 shadow-sm">
+          <h3 class="font-extrabold text-slate-900 mb-3">My Submitted Requests</h3>
           <div id="myTicketsList" class="space-y-2.5 text-sm text-slate-500">No requests yet.</div>
         </div>
       </section>
     </div>
 
-    <!-- EXAM DETAILS MODAL -->
-    <div id="examModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4">
-      <div class="bg-white rounded-2xl border border-slate-200 shadow-xl max-w-md w-full p-6">
-        <div class="flex items-start justify-between gap-2 mb-3">
-          <div>
-            <span id="modalExamNo" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-blue-50 text-blue-700"></span>
-            <h3 id="modalTitle" class="text-xl font-bold text-slate-900 mt-1.5"></h3>
+    <!-- UPGRADED PREMIUM EXAM DETAILS MODAL -->
+    <div id="examModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+      <div class="bg-white rounded-3xl shadow-2xl max-w-lg w-full overflow-hidden border border-slate-200">
+        <!-- Gradient Header -->
+        <div class="bg-gradient-to-r from-slate-900 via-blue-950 to-slate-900 p-6 text-white relative">
+          <button id="closeModalBtn" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-lg">&times;</button>
+          <div class="flex items-center gap-2 mb-2">
+            <span id="modalExamNo" class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-blue-500/30 text-blue-200 border border-blue-400/30"></span>
+            <span id="modalSubject" class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-white/10 text-slate-200"></span>
           </div>
-          <button id="closeModalBtn" class="text-slate-400 hover:text-slate-700 text-xl font-bold">&times;</button>
+          <h3 id="modalTitle" class="text-2xl font-extrabold leading-snug"></h3>
         </div>
-        <div class="space-y-2.5 text-sm text-slate-700 bg-slate-50 rounded-xl p-4 border border-slate-200 mb-5">
-          <p><strong class="text-slate-900">Subject:</strong> <span id="modalSubject"></span></p>
-          <p><strong class="text-slate-900">Chapters Covered:</strong> <span id="modalChapters"></span></p>
-          <p><strong class="text-slate-900">Questions:</strong> <span id="modalQs"></span> MCQs</p>
-          <p><strong class="text-slate-900">Duration:</strong> <span id="modalDuration"></span> Minutes</p>
-          <p><strong class="text-slate-900">Negative Marking:</strong> <span id="modalNeg"></span></p>
-        </div>
-        <div class="flex items-center justify-end gap-2">
-          <button id="cancelModalBtn" class="px-4 py-2 rounded-lg border border-slate-300 text-sm font-semibold text-slate-700 hover:bg-slate-100">Cancel</button>
-          <button id="confirmStartExamBtn" class="px-5 py-2 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold">Start Exam Now →</button>
+
+        <!-- Body -->
+        <div class="p-6 space-y-5">
+          <!-- 3-Column Stat Pills -->
+          <div class="grid grid-cols-3 gap-3">
+            <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3.5 text-center">
+              <p class="text-[11px] font-bold uppercase text-slate-400">Questions</p>
+              <p id="modalQs" class="text-lg font-extrabold text-slate-900 mt-0.5"></p>
+            </div>
+            <div class="bg-blue-50/70 border border-blue-200/80 rounded-2xl p-3.5 text-center">
+              <p class="text-[11px] font-bold uppercase text-blue-500">Duration</p>
+              <p id="modalDuration" class="text-lg font-extrabold text-blue-700 mt-0.5"></p>
+            </div>
+            <div id="modalNegBox" class="bg-rose-50/70 border border-rose-200/80 rounded-2xl p-3.5 text-center">
+              <p class="text-[11px] font-bold uppercase text-rose-500">Neg. Mark</p>
+              <p id="modalNeg" class="text-lg font-extrabold text-rose-700 mt-0.5"></p>
+            </div>
+          </div>
+
+          <!-- Syllabus Box -->
+          <div class="bg-slate-50 rounded-2xl p-4 border border-slate-200">
+            <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1">Chapters / Syllabus Covered</p>
+            <p id="modalChapters" class="text-sm font-semibold text-slate-800"></p>
+          </div>
+
+          <!-- Quick Rules -->
+          <div class="space-y-1.5 text-xs text-slate-600">
+            <p class="flex items-center gap-2"><span class="text-emerald-600 font-bold">✓</span> Timer starts immediately & auto-submits when time is up.</p>
+            <p class="flex items-center gap-2"><span class="text-emerald-600 font-bold">✓</span> Instant score, correct answers, and explanations right after submit.</p>
+            <p class="flex items-center gap-2"><span class="text-emerald-600 font-bold">✓</span> Smart Retake: Retaking gives you fresh unseen questions first.</p>
+          </div>
+
+          <!-- Actions -->
+          <div class="flex items-center gap-3 pt-2">
+            <button id="cancelModalBtn" class="flex-1 py-3 rounded-xl border border-slate-200 text-sm font-bold text-slate-600 hover:bg-slate-100 transition">Cancel</button>
+            <button id="confirmStartExamBtn" class="flex-[2] py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-bold shadow-sm transition">Start Exam Now →</button>
+          </div>
         </div>
       </div>
     </div>
 
     <!-- ACTIVE EXAM VIEW -->
     <section id="examView" class="hidden">
-      <div class="sticky top-16 z-20 bg-white/95 backdrop-blur border border-slate-200 rounded-xl p-4 mb-6 shadow-sm flex flex-wrap items-center justify-between gap-3">
-        <div>
-          <h2 id="examTitle" class="font-bold text-slate-900 text-base sm:text-lg"></h2>
-          <p class="text-xs text-slate-500">
-            Answered: <span id="answeredCount" class="font-semibold text-blue-600">0</span> / <span id="totalQCount">0</span>
-            <span id="examNegBadge" class="ml-2 text-rose-600 font-medium"></span>
-          </p>
+      <div class="sticky top-16 z-20 bg-white/95 backdrop-blur border border-slate-200 rounded-2xl p-4 mb-6 shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 id="examTitle" class="font-extrabold text-slate-900 text-base sm:text-lg"></h2>
+            <p class="text-xs text-slate-500">
+              Answered: <span id="answeredCount" class="font-bold text-blue-600">0</span> / <span id="totalQCount">0</span>
+              <span id="examNegBadge" class="ml-2 text-rose-600 font-semibold"></span>
+            </p>
+          </div>
+          <div class="flex items-center gap-3">
+            <div id="timerBox" class="px-3.5 py-1.5 rounded-xl bg-slate-100 font-mono font-extrabold text-lg text-slate-900">20:00</div>
+            <button id="submitExamBtn" class="bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm px-4 py-2 rounded-xl">Submit</button>
+          </div>
         </div>
-        <div class="flex items-center gap-3">
-          <div id="timerBox" class="px-3.5 py-1.5 rounded-lg bg-slate-100 font-mono font-bold text-lg text-slate-900">20:00</div>
-          <button id="submitExamBtn" class="bg-blue-600 hover:bg-blue-700 text-white font-semibold text-sm px-4 py-2 rounded-lg">Submit</button>
+        <!-- Live Exam Progress Bar -->
+        <div class="w-full h-1.5 bg-slate-100 rounded-full overflow-hidden mt-3">
+          <div id="examProgressBar" class="h-full bg-gradient-to-r from-blue-600 to-indigo-500 rounded-full transition-all duration-300" style="width: 0%"></div>
         </div>
       </div>
+
       <div id="questionsContainer" class="space-y-5"></div>
       <div class="mt-8 flex justify-end">
-        <button id="submitExamBottomBtn" class="bg-blue-600 hover:bg-blue-700 text-white font-semibold px-6 py-3 rounded-xl shadow-sm">
+        <button id="submitExamBottomBtn" class="bg-blue-600 hover:bg-blue-700 text-white font-bold px-6 py-3 rounded-xl shadow-sm">
           Finish & Submit Exam
         </button>
       </div>
@@ -271,33 +355,24 @@
 
     <!-- RESULT & REVIEW VIEW -->
     <section id="resultView" class="hidden">
-      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8 mb-6 text-center">
-        <p id="resultChapterTitle" class="text-sm font-medium text-blue-600 mb-1"></p>
-        <h2 class="text-3xl font-bold text-slate-900 mb-2">Exam Completed!</h2>
+      <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-6 sm:p-8 mb-6 text-center">
+        <p id="resultChapterTitle" class="text-sm font-bold text-blue-600 mb-1"></p>
+        <h2 class="text-3xl font-extrabold text-slate-900 mb-2">Exam Completed!</h2>
         <div class="text-5xl font-extrabold text-blue-600 my-4">
           <span id="resScore">0</span><span class="text-2xl text-slate-400"> / <span id="resTotal">20</span></span>
         </div>
         <div class="grid grid-cols-3 gap-3 max-w-md mx-auto my-6">
-          <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-3">
-            <p class="text-xs text-emerald-700 font-medium">Correct</p>
-            <p id="resCorrect" class="text-xl font-bold text-emerald-700">0</p>
-          </div>
-          <div class="bg-rose-50 border border-rose-200 rounded-xl p-3">
-            <p class="text-xs text-rose-700 font-medium">Wrong</p>
-            <p id="resWrong" class="text-xl font-bold text-rose-700">0</p>
-          </div>
-          <div class="bg-slate-100 border border-slate-200 rounded-xl p-3">
-            <p class="text-xs text-slate-600 font-medium">Skipped</p>
-            <p id="resSkipped" class="text-xl font-bold text-slate-700">0</p>
-          </div>
+          <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-3"><p class="text-xs text-emerald-700 font-bold">Correct</p><p id="resCorrect" class="text-xl font-extrabold text-emerald-700">0</p></div>
+          <div class="bg-rose-50 border border-rose-200 rounded-2xl p-3"><p class="text-xs text-rose-700 font-bold">Wrong</p><p id="resWrong" class="text-xl font-extrabold text-rose-700">0</p></div>
+          <div class="bg-slate-100 border border-slate-200 rounded-2xl p-3"><p class="text-xs text-slate-600 font-bold">Skipped</p><p id="resSkipped" class="text-xl font-extrabold text-slate-700">0</p></div>
         </div>
         <p id="resTimeTaken" class="text-sm text-slate-500 mb-6"></p>
         <div class="flex flex-wrap justify-center gap-3">
-          <button id="retakeBtn" class="bg-blue-600 hover:bg-blue-700 text-white font-semibold px-5 py-2.5 rounded-lg">Retake (New Questions)</button>
-          <button id="backToPortalBtn" class="border border-slate-300 hover:bg-slate-100 text-slate-700 font-semibold px-5 py-2.5 rounded-lg">Back to Portal</button>
+          <button id="retakeBtn" class="bg-blue-600 hover:bg-blue-700 text-white font-bold px-5 py-2.5 rounded-xl">Retake (New Questions)</button>
+          <button id="backToPortalBtn" class="border border-slate-200 hover:bg-slate-100 text-slate-700 font-bold px-5 py-2.5 rounded-xl">Back to Portal</button>
         </div>
       </div>
-      <h3 class="text-lg font-bold text-slate-900 mb-4">Answer Review</h3>
+      <h3 class="text-lg font-extrabold text-slate-900 mb-4">Answer Review</h3>
       <div id="reviewContainer" class="space-y-4"></div>
     </section>
 
@@ -314,16 +389,9 @@
     const sanitizeId = (raw) => raw.trim().toLowerCase().replace(/[^a-z0-9]/g, "");
 
     let student = JSON.parse(localStorage.getItem("atomize_student") || "null");
-    let modalChapter = null;
-    let currentChapter = null;
-    let examQuestions = [];
-    let userAnswers = {};
-    let timerInterval = null;
-    let timeRemainingSec = 0;
-    let examStartTime = 0;
-    let examActive = false;
-    let pendingSeenIdsToSave = [];
-    let allResources = [];
+    let modalChapter = null, currentChapter = null, examQuestions = [], userAnswers = {};
+    let timerInterval = null, timeRemainingSec = 0, examStartTime = 0, examActive = false;
+    let pendingSeenIdsToSave = [], allResources = [];
 
     function renderMath(el) {
       if (window.renderMathInElement && el) {
@@ -356,6 +424,7 @@
       if (student) {
         $("navStudentName").textContent = student.name;
         $("navStudentId").textContent = `ID: ${student.rawId}`;
+        $("heroStudentName").textContent = student.name.split(" ")[0];
         $("studentBadge").classList.remove("hidden");
         $("studentBadge").classList.add("flex");
       } else {
@@ -364,10 +433,8 @@
       }
     }
 
-    // Tab Switching
-    document.querySelectorAll(".nav-btn").forEach((btn) => {
-      btn.addEventListener("click", () => switchTab(btn.dataset.tab));
-    });
+    document.querySelectorAll(".nav-btn").forEach((btn) => btn.addEventListener("click", () => switchTab(btn.dataset.tab)));
+    $("heroExamBtn").addEventListener("click", () => switchTab("examTab"));
 
     function switchTab(tabId) {
       document.querySelectorAll(".portal-tab").forEach((t) => t.classList.toggle("hidden", t.id !== tabId));
@@ -380,67 +447,96 @@
       if (tabId === "helpTab") loadMyTickets();
     }
 
-    // Entry
     $("entryForm").addEventListener("submit", (e) => {
       e.preventDefault();
-      const name = $("inputName").value.trim();
-      const rawId = $("inputId").value.trim();
-      const cleanId = sanitizeId(rawId);
+      const name = $("inputName").value.trim(), rawId = $("inputId").value.trim(), cleanId = sanitizeId(rawId);
       if (!name || !cleanId) return alert("Enter valid Name & Phone/Roll.");
       student = { name, rawId, id: cleanId };
       localStorage.setItem("atomize_student", JSON.stringify(student));
-      updateHeader();
-      showMainScreen("portal");
-      switchTab("homeTab");
+      updateHeader(); showMainScreen("portal"); switchTab("homeTab");
     });
 
     $("logoutBtn").addEventListener("click", () => {
       if (examActive && !confirm("Exam in progress! Leave?")) return;
-      clearInterval(timerInterval);
-      examActive = false;
-      localStorage.removeItem("atomize_student");
-      student = null;
-      updateHeader();
-      showMainScreen("entry");
+      clearInterval(timerInterval); examActive = false;
+      localStorage.removeItem("atomize_student"); student = null;
+      updateHeader(); showMainScreen("entry");
     });
 
-    // 1. HOME (Progress + Routine)
+    // 1. HOME (Unique Progress Ring + Timeline Routine)
     async function loadHome() {
-      // Routine
+      // Timeline Routine
       const rSnap = await getDocs(collection(db, "routines"));
       const routines = rSnap.docs.map((d) => d.data());
-      $("routineList").innerHTML = routines.length
-        ? routines.map((r) => `
-          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-between gap-2">
-            <div>
-              <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-blue-100 text-blue-700">${esc(r.type || "Exam")}</span>
-              <p class="font-semibold text-slate-900 mt-1">${esc(r.title)}</p>
-              <p class="text-xs text-slate-500">${esc(r.date)} • ${esc(r.time)}</p>
-            </div>
-          </div>`).join("")
-        : `<p class="text-slate-400">No upcoming routine added yet.</p>`;
+      if (routines.length) {
+        $("routineList").innerHTML = routines.map((r) => {
+          const isExam = (r.type || "").toLowerCase().includes("exam");
+          const isLive = (r.type || "").toLowerCase().includes("live");
+          const dotColor = isExam ? "bg-blue-600 ring-blue-100" : isLive ? "bg-violet-600 ring-violet-100" : "bg-emerald-600 ring-emerald-100";
+          const pillColor = isExam ? "bg-blue-50 text-blue-700" : isLive ? "bg-violet-50 text-violet-700" : "bg-emerald-50 text-emerald-700";
+          return `
+            <div class="relative">
+              <span class="absolute -left-[23px] top-1.5 w-3 h-3 rounded-full ${dotColor} ring-4"></span>
+              <div class="bg-slate-50 hover:bg-slate-100/80 transition rounded-2xl p-3.5 border border-slate-200/80">
+                <div class="flex items-center justify-between gap-2 mb-1">
+                  <span class="text-[11px] font-bold px-2 py-0.5 rounded-md ${pillColor}">${esc(r.type || "Exam")}</span>
+                  <span class="text-[11px] font-bold text-slate-500">🕒 ${esc(r.time)}</span>
+                </div>
+                <p class="font-bold text-slate-900 text-sm">${esc(r.title)}</p>
+                <p class="text-xs font-medium text-slate-500 mt-0.5">📅 ${esc(r.date)}</p>
+              </div>
+            </div>`;
+        }).join("");
+      } else {
+        $("routineList").innerHTML = `<p class="text-slate-400">No upcoming routine added yet.</p>`;
+      }
 
-      // Student Progress
+      // Progress Ring + Visual Bars
       const pSnap = await getDocs(query(collection(db, "results"), where("studentCleanId", "==", student.id)));
       const res = pSnap.docs.map((d) => d.data()).sort((a, b) => (b.submittedAt?.seconds || 0) - (a.submittedAt?.seconds || 0));
       $("statExams").textContent = res.length;
+
+      const circumference = 314.16;
       if (res.length) {
-        const pcts = res.map((r) => (r.total ? (r.score / r.total) * 100 : 0));
-        $("statAvg").textContent = Math.round(pcts.reduce((a, b) => a + b, 0) / pcts.length) + "%";
+        const pcts = res.map((r) => Math.max(0, Math.min(100, r.total ? (r.score / r.total) * 100 : 0)));
+        const avg = Math.round(pcts.reduce((a, b) => a + b, 0) / pcts.length);
+        const totalCorrect = res.reduce((a, b) => a + (b.correctCount || 0), 0);
         const best = res.reduce((a, b) => (b.score > a.score ? b : a), res[0]);
+
+        $("statAvg").textContent = avg + "%";
         $("statBest").textContent = `${best.score}/${best.total}`;
-        $("progressList").innerHTML = res.slice(0, 8).map((r) => `
-          <div class="p-3 rounded-xl border border-slate-200 flex items-center justify-between">
-            <div>
-              <p class="font-semibold text-slate-900">${esc(r.chapterTitle)}</p>
-              <p class="text-xs text-slate-500">${r.submittedAt?.seconds ? new Date(r.submittedAt.seconds * 1000).toLocaleDateString() : ""}</p>
-            </div>
-            <span class="font-bold text-blue-600">${r.score} / ${r.total}</span>
-          </div>`).join("");
+        $("statTotalCorrect").textContent = totalCorrect;
+        $("progressRing").style.strokeDashoffset = circumference - (avg / 100) * circumference;
+        $("progressRing").style.stroke = avg >= 75 ? "#10b981" : avg >= 50 ? "#2563eb" : "#f43f5e";
+        $("perfStatusText").textContent = avg >= 75 ? "Excellent consistency! Keep pushing for MIST." : avg >= 50 ? "Good progress! Review your mistakes to boost accuracy." : "Keep practicing — retake chapters to improve your score.";
+
+        $("progressList").innerHTML = res.slice(0, 6).map((r) => {
+          const pct = Math.max(0, Math.min(100, Math.round(r.total ? (r.score / r.total) * 100 : 0)));
+          const barColor = pct >= 75 ? "bg-emerald-500" : pct >= 50 ? "bg-blue-600" : "bg-rose-500";
+          const dt = r.submittedAt?.seconds ? new Date(r.submittedAt.seconds * 1000).toLocaleDateString() : "";
+          return `
+            <div class="p-3.5 rounded-2xl border border-slate-200/80 bg-slate-50/50">
+              <div class="flex items-center justify-between gap-2 mb-1.5">
+                <div>
+                  <p class="font-bold text-slate-900 text-sm">${esc(r.chapterTitle)}</p>
+                  <p class="text-[11px] text-slate-400">${dt}</p>
+                </div>
+                <div class="text-right">
+                  <span class="font-extrabold text-slate-900 text-sm">${r.score}/${r.total}</span>
+                  <span class="ml-1.5 text-[11px] font-bold text-slate-500">(${pct}%)</span>
+                </div>
+              </div>
+              <div class="w-full h-2 bg-slate-200/80 rounded-full overflow-hidden">
+                <div class="h-full ${barColor} rounded-full transition-all duration-500" style="width: ${pct}%"></div>
+              </div>
+            </div>`;
+        }).join("");
       } else {
         $("statAvg").textContent = "0%";
         $("statBest").textContent = "—";
-        $("progressList").innerHTML = `<p class="text-slate-400">You haven't taken any exams yet. Go to the Exam tab to start!</p>`;
+        $("statTotalCorrect").textContent = "0";
+        $("progressRing").style.strokeDashoffset = circumference;
+        $("progressList").innerHTML = `<p class="text-slate-400">No exams completed yet. Head to the Exam tab to take your first test!</p>`;
       }
     }
 
@@ -451,27 +547,26 @@
       const list = snap.docs.map((d) => ({ id: d.id, ...d.data() })).sort((a, b) => (b.createdAt?.seconds || 0) - (a.createdAt?.seconds || 0));
       $("examGrid").innerHTML = "";
       if (!list.length) {
-        $("examGrid").innerHTML = `<p class="col-span-2 text-center text-slate-400 py-10 bg-white rounded-2xl border border-slate-200">No active exams right now.</p>`;
+        $("examGrid").innerHTML = `<p class="col-span-2 text-center text-slate-400 py-10 bg-white rounded-3xl border border-slate-200">No active exams right now.</p>`;
         return;
       }
       list.forEach((ch, i) => {
         const negText = ch.negMark > 0 ? `-${ch.negMark} Neg` : "No Neg";
         const card = document.createElement("div");
-        card.className = "bg-white rounded-2xl border border-slate-200 p-5 shadow-sm hover:border-blue-500 transition cursor-pointer flex flex-col justify-between";
+        card.className = "group bg-white rounded-3xl border border-slate-200 p-5 shadow-sm hover:border-blue-500 hover:shadow-md transition cursor-pointer flex flex-col justify-between";
         card.innerHTML = `
           <div>
-            <div class="flex items-center justify-between gap-2 mb-2">
-              <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-blue-50 text-blue-700">${esc(ch.examNo || `Exam ${String(i + 1).padStart(2, "0")}`)}</span>
-              <span class="text-xs font-medium text-slate-500">${esc(ch.subject || "General")}</span>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="text-xs font-extrabold px-3 py-1 rounded-full bg-blue-50 text-blue-700">${esc(ch.examNo || `Exam ${String(i + 1).padStart(2, "0")}`)}</span>
+              <span class="text-xs font-semibold text-slate-500">${esc(ch.subject || "General")}</span>
             </div>
-            <h3 class="text-lg font-bold text-slate-900 mb-1">${esc(ch.title)}</h3>
+            <h3 class="text-lg font-extrabold text-slate-900 group-hover:text-blue-600 transition mb-1">${esc(ch.title)}</h3>
             <p class="text-xs text-slate-500 mb-4 line-clamp-2">${esc(ch.chaptersCovered || ch.title)}</p>
           </div>
-          <div class="flex items-center justify-between pt-3 border-t border-slate-100 text-xs text-slate-600 font-medium">
+          <div class="flex items-center justify-between pt-3.5 border-t border-slate-100 text-xs font-semibold text-slate-600">
             <span>📝 ${ch.examCount || 20} Qs • ⏱️ ${ch.duration || 20}m • ${negText}</span>
-            <span class="text-blue-600 font-bold">Details →</span>
-          </div>
-        `;
+            <span class="text-blue-600 font-bold group-hover:translate-x-0.5 transition">Open →</span>
+          </div>`;
         card.addEventListener("click", () => openExamModal(ch, i));
         $("examGrid").appendChild(card);
       });
@@ -484,24 +579,23 @@
       $("modalTitle").textContent = ch.title;
       $("modalSubject").textContent = ch.subject || "General";
       $("modalChapters").textContent = ch.chaptersCovered || ch.title;
-      $("modalQs").textContent = ch.examCount || 20;
-      $("modalDuration").textContent = ch.duration || 20;
-      $("modalNeg").textContent = ch.negMark > 0 ? `Yes (-${ch.negMark} per wrong answer)` : "No Negative Marking";
+      $("modalQs").textContent = `${ch.examCount || 20} MCQs`;
+      $("modalDuration").textContent = `${ch.duration || 20} Min`;
+      $("modalNeg").textContent = ch.negMark > 0 ? `-${ch.negMark}` : "None";
+      $("modalNegBox").className = ch.negMark > 0
+        ? "bg-rose-50/70 border border-rose-200/80 rounded-2xl p-3.5 text-center"
+        : "bg-emerald-50/70 border border-emerald-200/80 rounded-2xl p-3.5 text-center";
       $("examModal").classList.remove("hidden");
     }
 
     const closeModal = () => $("examModal").classList.add("hidden");
     $("closeModalBtn").addEventListener("click", closeModal);
     $("cancelModalBtn").addEventListener("click", closeModal);
-    $("confirmStartExamBtn").addEventListener("click", () => {
-      closeModal();
-      if (modalChapter) startExam(modalChapter);
-    });
+    $("confirmStartExamBtn").addEventListener("click", () => { closeModal(); if (modalChapter) startExam(modalChapter); });
 
     // START EXAM
     async function startExam(chapter) {
-      currentChapter = chapter;
-      userAnswers = {};
+      currentChapter = chapter; userAnswers = {};
       const qSnap = await getDocs(collection(db, "chapters", chapter.id, "questions"));
       const allQ = qSnap.docs.map((d) => ({ id: d.id, ...d.data() }));
       if (!allQ.length) return alert("No questions added to this exam yet!");
@@ -523,53 +617,55 @@
       $("examTitle").textContent = chapter.title;
       $("totalQCount").textContent = examQuestions.length;
       $("answeredCount").textContent = "0";
+      $("examProgressBar").style.width = "0%";
       $("examNegBadge").textContent = chapter.negMark > 0 ? `(Neg: -${chapter.negMark})` : "";
       renderExamQuestions();
 
       timeRemainingSec = (chapter.duration || 20) * 60;
-      examStartTime = Date.now();
-      examActive = true;
-      updateTimer();
-      clearInterval(timerInterval);
+      examStartTime = Date.now(); examActive = true;
+      updateTimer(); clearInterval(timerInterval);
       timerInterval = setInterval(() => {
-        timeRemainingSec--;
-        updateTimer();
+        timeRemainingSec--; updateTimer();
         if (timeRemainingSec <= 0) { clearInterval(timerInterval); submitExam(true); }
       }, 1000);
       showMainScreen("exam");
     }
 
     function updateTimer() {
-      const m = Math.floor(Math.max(0, timeRemainingSec) / 60);
-      const s = Math.max(0, timeRemainingSec) % 60;
+      const m = Math.floor(Math.max(0, timeRemainingSec) / 60), s = Math.max(0, timeRemainingSec) % 60;
       const box = $("timerBox");
       box.textContent = `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
       box.className = timeRemainingSec <= 120
-        ? "px-3.5 py-1.5 rounded-lg bg-rose-100 font-mono font-bold text-lg text-rose-700 animate-pulse"
-        : "px-3.5 py-1.5 rounded-lg bg-slate-100 font-mono font-bold text-lg text-slate-900";
+        ? "px-3.5 py-1.5 rounded-xl bg-rose-100 font-mono font-extrabold text-lg text-rose-700 animate-pulse"
+        : "px-3.5 py-1.5 rounded-xl bg-slate-100 font-mono font-extrabold text-lg text-slate-900";
+    }
+
+    function updateExamProgress() {
+      const count = Object.keys(userAnswers).length;
+      $("answeredCount").textContent = count;
+      $("examProgressBar").style.width = `${Math.round((count / examQuestions.length) * 100)}%`;
     }
 
     function renderExamQuestions() {
-      const container = $("questionsContainer");
-      container.innerHTML = "";
+      const container = $("questionsContainer"); container.innerHTML = "";
       const labels = ["A", "B", "C", "D"];
       examQuestions.forEach((q, idx) => {
         const card = document.createElement("div");
-        card.className = "bg-white rounded-2xl border border-slate-200 p-5 shadow-sm";
+        card.className = "bg-white rounded-3xl border border-slate-200 p-5 sm:p-6 shadow-sm";
         card.innerHTML = `
           <div class="flex items-start justify-between gap-2 mb-3">
             <div class="flex items-start gap-2.5">
-              <span class="px-2.5 py-0.5 rounded-md bg-slate-100 text-slate-700 font-bold text-xs shrink-0 mt-0.5">Q${idx + 1}</span>
+              <span class="px-2.5 py-0.5 rounded-lg bg-slate-100 text-slate-700 font-bold text-xs shrink-0 mt-0.5">Q${idx + 1}</span>
               <div class="text-slate-900 font-medium text-base leading-relaxed">${esc(q.text)}</div>
             </div>
-            <button type="button" class="clear-btn hidden text-xs text-slate-400 hover:text-rose-600 shrink-0">Clear</button>
+            <button type="button" class="clear-btn hidden text-xs font-semibold text-slate-400 hover:text-rose-600 shrink-0">Clear</button>
           </div>
-          ${q.image ? `<div class="my-3"><img src="${q.image}" class="max-h-60 rounded-lg border border-slate-200 object-contain" /></div>` : ""}
+          ${q.image ? `<div class="my-3"><img src="${q.image}" class="max-h-60 rounded-xl border border-slate-200 object-contain" /></div>` : ""}
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-3">
             ${(q.options || []).map((opt, optIdx) => `
-              <label class="option-label flex items-start gap-3 p-3.5 rounded-xl border border-slate-200 hover:border-blue-400 cursor-pointer transition">
+              <label class="option-label flex items-start gap-3 p-3.5 rounded-2xl border border-slate-200 hover:border-blue-400 cursor-pointer transition">
                 <input type="radio" name="q_${idx}" value="${optIdx}" class="mt-1 accent-blue-600 w-4 h-4 shrink-0" />
-                <span class="font-semibold text-slate-500 text-sm">${labels[optIdx]}.</span>
+                <span class="font-bold text-slate-500 text-sm">${labels[optIdx]}.</span>
                 <span class="text-slate-800 text-sm sm:text-base">${esc(opt)}</span>
               </label>`).join("")}
           </div>`;
@@ -578,7 +674,7 @@
         card.querySelectorAll(`input[name="q_${idx}"]`).forEach((radio) => {
           radio.addEventListener("change", (e) => {
             userAnswers[idx] = Number(e.target.value);
-            $("answeredCount").textContent = Object.keys(userAnswers).length;
+            updateExamProgress();
             clearBtn.classList.remove("hidden");
             card.querySelectorAll(".option-label").forEach((l) => l.classList.remove("border-blue-600", "bg-blue-50", "ring-1", "ring-blue-600"));
             e.target.closest(".option-label").classList.add("border-blue-600", "bg-blue-50", "ring-1", "ring-blue-600");
@@ -586,8 +682,7 @@
         });
 
         clearBtn.addEventListener("click", () => {
-          delete userAnswers[idx];
-          $("answeredCount").textContent = Object.keys(userAnswers).length;
+          delete userAnswers[idx]; updateExamProgress();
           clearBtn.classList.add("hidden");
           card.querySelectorAll(`input[name="q_${idx}"]`).forEach((r) => (r.checked = false));
           card.querySelectorAll(".option-label").forEach((l) => l.classList.remove("border-blue-600", "bg-blue-50", "ring-1", "ring-blue-600"));
@@ -602,8 +697,7 @@
 
     async function submitExam(isAuto = false) {
       if (!examActive) return;
-      clearInterval(timerInterval);
-      examActive = false;
+      clearInterval(timerInterval); examActive = false;
       const timeTakenSec = Math.round((Date.now() - examStartTime) / 1000);
       let correctCount = 0, wrongCount = 0, skippedCount = 0;
 
@@ -629,47 +723,40 @@
       } catch (err) { console.error(err); }
 
       $("resultChapterTitle").textContent = currentChapter.title + (isAuto ? " (Auto Submitted)" : "");
-      $("resScore").textContent = finalScore;
-      $("resTotal").textContent = examQuestions.length;
-      $("resCorrect").textContent = correctCount;
-      $("resWrong").textContent = wrongCount;
-      $("resSkipped").textContent = skippedCount;
+      $("resScore").textContent = finalScore; $("resTotal").textContent = examQuestions.length;
+      $("resCorrect").textContent = correctCount; $("resWrong").textContent = wrongCount; $("resSkipped").textContent = skippedCount;
       $("resTimeTaken").textContent = `Time taken: ${Math.floor(timeTakenSec / 60)}m ${timeTakenSec % 60}s` + (neg > 0 ? ` • Negative: -${neg}/wrong` : "");
 
-      const review = $("reviewContainer");
-      review.innerHTML = "";
+      const review = $("reviewContainer"); review.innerHTML = "";
       const labels = ["A", "B", "C", "D"];
       examQuestions.forEach((q, idx) => {
         const chosen = userAnswers[idx], correct = Number(q.correctIndex);
-        const badge = chosen === correct
-          ? `<span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-700">✓ Correct</span>`
-          : chosen === undefined
-          ? `<span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-slate-200 text-slate-700">Skipped</span>`
+        const badge = chosen === correct ? `<span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-700">✓ Correct</span>`
+          : chosen === undefined ? `<span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-slate-200 text-slate-700">Skipped</span>`
           : `<span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-700">✗ Wrong</span>`;
 
         const card = document.createElement("div");
-        card.className = "bg-white rounded-2xl border border-slate-200 p-5 shadow-sm";
+        card.className = "bg-white rounded-3xl border border-slate-200 p-5 shadow-sm";
         card.innerHTML = `
           <div class="flex items-center justify-between mb-2"><span class="text-xs font-bold text-slate-500">Question ${idx + 1}</span>${badge}</div>
           <div class="text-slate-900 font-medium mb-3">${esc(q.text)}</div>
-          ${q.image ? `<img src="${q.image}" class="max-h-56 rounded-lg border border-slate-200 my-3 object-contain" />` : ""}
+          ${q.image ? `<img src="${q.image}" class="max-h-56 rounded-xl border border-slate-200 my-3 object-contain" />` : ""}
           <div class="space-y-2">
             ${(q.options || []).map((o, i) => {
               let cls = "border-slate-200 bg-white text-slate-700", tag = "";
-              if (i === correct) { cls = "border-emerald-500 bg-emerald-50 text-emerald-900 font-medium"; tag = `<span class="ml-auto text-xs font-bold text-emerald-700">Correct</span>`; }
+              if (i === correct) { cls = "border-emerald-500 bg-emerald-50 text-emerald-900 font-semibold"; tag = `<span class="ml-auto text-xs font-bold text-emerald-700">Correct</span>`; }
               else if (i === chosen) { cls = "border-rose-400 bg-rose-50 text-rose-900"; tag = `<span class="ml-auto text-xs font-bold text-rose-700">Your Ans</span>`; }
               return `<div class="flex items-center gap-2.5 p-3 rounded-xl border ${cls} text-sm"><span class="font-bold">${labels[i]}.</span><span>${esc(o)}</span>${tag}</div>`;
             }).join("")}
           </div>
-          ${q.explanation ? `<div class="mt-3 p-3 rounded-xl bg-blue-50 border border-blue-100 text-sm text-slate-700"><strong class="text-blue-800">Explanation:</strong> ${esc(q.explanation)}</div>` : ""}`;
+          ${q.explanation ? `<div class="mt-3 p-3.5 rounded-xl bg-blue-50 border border-blue-100 text-sm text-slate-700"><strong class="text-blue-800">Explanation:</strong> ${esc(q.explanation)}</div>` : ""}`;
         review.appendChild(card);
       });
-      renderMath(review);
-      showMainScreen("result");
+      renderMath(review); showMainScreen("result");
     }
 
     $("retakeBtn").addEventListener("click", () => { if (currentChapter) startExam(currentChapter); });
-    $("backToPortalBtn").addEventListener("click", () => { showMainScreen("portal"); switchTab("examTab"); });
+    $("backToPortalBtn").addEventListener("click", () => { showMainScreen("portal"); switchTab("homeTab"); });
 
     // 3. RESOURCES
     async function loadResources() {
@@ -677,28 +764,24 @@
       allResources = snap.docs.map((d) => d.data());
       renderResources("ALL");
     }
-
     function renderResources(cat) {
       const items = cat === "ALL" ? allResources : allResources.filter((r) => r.category === cat);
       $("resourceGrid").innerHTML = items.length
         ? items.map((r) => `
-          <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm flex flex-col justify-between">
+          <div class="bg-white rounded-3xl border border-slate-200 p-5 shadow-sm flex flex-col justify-between">
             <div>
-              <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-blue-50 text-blue-700">${esc(r.category)}</span>
-              <h3 class="font-bold text-slate-900 mt-2 mb-1">${esc(r.title)}</h3>
+              <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-blue-50 text-blue-700">${esc(r.category)}</span>
+              <h3 class="font-extrabold text-slate-900 mt-3 mb-1">${esc(r.title)}</h3>
               <p class="text-xs text-slate-500 mb-4">${esc(r.description || "")}</p>
             </div>
-            <a href="${esc(r.link)}" target="_blank" class="inline-block text-center w-full bg-slate-900 hover:bg-blue-600 text-white text-xs font-semibold py-2.5 rounded-lg transition">Open / Download ↗</a>
+            <a href="${esc(r.link)}" target="_blank" class="inline-block text-center w-full bg-slate-900 hover:bg-blue-600 text-white text-xs font-bold py-2.5 rounded-xl transition">Open / Download ↗</a>
           </div>`).join("")
-        : `<p class="col-span-2 text-center text-slate-400 py-10 bg-white rounded-2xl border border-slate-200">No resources in this category yet.</p>`;
+        : `<p class="col-span-2 text-center text-slate-400 py-10 bg-white rounded-3xl border border-slate-200">No resources in this category yet.</p>`;
     }
-
     document.querySelectorAll(".res-filter").forEach((btn) => {
       btn.addEventListener("click", () => {
-        document.querySelectorAll(".res-filter").forEach((b) => {
-          b.className = "res-filter bg-white border border-slate-200 text-slate-700 text-xs font-semibold px-3.5 py-1.5 rounded-full";
-        });
-        btn.className = "res-filter bg-blue-600 text-white text-xs font-semibold px-3.5 py-1.5 rounded-full";
+        document.querySelectorAll(".res-filter").forEach((b) => (b.className = "res-filter bg-white border border-slate-200 text-slate-700 text-xs font-bold px-4 py-2 rounded-full"));
+        btn.className = "res-filter bg-slate-900 text-white text-xs font-bold px-4 py-2 rounded-full";
         renderResources(btn.dataset.cat);
       });
     });
@@ -709,14 +792,13 @@
       const mentors = mSnap.docs.map((d) => d.data());
       $("mentorGrid").innerHTML = mentors.length
         ? mentors.map((m) => `
-          <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
-            <h3 class="font-bold text-slate-900 text-lg">${esc(m.name)}</h3>
-            <p class="text-xs font-semibold text-blue-600 mb-2">${esc(m.dept)}</p>
+          <div class="bg-white rounded-3xl border border-slate-200 p-5 shadow-sm">
+            <h3 class="font-extrabold text-slate-900 text-lg">${esc(m.name)}</h3>
+            <p class="text-xs font-bold text-blue-600 mb-2">${esc(m.dept)}</p>
             <p class="text-sm text-slate-600 mb-2">${esc(m.bio || "")}</p>
             <p class="text-xs text-slate-500"><strong>Available:</strong> ${esc(m.slots || "By Appointment")}</p>
           </div>`).join("")
-        : `<p class="col-span-2 text-slate-400 bg-white p-6 rounded-2xl border border-slate-200">Mentor profiles coming soon.</p>`;
-
+        : `<p class="col-span-2 text-slate-400 bg-white p-6 rounded-3xl border border-slate-200">Mentor profiles coming soon.</p>`;
       $("bookMentor").innerHTML = mentors.length
         ? mentors.map((m) => `<option value="${esc(m.name)}">${esc(m.name)} (${esc(m.dept)})</option>`).join("")
         : `<option value="Any Available Mentor">Any Available Mentor</option>`;
@@ -724,11 +806,7 @@
       const fSnap = await getDocs(collection(db, "faqs"));
       const faqs = fSnap.docs.map((d) => d.data());
       $("faqList").innerHTML = faqs.length
-        ? faqs.map((f) => `
-          <details class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
-            <summary class="font-semibold text-slate-900 cursor-pointer text-sm">${esc(f.question)}</summary>
-            <p class="text-sm text-slate-600 mt-2">${esc(f.answer)}</p>
-          </details>`).join("")
+        ? faqs.map((f) => `<details class="p-4 rounded-2xl bg-slate-50 border border-slate-200"><summary class="font-bold text-slate-900 cursor-pointer text-sm">${esc(f.question)}</summary><p class="text-sm text-slate-600 mt-2">${esc(f.answer)}</p></details>`).join("")
         : `<p class="text-sm text-slate-400">No FAQs added yet.</p>`;
     }
 
@@ -739,8 +817,7 @@
         mentor: $("bookMentor").value, slot: $("bookSlot").value.trim(),
         topic: $("bookTopic").value.trim(), status: "Pending", createdAt: serverTimestamp()
       });
-      e.target.reset();
-      alert("Slot request sent! Your mentor will contact you soon.");
+      e.target.reset(); alert("Slot request sent! Your mentor will contact you soon.");
     });
 
     // 5. ADMISSION INFO
@@ -749,13 +826,13 @@
       const items = snap.docs.map((d) => d.data());
       $("admissionList").innerHTML = items.length
         ? items.map((a) => `
-          <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
-            <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700">${esc(a.university || "MIST")}</span>
-            <h3 class="text-lg font-bold text-slate-900 mt-2 mb-2">${esc(a.title)}</h3>
+          <div class="bg-white rounded-3xl border border-slate-200 p-6 shadow-sm">
+            <span class="text-xs font-bold px-3 py-1 rounded-full bg-emerald-50 text-emerald-700">${esc(a.university || "MIST")}</span>
+            <h3 class="text-lg font-extrabold text-slate-900 mt-3 mb-2">${esc(a.title)}</h3>
             <p class="text-sm text-slate-600 whitespace-pre-line mb-3">${esc(a.details)}</p>
-            ${a.link ? `<a href="${esc(a.link)}" target="_blank" class="text-sm font-semibold text-blue-600 hover:underline">View Official Notice ↗</a>` : ""}
+            ${a.link ? `<a href="${esc(a.link)}" target="_blank" class="text-sm font-bold text-blue-600 hover:underline">View Official Notice ↗</a>` : ""}
           </div>`).join("")
-        : `<p class="text-center text-slate-400 py-10 bg-white rounded-2xl border border-slate-200">No admission info posted yet.</p>`;
+        : `<p class="text-center text-slate-400 py-10 bg-white rounded-3xl border border-slate-200">No admission info posted yet.</p>`;
     }
 
     // 6. HELP
@@ -766,9 +843,7 @@
         type: $("helpType").value, message: $("helpMessage").value.trim(),
         status: "Pending", createdAt: serverTimestamp()
       });
-      e.target.reset();
-      alert("Your request has been submitted!");
-      loadMyTickets();
+      e.target.reset(); alert("Your request has been submitted!"); loadMyTickets();
     });
 
     async function loadMyTickets() {
@@ -776,24 +851,15 @@
       const items = snap.docs.map((d) => d.data());
       $("myTicketsList").innerHTML = items.length
         ? items.map((t) => `
-          <div class="p-3.5 rounded-xl border border-slate-200 flex items-start justify-between gap-2">
-            <div>
-              <span class="text-xs font-bold text-slate-500">${esc(t.type)}</span>
-              <p class="text-slate-800 mt-0.5">${esc(t.message)}</p>
-            </div>
+          <div class="p-4 rounded-2xl border border-slate-200 flex items-start justify-between gap-2">
+            <div><span class="text-xs font-bold text-slate-500">${esc(t.type)}</span><p class="text-slate-800 mt-0.5">${esc(t.message)}</p></div>
             <span class="text-xs font-bold px-2.5 py-0.5 rounded-full shrink-0 ${t.status === "Resolved" ? "bg-emerald-100 text-emerald-700" : "bg-amber-100 text-amber-700"}">${esc(t.status)}</span>
           </div>`).join("")
         : `<p class="text-slate-400">No requests submitted yet.</p>`;
     }
 
-    // Init
-    if (student) {
-      updateHeader();
-      showMainScreen("portal");
-      switchTab("homeTab");
-    } else {
-      showMainScreen("entry");
-    }
+    if (student) { updateHeader(); showMainScreen("portal"); switchTab("homeTab"); }
+    else showMainScreen("entry");
   </script>
 </body>
 </html>
