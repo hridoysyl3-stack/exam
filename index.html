@@ -15,7 +15,7 @@
     .nav-btn.active {
       background-color: #0f172a;
       color: #ffffff;
-      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.15);
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.16);
     }
     .ring-progress {
       transition: stroke-dashoffset 0.8s ease-out;
@@ -26,25 +26,25 @@
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
   </style>
 </head>
-<body class="bg-slate-50 text-slate-900 min-h-screen flex flex-col antialiased">
+<body class="bg-slate-50 text-slate-900 min-h-screen flex flex-col antialiased selection:bg-blue-100 selection:text-blue-900">
 
   <!-- Top Navbar -->
-  <header class="bg-white/90 backdrop-blur-md border-b border-slate-200/80 sticky top-0 z-30">
-    <div class="max-w-5xl mx-auto px-4 h-16 flex items-center justify-between gap-3">
+  <header class="bg-white/95 backdrop-blur-md border-b border-slate-200/80 sticky top-0 z-30">
+    <div class="max-w-5xl mx-auto px-4 h-14 sm:h-16 flex items-center justify-between gap-2">
       <div class="flex items-center gap-2.5 shrink-0">
-        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-blue-600 to-indigo-600 text-white font-extrabold flex items-center justify-center text-lg shadow-sm">A</div>
+        <div class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-gradient-to-br from-blue-600 to-indigo-700 text-white font-extrabold flex items-center justify-center text-base sm:text-lg shadow-sm">A</div>
         <div>
           <h1 class="font-extrabold text-slate-900 leading-tight text-sm sm:text-base tracking-tight">Atomize Classroom</h1>
-          <p class="text-[11px] font-medium text-slate-500">MIST Admission Portal</p>
+          <p class="text-[10px] sm:text-[11px] font-medium text-slate-500">MIST Admission Portal</p>
         </div>
       </div>
 
-      <div id="studentBadge" class="hidden items-center gap-2.5">
-        <div class="text-right hidden sm:block">
-          <p id="navStudentName" class="text-sm font-bold text-slate-800 leading-tight"></p>
-          <p id="navStudentId" class="text-[11px] font-medium text-slate-500"></p>
+      <div id="studentBadge" class="hidden items-center gap-2 sm:gap-3">
+        <div class="text-right">
+          <p id="navStudentName" class="text-xs sm:text-sm font-bold text-slate-800 leading-tight max-w-[110px] sm:max-w-none truncate"></p>
+          <p id="navStudentId" class="text-[10px] sm:text-[11px] font-medium text-slate-500"></p>
         </div>
-        <button id="logoutBtn" class="text-xs font-semibold px-3 py-1.5 rounded-xl border border-slate-200 hover:bg-slate-100 text-slate-600 transition">
+        <button id="logoutBtn" class="text-xs font-semibold px-2.5 sm:px-3 py-1.5 rounded-xl border border-slate-200 hover:bg-slate-100 text-slate-600 transition shrink-0">
           Switch
         </button>
       </div>
@@ -52,7 +52,7 @@
 
     <!-- Clean Text-Only Navigation -->
     <nav id="portalNav" class="hidden border-t border-slate-100 bg-white overflow-x-auto no-scrollbar">
-      <div class="max-w-5xl mx-auto px-4 py-2.5 flex items-center gap-1.5 min-w-max">
+      <div class="max-w-5xl mx-auto px-4 py-2 flex items-center gap-1.5 min-w-max">
         <button data-tab="homeTab" class="nav-btn active px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold text-slate-600 hover:bg-slate-100 transition">Home</button>
         <button data-tab="examTab" class="nav-btn px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold text-slate-600 hover:bg-slate-100 transition">Exam</button>
         <button data-tab="resourceTab" class="nav-btn px-4 py-1.5 rounded-full text-xs sm:text-sm font-semibold text-slate-600 hover:bg-slate-100 transition">Resource</button>
@@ -62,23 +62,23 @@
     </nav>
   </header>
 
-  <main class="max-w-5xl w-full mx-auto px-4 py-6 flex-1">
+  <main class="max-w-5xl w-full mx-auto px-4 py-5 sm:py-7 flex-1">
 
     <!-- ENTRY VIEW -->
-    <section id="entryView" class="max-w-md mx-auto bg-white rounded-3xl shadow-sm border border-slate-200 p-7 sm:p-9 mt-8">
-      <div class="w-12 h-12 rounded-2xl bg-blue-50 text-blue-600 font-extrabold flex items-center justify-center text-2xl mb-4">A</div>
+    <section id="entryView" class="max-w-md mx-auto bg-white rounded-3xl shadow-sm border border-slate-200 p-6 sm:p-9 mt-6 sm:mt-10">
+      <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-blue-600 to-indigo-700 text-white font-extrabold flex items-center justify-center text-2xl mb-4 shadow-sm">A</div>
       <h2 class="text-2xl font-extrabold text-slate-900 mb-1">Welcome to Atomize</h2>
       <p class="text-sm text-slate-500 mb-6">Enter your name and phone number or roll to access exams and resources.</p>
       <form id="entryForm" class="space-y-4">
         <div>
           <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Full Name</label>
           <input id="inputName" type="text" required placeholder="e.g. Tanvir Ahmed"
-            class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-600 transition" />
+            class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-600 transition text-sm sm:text-base" />
         </div>
         <div>
           <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Phone Number or Roll</label>
           <input id="inputId" type="text" required placeholder="e.g. 017XXXXXXXX or 1024"
-            class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-600 transition" />
+            class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-600 transition text-sm sm:text-base" />
         </div>
         <button type="submit" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 rounded-xl shadow-sm transition">
           Enter Portal →
@@ -89,124 +89,140 @@
     <!-- PORTAL SHELL -->
     <div id="portalShell" class="hidden">
 
-      <!-- TAB 1: HOME (Final Exam Countdown + Progress + Upcoming Exams) -->
-      <section id="homeTab" class="portal-tab space-y-6">
+      <!-- TAB 1: HOME -->
+      <section id="homeTab" class="portal-tab space-y-5 sm:space-y-6">
 
-        <!-- Final Exam Countdown Banner -->
-        <div class="bg-gradient-to-r from-slate-900 via-blue-950 to-slate-900 rounded-3xl p-6 sm:p-7 text-white shadow-sm">
-          <div class="flex flex-col md:flex-row md:items-center justify-between gap-5">
+        <!-- Unified Deep Blue Welcome + Countdown Hero -->
+        <div class="bg-gradient-to-br from-slate-950 via-blue-950 to-indigo-950 rounded-3xl p-5 sm:p-7 text-white shadow-md border border-blue-900/40 space-y-5">
+          <!-- Top: Welcome Greeting -->
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div>
-              <p class="text-xs font-bold uppercase tracking-widest text-blue-300 mb-1">Final Exam Countdown</p>
-              <h2 id="countdownTitle" class="text-2xl sm:text-3xl font-extrabold">MIST Admission Test</h2>
-              <p id="countdownDateLabel" class="text-xs text-slate-300 mt-1">Target date loading...</p>
+              <p class="text-[11px] font-bold uppercase tracking-widest text-blue-300 mb-1">Welcome Back</p>
+              <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">Hello, <span id="heroStudentName" class="text-blue-200">Student</span></h2>
+              <p class="text-xs sm:text-sm text-slate-300 mt-1">Stay consistent, practice daily, and track your MIST readiness.</p>
             </div>
-            <div class="grid grid-cols-4 gap-2.5 sm:gap-3 text-center">
-              <div class="bg-white/10 backdrop-blur border border-white/15 rounded-2xl px-3 py-2.5 min-w-[64px]">
-                <p id="cdDays" class="text-2xl sm:text-3xl font-extrabold font-mono">00</p>
-                <p class="text-[10px] uppercase tracking-wider text-blue-200 font-semibold">Days</p>
+            <button id="heroExamBtn" class="w-full sm:w-auto bg-blue-600 hover:bg-blue-500 active:scale-[0.99] text-white text-sm font-bold px-5 py-2.5 rounded-xl shadow-sm transition shrink-0">
+              Go to Exams →
+            </button>
+          </div>
+
+          <!-- Divider -->
+          <div class="border-t border-white/10"></div>
+
+          <!-- Bottom: Final Exam Countdown -->
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div>
+              <p class="text-[11px] font-bold uppercase tracking-widest text-blue-300">Final Exam Countdown</p>
+              <h3 id="countdownTitle" class="text-lg sm:text-xl font-extrabold mt-0.5">MIST Admission Test</h3>
+              <p id="countdownDateLabel" class="text-[11px] sm:text-xs text-slate-300 mt-0.5">Target date loading...</p>
+            </div>
+            <div class="grid grid-cols-4 gap-2 sm:gap-3 text-center w-full md:w-auto">
+              <div class="bg-white/10 backdrop-blur-sm border border-white/15 rounded-2xl py-2.5 px-1 sm:px-3.5">
+                <p id="cdDays" class="text-xl sm:text-2xl font-extrabold font-mono leading-none">00</p>
+                <p class="text-[9px] sm:text-[10px] uppercase tracking-wider text-blue-200 font-semibold mt-1">Days</p>
               </div>
-              <div class="bg-white/10 backdrop-blur border border-white/15 rounded-2xl px-3 py-2.5 min-w-[64px]">
-                <p id="cdHours" class="text-2xl sm:text-3xl font-extrabold font-mono">00</p>
-                <p class="text-[10px] uppercase tracking-wider text-blue-200 font-semibold">Hours</p>
+              <div class="bg-white/10 backdrop-blur-sm border border-white/15 rounded-2xl py-2.5 px-1 sm:px-3.5">
+                <p id="cdHours" class="text-xl sm:text-2xl font-extrabold font-mono leading-none">00</p>
+                <p class="text-[9px] sm:text-[10px] uppercase tracking-wider text-blue-200 font-semibold mt-1">Hours</p>
               </div>
-              <div class="bg-white/10 backdrop-blur border border-white/15 rounded-2xl px-3 py-2.5 min-w-[64px]">
-                <p id="cdMins" class="text-2xl sm:text-3xl font-extrabold font-mono">00</p>
-                <p class="text-[10px] uppercase tracking-wider text-blue-200 font-semibold">Mins</p>
+              <div class="bg-white/10 backdrop-blur-sm border border-white/15 rounded-2xl py-2.5 px-1 sm:px-3.5">
+                <p id="cdMins" class="text-xl sm:text-2xl font-extrabold font-mono leading-none">00</p>
+                <p class="text-[9px] sm:text-[10px] uppercase tracking-wider text-blue-200 font-semibold mt-1">Mins</p>
               </div>
-              <div class="bg-white/10 backdrop-blur border border-white/15 rounded-2xl px-3 py-2.5 min-w-[64px]">
-                <p id="cdSecs" class="text-2xl sm:text-3xl font-extrabold font-mono">00</p>
-                <p class="text-[10px] uppercase tracking-wider text-blue-200 font-semibold">Secs</p>
+              <div class="bg-white/10 backdrop-blur-sm border border-white/15 rounded-2xl py-2.5 px-1 sm:px-3.5">
+                <p id="cdSecs" class="text-xl sm:text-2xl font-extrabold font-mono leading-none">00</p>
+                <p class="text-[9px] sm:text-[10px] uppercase tracking-wider text-blue-200 font-semibold mt-1">Secs</p>
               </div>
             </div>
           </div>
         </div>
 
         <!-- Performance Overview -->
-        <div class="bg-white rounded-3xl border border-slate-200/90 p-6 shadow-sm">
-          <div class="flex flex-col sm:flex-row items-center gap-6">
-            <div class="relative w-32 h-32 shrink-0 flex items-center justify-center">
-              <svg class="w-32 h-32" viewBox="0 0 120 120">
+        <div class="bg-white rounded-3xl border border-slate-200/90 p-5 sm:p-6 shadow-sm">
+          <div class="flex flex-col sm:flex-row items-center gap-5 sm:gap-6">
+            <div class="relative w-28 h-28 sm:w-32 sm:h-32 shrink-0 flex items-center justify-center">
+              <svg class="w-full h-full" viewBox="0 0 120 120">
                 <circle cx="60" cy="60" r="50" fill="none" stroke="#f1f5f9" stroke-width="11" />
                 <circle id="progressRing" cx="60" cy="60" r="50" fill="none" stroke="#2563eb" stroke-width="11"
                   stroke-linecap="round" stroke-dasharray="314.16" stroke-dashoffset="314.16" class="ring-progress" />
               </svg>
               <div class="absolute inset-0 flex flex-col items-center justify-center">
-                <span id="statAvg" class="text-2xl font-extrabold text-slate-900">0%</span>
-                <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Avg Score</span>
+                <span id="statAvg" class="text-xl sm:text-2xl font-extrabold text-slate-900">0%</span>
+                <span class="text-[9px] sm:text-[10px] font-bold uppercase tracking-wider text-slate-400">Avg Score</span>
               </div>
             </div>
-            <div class="flex-1 w-full">
-              <h3 class="text-lg font-extrabold text-slate-900 mb-1">My Performance</h3>
+
+            <div class="flex-1 w-full text-center sm:text-left">
+              <h3 class="text-base sm:text-lg font-extrabold text-slate-900 mb-0.5">My Performance</h3>
               <p id="perfStatusText" class="text-xs text-slate-500 mb-4">Complete exams to unlock your performance insights.</p>
-              <div class="grid grid-cols-3 gap-3">
-                <div class="bg-slate-50 border border-slate-200/80 rounded-2xl p-3.5 text-center sm:text-left">
-                  <p class="text-[11px] font-semibold text-slate-500">Exams Taken</p>
-                  <p id="statExams" class="text-xl font-extrabold text-slate-900 mt-0.5">0</p>
+              <div class="grid grid-cols-3 gap-2 sm:gap-3">
+                <div class="bg-slate-50 border border-slate-200/80 rounded-2xl p-2.5 sm:p-3.5 text-center sm:text-left">
+                  <p class="text-[10px] sm:text-[11px] font-semibold text-slate-500">Exams Taken</p>
+                  <p id="statExams" class="text-lg sm:text-xl font-extrabold text-slate-900 mt-0.5">0</p>
                 </div>
-                <div class="bg-emerald-50/70 border border-emerald-200/80 rounded-2xl p-3.5 text-center sm:text-left">
-                  <p class="text-[11px] font-semibold text-emerald-700">Best Score</p>
-                  <p id="statBest" class="text-xl font-extrabold text-emerald-700 mt-0.5">—</p>
+                <div class="bg-emerald-50/70 border border-emerald-200/80 rounded-2xl p-2.5 sm:p-3.5 text-center sm:text-left">
+                  <p class="text-[10px] sm:text-[11px] font-semibold text-emerald-700">Best Score</p>
+                  <p id="statBest" class="text-lg sm:text-xl font-extrabold text-emerald-700 mt-0.5">—</p>
                 </div>
-                <div class="bg-blue-50/70 border border-blue-200/80 rounded-2xl p-3.5 text-center sm:text-left">
-                  <p class="text-[11px] font-semibold text-blue-700">Total Correct</p>
-                  <p id="statTotalCorrect" class="text-xl font-extrabold text-blue-700 mt-0.5">0</p>
+                <div class="bg-blue-50/70 border border-blue-200/80 rounded-2xl p-2.5 sm:p-3.5 text-center sm:text-left">
+                  <p class="text-[10px] sm:text-[11px] font-semibold text-blue-700">Total Correct</p>
+                  <p id="statTotalCorrect" class="text-lg sm:text-xl font-extrabold text-blue-700 mt-0.5">0</p>
                 </div>
               </div>
             </div>
           </div>
         </div>
 
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-          <!-- Upcoming Exams (Clickable for Details) -->
-          <div class="lg:col-span-5 bg-white rounded-3xl border border-slate-200/90 p-6 shadow-sm">
-            <div class="flex items-center justify-between mb-5">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6">
+          <!-- Upcoming Exams -->
+          <div class="lg:col-span-5 bg-white rounded-3xl border border-slate-200/90 p-5 sm:p-6 shadow-sm">
+            <div class="flex items-center justify-between mb-4">
               <h3 class="font-extrabold text-slate-900 text-base">Upcoming Exams</h3>
               <span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-blue-50 text-blue-700">Scheduled</span>
             </div>
-            <div id="upcomingExamList" class="relative pl-4 border-l-2 border-slate-200 space-y-4 text-sm text-slate-500">
+            <div id="upcomingExamList" class="relative pl-4 border-l-2 border-slate-200 space-y-3.5 text-sm text-slate-500">
               Loading upcoming exams...
             </div>
           </div>
 
-          <!-- Visual Progress History -->
-          <div class="lg:col-span-7 bg-white rounded-3xl border border-slate-200/90 p-6 shadow-sm">
-            <div class="flex items-center justify-between mb-5">
+          <!-- Recent Progress -->
+          <div class="lg:col-span-7 bg-white rounded-3xl border border-slate-200/90 p-5 sm:p-6 shadow-sm">
+            <div class="flex items-center justify-between mb-4">
               <h3 class="font-extrabold text-slate-900 text-base">Recent Exam Progress</h3>
               <span class="text-[11px] font-semibold text-slate-400">Latest Attempts</span>
             </div>
-            <div id="progressList" class="space-y-4 text-sm text-slate-500">Loading history...</div>
+            <div id="progressList" class="space-y-3 text-sm text-slate-500">Loading history...</div>
           </div>
         </div>
       </section>
 
-      <!-- TAB 2: EXAM (Today's Exam + 4 Categories) -->
-      <section id="examTab" class="portal-tab hidden space-y-8">
-        <div class="flex items-center justify-between">
+      <!-- TAB 2: EXAM -->
+      <section id="examTab" class="portal-tab hidden space-y-7">
+        <div class="flex items-center justify-between gap-2">
           <div>
-            <h2 class="text-2xl font-extrabold text-slate-900">Exams</h2>
-            <p class="text-sm text-slate-500">Click any exam to view syllabus, marking rules, and start.</p>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">Exams</h2>
+            <p class="text-xs sm:text-sm text-slate-500">Tap any exam to view syllabus, marking rules, and start.</p>
           </div>
-          <button id="refreshExamsBtn" class="text-xs font-bold px-3.5 py-2 rounded-xl bg-white border border-slate-200 hover:bg-slate-100 text-slate-700">Refresh</button>
+          <button id="refreshExamsBtn" class="text-xs font-bold px-3.5 py-2 rounded-xl bg-white border border-slate-200 hover:bg-slate-100 text-slate-700 shrink-0">Refresh</button>
         </div>
 
-        <!-- Today's Exam Highlight -->
+        <!-- Today's Exam -->
         <div id="todaysExamSection" class="hidden space-y-3">
           <div class="flex items-center gap-2">
             <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
-            <h3 class="text-lg font-extrabold text-slate-900">Today's Exam</h3>
+            <h3 class="text-base sm:text-lg font-extrabold text-slate-900">Today's Exam</h3>
           </div>
           <div id="todaysExamGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
         </div>
 
-        <!-- Categorized Sections -->
-        <div id="categorizedExamsContainer" class="space-y-8"></div>
+        <div id="categorizedExamsContainer" class="space-y-7"></div>
       </section>
 
       <!-- TAB 3: RESOURCE -->
       <section id="resourceTab" class="portal-tab hidden space-y-5">
         <div>
-          <h2 class="text-2xl font-extrabold text-slate-900">Study Resources</h2>
-          <p class="text-sm text-slate-500">Suggestions, previous year questions, important topics, and MIST demo khata.</p>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">Study Resources</h2>
+          <p class="text-xs sm:text-sm text-slate-500">Suggestions, previous year questions, important topics, and MIST demo khata.</p>
         </div>
         <div class="flex flex-wrap gap-2" id="resourceFilters">
           <button data-cat="ALL" class="res-filter bg-slate-900 text-white text-xs font-bold px-4 py-2 rounded-full">All</button>
@@ -221,17 +237,17 @@
       <!-- TAB 4: ADMISSION INFO -->
       <section id="admissionTab" class="portal-tab hidden space-y-5">
         <div>
-          <h2 class="text-2xl font-extrabold text-slate-900">Admission Information</h2>
-          <p class="text-sm text-slate-500">MIST and university admission circulars, eligibility, and key dates.</p>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900">Admission Information</h2>
+          <p class="text-xs sm:text-sm text-slate-500">MIST and university admission circulars, eligibility, and key dates.</p>
         </div>
         <div id="admissionList" class="space-y-4"></div>
       </section>
 
       <!-- TAB 5: HELP -->
       <section id="helpTab" class="portal-tab hidden space-y-6">
-        <div class="bg-white rounded-3xl border border-slate-200 p-6 shadow-sm">
-          <h2 class="text-xl font-extrabold text-slate-900 mb-1">Help & Support / অভিযোগ</h2>
-          <p class="text-sm text-slate-500 mb-4">Kono technical problem, question error, ba ovijog thakle ekhane janaw.</p>
+        <div class="bg-white rounded-3xl border border-slate-200 p-5 sm:p-6 shadow-sm">
+          <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 mb-1">Help & Support / অভিযোগ</h2>
+          <p class="text-xs sm:text-sm text-slate-500 mb-4">Kono technical problem, question error, ba ovijog thakle ekhane janaw.</p>
           <form id="helpForm" class="space-y-3">
             <div>
               <label class="text-xs font-bold text-slate-500">Category</label>
@@ -247,10 +263,10 @@
               <textarea id="helpMessage" rows="3" required placeholder="Write your problem or message clearly..."
                 class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-slate-200 bg-slate-50 mt-1"></textarea>
             </div>
-            <button type="submit" class="bg-slate-900 hover:bg-blue-600 text-white text-sm font-bold px-6 py-2.5 rounded-xl">Submit Request</button>
+            <button type="submit" class="w-full sm:w-auto bg-slate-900 hover:bg-blue-600 text-white text-sm font-bold px-6 py-2.5 rounded-xl transition">Submit Request</button>
           </form>
         </div>
-        <div class="bg-white rounded-3xl border border-slate-200 p-6 shadow-sm">
+        <div class="bg-white rounded-3xl border border-slate-200 p-5 sm:p-6 shadow-sm">
           <h3 class="font-extrabold text-slate-900 mb-3">My Submitted Requests</h3>
           <div id="myTicketsList" class="space-y-2.5 text-sm text-slate-500">No requests yet.</div>
         </div>
@@ -258,36 +274,36 @@
     </div>
 
     <!-- EXAM DETAILS MODAL -->
-    <div id="examModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
-      <div class="bg-white rounded-3xl shadow-2xl max-w-lg w-full overflow-hidden border border-slate-200">
-        <div class="bg-gradient-to-r from-slate-900 via-blue-950 to-slate-900 p-6 text-white relative">
+    <div id="examModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
+      <div class="bg-white rounded-t-3xl sm:rounded-3xl shadow-2xl max-w-lg w-full overflow-hidden border border-slate-200">
+        <div class="bg-gradient-to-br from-slate-950 via-blue-950 to-indigo-950 p-5 sm:p-6 text-white relative">
           <button id="closeModalBtn" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-lg">&times;</button>
-          <div class="flex flex-wrap items-center gap-2 mb-2">
+          <div class="flex flex-wrap items-center gap-2 mb-2 pr-8">
             <span id="modalExamNo" class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-blue-500/30 text-blue-200 border border-blue-400/30"></span>
             <span id="modalCategory" class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-white/10 text-slate-200"></span>
           </div>
-          <h3 id="modalTitle" class="text-2xl font-extrabold leading-snug"></h3>
+          <h3 id="modalTitle" class="text-xl sm:text-2xl font-extrabold leading-snug"></h3>
           <p id="modalSubject" class="text-xs text-blue-200 mt-1 font-medium"></p>
         </div>
 
-        <div class="p-6 space-y-5">
-          <div class="grid grid-cols-3 gap-3">
-            <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3.5 text-center">
-              <p class="text-[11px] font-bold uppercase text-slate-400">Questions</p>
-              <p id="modalQs" class="text-lg font-extrabold text-slate-900 mt-0.5"></p>
+        <div class="p-5 sm:p-6 space-y-4 sm:space-y-5">
+          <div class="grid grid-cols-3 gap-2.5 sm:gap-3">
+            <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3 text-center">
+              <p class="text-[10px] sm:text-[11px] font-bold uppercase text-slate-400">Questions</p>
+              <p id="modalQs" class="text-base sm:text-lg font-extrabold text-slate-900 mt-0.5"></p>
             </div>
-            <div class="bg-blue-50/70 border border-blue-200/80 rounded-2xl p-3.5 text-center">
-              <p class="text-[11px] font-bold uppercase text-blue-500">Duration</p>
-              <p id="modalDuration" class="text-lg font-extrabold text-blue-700 mt-0.5"></p>
+            <div class="bg-blue-50/70 border border-blue-200/80 rounded-2xl p-3 text-center">
+              <p class="text-[10px] sm:text-[11px] font-bold uppercase text-blue-500">Duration</p>
+              <p id="modalDuration" class="text-base sm:text-lg font-extrabold text-blue-700 mt-0.5"></p>
             </div>
-            <div id="modalNegBox" class="bg-rose-50/70 border border-rose-200/80 rounded-2xl p-3.5 text-center">
-              <p class="text-[11px] font-bold uppercase text-rose-500">Neg. Mark</p>
-              <p id="modalNeg" class="text-lg font-extrabold text-rose-700 mt-0.5"></p>
+            <div id="modalNegBox" class="bg-rose-50/70 border border-rose-200/80 rounded-2xl p-3 text-center">
+              <p class="text-[10px] sm:text-[11px] font-bold uppercase text-rose-500">Neg. Mark</p>
+              <p id="modalNeg" class="text-base sm:text-lg font-extrabold text-rose-700 mt-0.5"></p>
             </div>
           </div>
 
           <div class="bg-slate-50 rounded-2xl p-4 border border-slate-200">
-            <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1">Chapters Covered</p>
+            <p class="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1">Chapters Covered</p>
             <p id="modalChapters" class="text-sm font-semibold text-slate-800"></p>
           </div>
 
@@ -303,8 +319,8 @@
 
     <!-- ACTIVE EXAM VIEW -->
     <section id="examView" class="hidden">
-      <div class="sticky top-16 z-20 bg-white/95 backdrop-blur border border-slate-200 rounded-2xl p-4 sm:p-5 mb-6 shadow-sm">
-        <div class="flex flex-wrap items-start justify-between gap-3">
+      <div class="sticky top-14 sm:top-16 z-20 bg-white/95 backdrop-blur border border-slate-200 rounded-2xl p-4 sm:p-5 mb-5 shadow-sm">
+        <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
           <div class="space-y-1">
             <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs sm:text-sm">
               <span class="font-extrabold text-blue-600">Exam No: <span id="activeExamNo" class="text-slate-900"></span></span>
@@ -318,9 +334,9 @@
               <span id="examNegBadge" class="ml-2 text-rose-600 font-semibold"></span>
             </p>
           </div>
-          <div class="flex items-center gap-3">
-            <div id="timerBox" class="px-3.5 py-1.5 rounded-xl bg-slate-100 font-mono font-extrabold text-lg text-slate-900">20:00</div>
-            <button id="submitExamBtn" class="bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm px-4 py-2 rounded-xl">Submit</button>
+          <div class="flex items-center justify-between sm:justify-end gap-3 pt-2 sm:pt-0 border-t sm:border-t-0 border-slate-100">
+            <div id="timerBox" class="px-3.5 py-1.5 rounded-xl bg-slate-100 font-mono font-extrabold text-base sm:text-lg text-slate-900">20:00</div>
+            <button id="submitExamBtn" class="bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs sm:text-sm px-4 py-2 rounded-xl">Submit</button>
           </div>
         </div>
         <div class="w-full h-1.5 bg-slate-100 rounded-full overflow-hidden mt-3">
@@ -328,9 +344,9 @@
         </div>
       </div>
 
-      <div id="questionsContainer" class="space-y-5"></div>
+      <div id="questionsContainer" class="space-y-4 sm:space-y-5"></div>
       <div class="mt-8 flex justify-end">
-        <button id="submitExamBottomBtn" class="bg-blue-600 hover:bg-blue-700 text-white font-bold px-6 py-3 rounded-xl shadow-sm">Finish & Submit Exam</button>
+        <button id="submitExamBottomBtn" class="w-full sm:w-auto bg-blue-600 hover:bg-blue-700 text-white font-bold px-6 py-3 rounded-xl shadow-sm">Finish & Submit Exam</button>
       </div>
     </section>
 
@@ -338,17 +354,17 @@
     <section id="resultView" class="hidden">
       <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-6 sm:p-8 mb-6 text-center">
         <p id="resultChapterTitle" class="text-sm font-bold text-blue-600 mb-1"></p>
-        <h2 class="text-3xl font-extrabold text-slate-900 mb-2">Exam Completed!</h2>
-        <div class="text-5xl font-extrabold text-blue-600 my-4">
-          <span id="resScore">0</span><span class="text-2xl text-slate-400"> / <span id="resTotal">20</span></span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mb-2">Exam Completed!</h2>
+        <div class="text-4xl sm:text-5xl font-extrabold text-blue-600 my-4">
+          <span id="resScore">0</span><span class="text-xl sm:text-2xl text-slate-400"> / <span id="resTotal">20</span></span>
         </div>
-        <div class="grid grid-cols-3 gap-3 max-w-md mx-auto my-6">
-          <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-3"><p class="text-xs text-emerald-700 font-bold">Correct</p><p id="resCorrect" class="text-xl font-extrabold text-emerald-700">0</p></div>
-          <div class="bg-rose-50 border border-rose-200 rounded-2xl p-3"><p class="text-xs text-rose-700 font-bold">Wrong</p><p id="resWrong" class="text-xl font-extrabold text-rose-700">0</p></div>
-          <div class="bg-slate-100 border border-slate-200 rounded-2xl p-3"><p class="text-xs text-slate-600 font-bold">Skipped</p><p id="resSkipped" class="text-xl font-extrabold text-slate-700">0</p></div>
+        <div class="grid grid-cols-3 gap-2.5 sm:gap-3 max-w-md mx-auto my-6">
+          <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-3"><p class="text-[11px] text-emerald-700 font-bold">Correct</p><p id="resCorrect" class="text-xl font-extrabold text-emerald-700">0</p></div>
+          <div class="bg-rose-50 border border-rose-200 rounded-2xl p-3"><p class="text-[11px] text-rose-700 font-bold">Wrong</p><p id="resWrong" class="text-xl font-extrabold text-rose-700">0</p></div>
+          <div class="bg-slate-100 border border-slate-200 rounded-2xl p-3"><p class="text-[11px] text-slate-600 font-bold">Skipped</p><p id="resSkipped" class="text-xl font-extrabold text-slate-700">0</p></div>
         </div>
-        <p id="resTimeTaken" class="text-sm text-slate-500 mb-6"></p>
-        <div class="flex flex-wrap justify-center gap-3">
+        <p id="resTimeTaken" class="text-xs sm:text-sm text-slate-500 mb-6"></p>
+        <div class="flex flex-col sm:flex-row justify-center gap-3">
           <button id="retakeBtn" class="bg-blue-600 hover:bg-blue-700 text-white font-bold px-5 py-2.5 rounded-xl">Retake (New Questions)</button>
           <button id="backToPortalBtn" class="border border-slate-200 hover:bg-slate-100 text-slate-700 font-bold px-5 py-2.5 rounded-xl">Back to Portal</button>
         </div>
@@ -417,6 +433,7 @@
       if (student) {
         $("navStudentName").textContent = student.name;
         $("navStudentId").textContent = `ID: ${student.rawId}`;
+        $("heroStudentName").textContent = student.name;
         $("studentBadge").classList.remove("hidden");
         $("studentBadge").classList.add("flex");
       } else {
@@ -426,6 +443,7 @@
     }
 
     document.querySelectorAll(".nav-btn").forEach((btn) => btn.addEventListener("click", () => switchTab(btn.dataset.tab)));
+    $("heroExamBtn").addEventListener("click", () => switchTab("examTab"));
 
     function switchTab(tabId) {
       document.querySelectorAll(".portal-tab").forEach((t) => t.classList.toggle("hidden", t.id !== tabId));
@@ -483,11 +501,10 @@
       } catch (e) { console.error(e); }
     }
 
-    // 1. HOME (Countdown + Progress + Upcoming Exams)
+    // 1. HOME
     async function loadHome() {
       loadCountdown();
 
-      // Upcoming Exams (Scheduled for future)
       const chSnap = await getDocs(query(collection(db, "chapters"), where("active", "==", true)));
       const allActive = chSnap.docs.map((d) => ({ id: d.id, ...d.data() }));
       const upcoming = allActive
@@ -504,21 +521,20 @@
           div.innerHTML = `
             <span class="absolute -left-[23px] top-1.5 w-3 h-3 rounded-full bg-blue-600 ring-4 ring-blue-100"></span>
             <div class="bg-slate-50 hover:bg-blue-50/60 hover:border-blue-300 transition rounded-2xl p-3.5 border border-slate-200/80">
-              <div class="flex items-center justify-between gap-2 mb-1">
+              <div class="flex flex-wrap items-center justify-between gap-1.5 mb-1">
                 <span class="text-[11px] font-bold px-2 py-0.5 rounded-md bg-blue-100 text-blue-700">${esc(ch.examNo || "Exam")}</span>
                 <span class="text-[11px] font-bold text-slate-500">${dt}</span>
               </div>
               <p class="font-bold text-slate-900 text-sm">${esc(ch.title)}</p>
-              <p class="text-xs text-slate-500 mt-0.5">${esc(ch.subject || "")} • Click for details →</p>
+              <p class="text-xs text-slate-500 mt-0.5">${esc(ch.subject || "")} • Tap for details →</p>
             </div>`;
           div.addEventListener("click", () => openExamModal(ch));
           upList.appendChild(div);
         });
       } else {
-        upList.innerHTML = `<p class="text-slate-400">No upcoming scheduled exams right now.</p>`;
+        upList.innerHTML = `<p class="text-slate-400 text-xs">No upcoming scheduled exams right now.</p>`;
       }
 
-      // Progress Ring + Visual Bars
       const pSnap = await getDocs(query(collection(db, "results"), where("studentCleanId", "==", student.id)));
       const res = pSnap.docs.map((d) => d.data()).sort((a, b) => (b.submittedAt?.seconds || 0) - (a.submittedAt?.seconds || 0));
       $("statExams").textContent = res.length;
@@ -544,8 +560,8 @@
           return `
             <div class="p-3.5 rounded-2xl border border-slate-200/80 bg-slate-50/50">
               <div class="flex items-center justify-between gap-2 mb-1.5">
-                <div><p class="font-bold text-slate-900 text-sm">${esc(r.chapterTitle)}</p><p class="text-[11px] text-slate-400">${dt}</p></div>
-                <div class="text-right"><span class="font-extrabold text-slate-900 text-sm">${r.score}/${r.total}</span><span class="ml-1.5 text-[11px] font-bold text-slate-500">(${pct}%)</span></div>
+                <div class="min-w-0"><p class="font-bold text-slate-900 text-sm truncate">${esc(r.chapterTitle)}</p><p class="text-[11px] text-slate-400">${dt}</p></div>
+                <div class="text-right shrink-0"><span class="font-extrabold text-slate-900 text-sm">${r.score}/${r.total}</span><span class="ml-1 text-[11px] font-bold text-slate-500">(${pct}%)</span></div>
               </div>
               <div class="w-full h-2 bg-slate-200/80 rounded-full overflow-hidden"><div class="h-full ${barColor} rounded-full" style="width: ${pct}%"></div></div>
             </div>`;
@@ -553,11 +569,11 @@
       } else {
         $("statAvg").textContent = "0%"; $("statBest").textContent = "—"; $("statTotalCorrect").textContent = "0";
         $("progressRing").style.strokeDashoffset = circumference;
-        $("progressList").innerHTML = `<p class="text-slate-400">No exams completed yet. Go to the Exam tab to start!</p>`;
+        $("progressList").innerHTML = `<p class="text-slate-400 text-xs">No exams completed yet. Go to the Exam tab to start!</p>`;
       }
     }
 
-    // 2. EXAMS (Today's Exam + 4 Categories)
+    // 2. EXAMS
     const CATEGORIES = [
       { key: "Chapter-wise Exam", sub: "Exam 1–10" },
       { key: "Subject-wise Exam", sub: "Exam 11–14" },
@@ -571,8 +587,8 @@
       const card = document.createElement("div");
       card.className = `group bg-white rounded-3xl border ${highlightToday ? "border-blue-400 ring-2 ring-blue-100" : "border-slate-200"} p-5 shadow-sm hover:border-blue-500 hover:shadow-md transition cursor-pointer flex flex-col justify-between`;
       const statusBadge = future
-        ? `<span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800">Starts ${new Date(ch.publishAt).toLocaleString([], { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" })}</span>`
-        : `<span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-700">Live</span>`;
+        ? `<span class="text-[10px] sm:text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800">Starts ${new Date(ch.publishAt).toLocaleString([], { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" })}</span>`
+        : `<span class="text-[10px] sm:text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-700">Live</span>`;
 
       card.innerHTML = `
         <div>
@@ -580,7 +596,7 @@
             <span class="text-xs font-extrabold px-3 py-1 rounded-full bg-blue-50 text-blue-700">${esc(ch.examNo || "Exam")}</span>
             ${statusBadge}
           </div>
-          <h3 class="text-lg font-extrabold text-slate-900 group-hover:text-blue-600 transition mb-0.5">${esc(ch.title)}</h3>
+          <h3 class="text-base sm:text-lg font-extrabold text-slate-900 group-hover:text-blue-600 transition mb-0.5">${esc(ch.title)}</h3>
           <p class="text-xs font-semibold text-slate-500 mb-2">${esc(ch.subject || "General")}</p>
           <p class="text-xs text-slate-400 mb-4 line-clamp-2">${esc(ch.chaptersCovered || ch.title)}</p>
         </div>
@@ -600,7 +616,6 @@
       const snap = await getDocs(query(collection(db, "chapters"), where("active", "==", true)));
       const list = snap.docs.map((d) => ({ id: d.id, ...d.data() })).sort((a, b) => (a.createdAt?.seconds || 0) - (b.createdAt?.seconds || 0));
 
-      // Today's Exam
       const todays = list.filter((ch) => isExamToday(ch));
       if (todays.length) {
         $("todaysExamSection").classList.remove("hidden");
@@ -608,7 +623,6 @@
         todays.forEach((ch) => $("todaysExamGrid").appendChild(buildExamCard(ch, true)));
       }
 
-      // Categories
       container.innerHTML = "";
       CATEGORIES.forEach((cat) => {
         const items = list.filter((ch) => (ch.category || "Chapter-wise Exam") === cat.key);
@@ -616,7 +630,7 @@
         sec.className = "space-y-3";
         sec.innerHTML = `
           <div class="flex items-baseline justify-between border-b border-slate-200 pb-2">
-            <h3 class="text-lg font-extrabold text-slate-900">${cat.key}</h3>
+            <h3 class="text-base sm:text-lg font-extrabold text-slate-900">${cat.key}</h3>
             <span class="text-xs font-semibold text-slate-400">${cat.sub}</span>
           </div>
           <div class="cat-grid grid grid-cols-1 md:grid-cols-2 gap-4"></div>`;
@@ -640,8 +654,8 @@
       $("modalDuration").textContent = `${ch.duration || 20} Min`;
       $("modalNeg").textContent = ch.negMark > 0 ? `-${ch.negMark}` : "None";
       $("modalNegBox").className = ch.negMark > 0
-        ? "bg-rose-50/70 border border-rose-200/80 rounded-2xl p-3.5 text-center"
-        : "bg-emerald-50/70 border border-emerald-200/80 rounded-2xl p-3.5 text-center";
+        ? "bg-rose-50/70 border border-rose-200/80 rounded-2xl p-3 text-center"
+        : "bg-emerald-50/70 border border-emerald-200/80 rounded-2xl p-3 text-center";
 
       const startBtn = $("confirmStartExamBtn");
       const notice = $("modalScheduleNotice");
@@ -713,8 +727,8 @@
       const box = $("timerBox");
       box.textContent = `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
       box.className = timeRemainingSec <= 120
-        ? "px-3.5 py-1.5 rounded-xl bg-rose-100 font-mono font-extrabold text-lg text-rose-700 animate-pulse"
-        : "px-3.5 py-1.5 rounded-xl bg-slate-100 font-mono font-extrabold text-lg text-slate-900";
+        ? "px-3.5 py-1.5 rounded-xl bg-rose-100 font-mono font-extrabold text-base sm:text-lg text-rose-700 animate-pulse"
+        : "px-3.5 py-1.5 rounded-xl bg-slate-100 font-mono font-extrabold text-base sm:text-lg text-slate-900";
     }
 
     function updateExamProgress() {
@@ -728,19 +742,19 @@
       const labels = ["A", "B", "C", "D"];
       examQuestions.forEach((q, idx) => {
         const card = document.createElement("div");
-        card.className = "bg-white rounded-3xl border border-slate-200 p-5 sm:p-6 shadow-sm";
+        card.className = "bg-white rounded-3xl border border-slate-200 p-4 sm:p-6 shadow-sm";
         card.innerHTML = `
           <div class="flex items-start justify-between gap-2 mb-3">
             <div class="flex items-start gap-2.5">
               <span class="px-2.5 py-0.5 rounded-lg bg-slate-100 text-slate-700 font-bold text-xs shrink-0 mt-0.5">Q${idx + 1}</span>
-              <div class="text-slate-900 font-medium text-base leading-relaxed">${esc(q.text)}</div>
+              <div class="text-slate-900 font-medium text-sm sm:text-base leading-relaxed">${esc(q.text)}</div>
             </div>
             <button type="button" class="clear-btn hidden text-xs font-semibold text-slate-400 hover:text-rose-600 shrink-0">Clear</button>
           </div>
           ${q.image ? `<div class="my-3"><img src="${q.image}" class="max-h-60 rounded-xl border border-slate-200 object-contain" /></div>` : ""}
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-3">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-3 mt-3">
             ${(q.options || []).map((opt, optIdx) => `
-              <label class="option-label flex items-start gap-3 p-3.5 rounded-2xl border border-slate-200 hover:border-blue-400 cursor-pointer transition">
+              <label class="option-label flex items-start gap-3 p-3 sm:p-3.5 rounded-2xl border border-slate-200 hover:border-blue-400 cursor-pointer transition">
                 <input type="radio" name="q_${idx}" value="${optIdx}" class="mt-1 accent-blue-600 w-4 h-4 shrink-0" />
                 <span class="font-bold text-slate-500 text-sm">${labels[optIdx]}.</span>
                 <span class="text-slate-800 text-sm sm:text-base">${esc(opt)}</span>
@@ -808,10 +822,10 @@
           : `<span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-700">✗ Wrong</span>`;
 
         const card = document.createElement("div");
-        card.className = "bg-white rounded-3xl border border-slate-200 p-5 shadow-sm";
+        card.className = "bg-white rounded-3xl border border-slate-200 p-4 sm:p-5 shadow-sm";
         card.innerHTML = `
           <div class="flex items-center justify-between mb-2"><span class="text-xs font-bold text-slate-500">Question ${idx + 1}</span>${badge}</div>
-          <div class="text-slate-900 font-medium mb-3">${esc(q.text)}</div>
+          <div class="text-slate-900 font-medium text-sm sm:text-base mb-3">${esc(q.text)}</div>
           ${q.image ? `<img src="${q.image}" class="max-h-56 rounded-xl border border-slate-200 my-3 object-contain" />` : ""}
           <div class="space-y-2">
             ${(q.options || []).map((o, i) => {
@@ -821,7 +835,7 @@
               return `<div class="flex items-center gap-2.5 p-3 rounded-xl border ${cls} text-sm"><span class="font-bold">${labels[i]}.</span><span>${esc(o)}</span>${tag}</div>`;
             }).join("")}
           </div>
-          ${q.explanation ? `<div class="mt-3 p-3.5 rounded-xl bg-blue-50 border border-blue-100 text-sm text-slate-700"><strong class="text-blue-800">Explanation:</strong> ${esc(q.explanation)}</div>` : ""}`;
+          ${q.explanation ? `<div class="mt-3 p-3.5 rounded-xl bg-blue-50 border border-blue-100 text-xs sm:text-sm text-slate-700"><strong class="text-blue-800">Explanation:</strong> ${esc(q.explanation)}</div>` : ""}`;
         review.appendChild(card);
       });
       renderMath(review); showMainScreen("result");
@@ -862,10 +876,10 @@
       const items = snap.docs.map((d) => d.data());
       $("admissionList").innerHTML = items.length
         ? items.map((a) => `
-          <div class="bg-white rounded-3xl border border-slate-200 p-6 shadow-sm">
+          <div class="bg-white rounded-3xl border border-slate-200 p-5 sm:p-6 shadow-sm">
             <span class="text-xs font-bold px-3 py-1 rounded-full bg-emerald-50 text-emerald-700">${esc(a.university || "MIST")}</span>
-            <h3 class="text-lg font-extrabold text-slate-900 mt-3 mb-2">${esc(a.title)}</h3>
-            <p class="text-sm text-slate-600 whitespace-pre-line mb-3">${esc(a.details)}</p>
+            <h3 class="text-base sm:text-lg font-extrabold text-slate-900 mt-3 mb-2">${esc(a.title)}</h3>
+            <p class="text-xs sm:text-sm text-slate-600 whitespace-pre-line mb-3">${esc(a.details)}</p>
             ${a.link ? `<a href="${esc(a.link)}" target="_blank" class="text-sm font-bold text-blue-600 hover:underline">View Official Notice ↗</a>` : ""}
           </div>`).join("")
         : `<p class="text-center text-slate-400 py-10 bg-white rounded-3xl border border-slate-200">No admission info posted yet.</p>`;
@@ -888,10 +902,10 @@
       $("myTicketsList").innerHTML = items.length
         ? items.map((t) => `
           <div class="p-4 rounded-2xl border border-slate-200 flex items-start justify-between gap-2">
-            <div><span class="text-xs font-bold text-slate-500">${esc(t.type)}</span><p class="text-slate-800 mt-0.5">${esc(t.message)}</p></div>
+            <div><span class="text-xs font-bold text-slate-500">${esc(t.type)}</span><p class="text-slate-800 mt-0.5 text-sm">${esc(t.message)}</p></div>
             <span class="text-xs font-bold px-2.5 py-0.5 rounded-full shrink-0 ${t.status === "Resolved" ? "bg-emerald-100 text-emerald-700" : "bg-amber-100 text-amber-700"}">${esc(t.status)}</span>
           </div>`).join("")
-        : `<p class="text-slate-400">No requests submitted yet.</p>`;
+        : `<p class="text-slate-400 text-xs">No requests submitted yet.</p>`;
     }
 
     if (student) { updateHeader(); showMainScreen("portal"); switchTab("homeTab"); }
