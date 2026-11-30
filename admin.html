@@ -162,12 +162,15 @@
         </div>
       </section>
 
-      <!-- 2. FULL ROUTINE MANAGER -->
+<!-- 2. FULL ROUTINE MANAGER -->
       <section id="secRoutine" class="adm-sec hidden grid grid-cols-1 lg:grid-cols-12 gap-6">
         <div class="lg:col-span-4 bg-white rounded-2xl border border-slate-200 p-5 shadow-sm h-fit">
           <h2 class="font-bold text-slate-900 mb-3">Add to Full Routine</h2>
           <form id="routineForm" class="space-y-3">
-            <input id="rtDate" type="text" required placeholder="Date (e.g. 05 Dec 2026)" class="w-full px-3 py-2 text-sm rounded-lg border border-slate-300" />
+            <div>
+              <label class="text-[11px] font-semibold text-slate-500">Exam Date</label>
+              <input id="rtDate" type="date" required class="w-full px-3 py-2 text-sm rounded-lg border border-slate-300 mt-0.5" />
+            </div>
             <input id="rtTime" type="text" placeholder="Time (e.g. 8:00 PM)" class="w-full px-3 py-2 text-sm rounded-lg border border-slate-300" />
             <input id="rtExamNo" type="text" required placeholder="Exam No (e.g. Exam 01)" class="w-full px-3 py-2 text-sm rounded-lg border border-slate-300" />
             <input id="rtSubject" type="text" required placeholder="Subject (e.g. Physics 1st Paper)" class="w-full px-3 py-2 text-sm rounded-lg border border-slate-300" />
